@@ -1,0 +1,8 @@
+usr/
+usr/share/
+usr/share/licenses/
+usr/share/licenses/myxstream/
+usr/share/licenses/myxstream/LICENSE
+usr/share/licenses/myxstream/NOTICE
+usr/share/licenses/myxstream/THIRD_PARTY_CRATES.html
+usr/share/licenses/myxstream/THIRD_PARTY_NOTICES.md

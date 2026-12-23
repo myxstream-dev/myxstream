@@ -1,0 +1,21 @@
+[package]
+name = "myxstream-actions"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+async-trait.workspace = true
+futures-core.workspace = true
+myxstream-core = { path = "../myxstream-core", version = "=0.9.8" }
+serde = { workspace = true, features = ["derive", "std"] }
+serde_json = { workspace = true, features = ["arbitrary_precision", "preserve_order", "std"] }
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest = { workspace = true, features = ["std"] }

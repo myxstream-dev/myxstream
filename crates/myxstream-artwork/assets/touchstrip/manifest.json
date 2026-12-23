@@ -1,0 +1,300 @@
+{
+ "size": [
+  800,
+  100
+ ],
+ "patterns": [
+  {
+   "id": "grid",
+   "name": "Hairline grid",
+   "desc": "Workbench canvas grid, 20 px, every fourth line heavier."
+  },
+  {
+   "id": "dither",
+   "name": "Dither floor",
+   "desc": "Ordered 4 × 4 dither rising from the bottom edge."
+  },
+  {
+   "id": "ramp",
+   "name": "Brand ramp",
+   "desc": "Five hard-stop bands, 5 / 2 / 4 / 3 / 5, at 17 % tint."
+  },
+  {
+   "id": "scanlines",
+   "name": "Scanlines",
+   "desc": "CRT lines every 4 px."
+  },
+  {
+   "id": "dotmatrix",
+   "name": "Dot matrix",
+   "desc": "Even LED dots; every seventh dot picks up the accent."
+  },
+  {
+   "id": "tiles",
+   "name": "Tiles",
+   "desc": "Hyprland master-stack outlines, 5 in / 10 out gaps."
+  },
+  {
+   "id": "hatch",
+   "name": "Hatch",
+   "desc": "Pixel-stepped 45° hatching, 8 px pitch."
+  },
+  {
+   "id": "bricks",
+   "name": "Bricks",
+   "desc": "Offset hairline courses, 40 × 20."
+  },
+  {
+   "id": "stars",
+   "name": "Starfield",
+   "desc": "Sparse integer-pixel stars."
+  },
+  {
+   "id": "synthgrid",
+   "name": "Floor grid",
+   "desc": "Perspective floor under a hard horizon."
+  }
+ ],
+ "omarchyThemes": {
+  "tokyo-night": {
+   "bg": "#1A1B26",
+   "fg": "#A9B1D6",
+   "accent": "#7AA2F7",
+   "ramp": [
+    "#DAECC6",
+    "#BBDD97",
+    "#9ECE6A",
+    "#678549",
+    "#39482E"
+   ]
+  },
+  "catppuccin": {
+   "bg": "#1E1E2E",
+   "fg": "#BAC2DE",
+   "accent": "#89B4FA",
+   "ramp": [
+    "#D6E6FD",
+    "#B0CDFC",
+    "#89B4FA",
+    "#5A77A6",
+    "#31405A"
+   ]
+  },
+  "gruvbox": {
+   "bg": "#282828",
+   "fg": "#D4BE98",
+   "accent": "#7DAEA3",
+   "ramp": [
+    "#D5E5E1",
+    "#A9CBC3",
+    "#7DAEA3",
+    "#53746D",
+    "#2E403C"
+   ]
+  },
+  "matte-black": {
+   "bg": "#121212",
+   "fg": "#BEBEBE",
+   "accent": "#E68E0D",
+   "ramp": [
+    "#F8DDB2",
+    "#F0B85C",
+    "#E68E0D",
+    "#99600A",
+    "#543506"
+   ]
+  },
+  "flexoki-light": {
+   "bg": "#FFFCF0",
+   "fg": "#100F0F",
+   "accent": "#205EA6",
+   "ramp": [
+    "#C6D7EE",
+    "#8FB0DC",
+    "#205EA6",
+    "#17426F",
+    "#0E2740"
+   ]
+  }
+ },
+ "themes": [
+  {
+   "id": "tokyo-night",
+   "name": "Tokyo Night",
+   "bg": "#1a1b26",
+   "fg": "#a9b1d6",
+   "accent": "#7aa2f7",
+   "pattern": "synthgrid",
+   "file": "themes/tokyo-night.png"
+  },
+  {
+   "id": "catppuccin",
+   "name": "Catppuccin",
+   "bg": "#1e1e2e",
+   "fg": "#cdd6f4",
+   "accent": "#89b4fa",
+   "pattern": "dotmatrix",
+   "file": "themes/catppuccin.png"
+  },
+  {
+   "id": "lumon",
+   "name": "Lumon",
+   "bg": "#0e1c26",
+   "fg": "#d4e2ea",
+   "accent": "#7cc4e0",
+   "pattern": "grid",
+   "file": "themes/lumon.png"
+  },
+  {
+   "id": "ethereal",
+   "name": "Ethereal",
+   "bg": "#060b1e",
+   "fg": "#ffcead",
+   "accent": "#7d82d9",
+   "pattern": "stars",
+   "file": "themes/ethereal.png"
+  },
+  {
+   "id": "everforest",
+   "name": "Everforest",
+   "bg": "#2d353b",
+   "fg": "#d3c6aa",
+   "accent": "#a7c080",
+   "pattern": "bricks",
+   "file": "themes/everforest.png"
+  },
+  {
+   "id": "gruvbox",
+   "name": "Gruvbox",
+   "bg": "#282828",
+   "fg": "#d4be98",
+   "accent": "#7daea3",
+   "pattern": "tiles",
+   "file": "themes/gruvbox.png"
+  },
+  {
+   "id": "miasma",
+   "name": "Miasma",
+   "bg": "#222222",
+   "fg": "#c2c2b0",
+   "accent": "#78824b",
+   "pattern": "dither",
+   "file": "themes/miasma.png"
+  },
+  {
+   "id": "hackerman",
+   "name": "Hackerman",
+   "bg": "#0b0c16",
+   "fg": "#ddf7ff",
+   "accent": "#82fb9c",
+   "pattern": "scanlines",
+   "file": "themes/hackerman.png"
+  },
+  {
+   "id": "osaka-jade",
+   "name": "Osaka Jade",
+   "bg": "#111c18",
+   "fg": "#c1c497",
+   "accent": "#2dd5b7",
+   "pattern": "hatch",
+   "file": "themes/osaka-jade.png"
+  },
+  {
+   "id": "kanagawa",
+   "name": "Kanagawa",
+   "bg": "#1f1f28",
+   "fg": "#dcd7ba",
+   "accent": "#7e9cd8",
+   "pattern": "ramp",
+   "file": "themes/kanagawa.png"
+  },
+  {
+   "id": "nord",
+   "name": "Nord",
+   "bg": "#2e3440",
+   "fg": "#d8dee9",
+   "accent": "#88c0d0",
+   "pattern": "hatch",
+   "file": "themes/nord.png"
+  },
+  {
+   "id": "matte-black",
+   "name": "Matte Black",
+   "bg": "#121212",
+   "fg": "#bebebe",
+   "accent": "#e68e0d",
+   "pattern": "tiles",
+   "file": "themes/matte-black.png"
+  },
+  {
+   "id": "vantablack",
+   "name": "Vantablack",
+   "bg": "#0d0d0d",
+   "fg": "#cfcfcf",
+   "accent": "#9a9a9e",
+   "pattern": "dither",
+   "file": "themes/vantablack.png"
+  },
+  {
+   "id": "ristretto",
+   "name": "Ristretto",
+   "bg": "#2c2525",
+   "fg": "#e6d9db",
+   "accent": "#f38d70",
+   "pattern": "bricks",
+   "file": "themes/ristretto.png"
+  },
+  {
+   "id": "retro-82",
+   "name": "Retro 82",
+   "bg": "#170f2b",
+   "fg": "#f0e2ff",
+   "accent": "#ff5fa2",
+   "pattern": "synthgrid",
+   "file": "themes/retro-82.png"
+  },
+  {
+   "id": "flexoki-light",
+   "name": "Flexoki Light",
+   "bg": "#fffcf0",
+   "fg": "#100f0f",
+   "accent": "#205ea6",
+   "pattern": "grid",
+   "file": "themes/flexoki-light.png"
+  },
+  {
+   "id": "rose-pine",
+   "name": "Rose Pine",
+   "bg": "#191724",
+   "fg": "#e0def4",
+   "accent": "#ebbcba",
+   "pattern": "stars",
+   "file": "themes/rose-pine.png"
+  },
+  {
+   "id": "catppuccin-latte",
+   "name": "Catppuccin Latte",
+   "bg": "#eff1f5",
+   "fg": "#4c4f69",
+   "accent": "#1e66f5",
+   "pattern": "dotmatrix",
+   "file": "themes/catppuccin-latte.png"
+  },
+  {
+   "id": "white",
+   "name": "White",
+   "bg": "#ffffff",
+   "fg": "#111111",
+   "accent": "#6e6e6e",
+   "pattern": "grid",
+   "file": "themes/white.png"
+  }
+ ],
+ "approximated": [
+  "lumon",
+  "ethereal",
+  "miasma",
+  "vantablack",
+  "retro-82"
+ ]
+}

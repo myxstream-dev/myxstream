@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+<defs><mask id="ds" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48"><rect width="48" height="48" fill="#fff"/><g fill="#000"><circle cx="18" cy="30" r="17"/></g></mask></defs>
+<g class="fill" fill="currentColor"><path d="M4 30A14 14 0 1 0 32 30A14 14 0 1 0 4 30ZM15.5 20H20.5V30H15.5Z" fill-rule="evenodd"/></g>
+<g class="stroke" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="butt" stroke-linejoin="miter"><path d="M19 17A12 12 0 1 0 43 17A12 12 0 1 0 19 17Z" mask="url(#ds)"/></g>
+</svg>

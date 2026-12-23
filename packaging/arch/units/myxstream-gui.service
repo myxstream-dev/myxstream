@@ -1,0 +1,21 @@
+[Unit]
+Description=myXstream Audio Desk and Control Desk
+After=graphical-session.target myxstream-audiod.service myxstream-deckd.service
+Wants=myxstream-audiod.service myxstream-deckd.service
+PartOf=graphical-session.target
+
+[Service]
+Type=exec
+# Keep every launch surface in one user-manager-owned cgroup. In particular,
+# this prevents a terminal or shell-plugin scope from throttling meter
+# delivery after login or reboot.
+Environment="PATH=%h/.local/bin:/usr/local/bin:/usr/bin"
+EnvironmentFile=-%t/myxstream-gui.env
+ExecStart=/usr/bin/env myxstream-gui
+Restart=on-failure
+RestartSec=2
+SyslogIdentifier=myxstream-gui
+
+# Deliberately no installation section: the GUI is started on demand, never at
+# login. Desktop, CLI and Quickshell actions all call the same service.
+# Maintainer: myXstream contributors

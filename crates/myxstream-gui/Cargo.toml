@@ -1,0 +1,96 @@
+[package]
+name = "myxstream-gui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+default = []
+# The layout dump and `frames.log`, which uses SC_CLK_TCK for process start. Never
+# enabled by a release or packaged build.
+instrument = ["dep:serde", "myxstream-widgets/instrument", "rustix/param"]
+# The headless `TestApp` harness and the fake-daemon harness, fixtures and
+# `FakeLinks` for the screens' headless tests.
+# The fake daemons serve the real `myxstream-ipc` server on a dedicated
+# thread and a raw scripted socket peer; the `tokio` dependency always
+# enables the `rt` and `net` features they need. Never enabled by a
+# packaged build.
+test-support = ["dep:serde", "myxstream-widgets/test-support"]
+
+[dependencies]
+# The accessibility tree and its
+# AT-SPI adapter. `async-io`, never `tokio`:
+# the `tokio` feature builds a private tokio runtime on the adapter's D-Bus
+# thread. zbus chooses its backend per thread (zbus 5.19
+# `abstractions/mod.rs:45-55`, latched per connection in
+# `abstractions/executor.rs:83-90`): async-io on that thread, tokio for
+# `ashpd` inside iced's runtime.
+accesskit.workspace = true
+accesskit_unix = { workspace = true, features = ["async-io"] }
+ashpd = { workspace = true, features = ["file_chooser", "tokio"] }
+calloop.workspace = true
+futures = { workspace = true, features = ["std"] }
+iced = { workspace = true, features = ["wgpu", "tiny-skia", "crisp", "wayland", "x11", "tokio", "canvas", "svg", "image-without-codecs", "advanced"] }
+# The themed logo: aspect-preserving Lanczos resize and PNG encode of our own
+# raster. Decoding stays in `myxstream-artwork`.
+image.workspace = true
+myxstream-actions = { path = "../myxstream-actions", version = "=0.9.8" }
+myxstream-artwork = { path = "../myxstream-artwork", version = "=0.9.8" }
+myxstream-core = { path = "../myxstream-core", version = "=0.9.8" }
+myxstream-ipc = { path = "../myxstream-ipc", version = "=0.9.8" }
+myxstream-mixer = { path = "../myxstream-mixer", version = "=0.9.8" }
+myxstream-store = { path = "../myxstream-store", version = "=0.9.8" }
+myxstream-widgets = { path = "../myxstream-widgets", version = "=0.9.8" }
+# `event`: the clipboard read deadline; `fs`: the logo's O_NOFOLLOW temporary
+# and the pipe's O_NONBLOCK; `net`: the inspector helper's close-on-exec
+# socketpair; `process`: getpid; `time`: CLOCK_BOOTTIME.
+rustix = { workspace = true, features = ["event", "fs", "net", "process", "std", "time"] }
+# The dump writer (`instrument`) and fixture decoding (`test-support`) only.
+serde = { workspace = true, optional = true }
+serde_json = { workspace = true, features = ["std"] }
+# XMatrix, XKeyStateRail and XGestureList borrow projected rows. Keep each
+# projection with its owner in a safe, immovable cache rather than leaking
+# strings or using unsafe here.
+self_cell.workspace = true
+# The virtual-deck mode is a native focus-free layer-shell client.
+# Only calloop support is needed; keyboard input and xkbcommon are deliberately
+# absent because KeyboardInteractivity is always None.
+smithay-client-toolkit = { workspace = true, features = ["calloop"] }
+thiserror.workspace = true
+# CPU paint of the layer surface's wl_shm buffer. This is the exact version
+# already used by the workspace renderers.
+tiny-skia = { workspace = true, features = ["std"] }
+unicode-segmentation.workspace = true
+# Settings diagnostics export uses the CLI's millisecond UTC timestamp shape.
+time.workspace = true
+# iced's `tokio` feature owns the runtime; these are the
+# runtime pieces the tasks, subscriptions and links use. `fs`, `io-util`:
+# scratch files; `macros`: `select!` (links, signals); `net`: the
+# inspector helper's channel (`UnixStream::from_std`); `process`:
+# `xdg-open`; `rt`: `spawn_blocking`; `signal`: SIGTERM/SIGINT;
+# `sync`: the link command channels; `time`: write spacing, poll
+# intervals and the inspector rate window.
+tokio = { workspace = true, features = ["fs", "io-util", "macros", "net", "process", "rt", "signal", "sync", "time"] }
+tracing = { workspace = true, features = ["std"] }
+tracing-journald.workspace = true
+# `tracing-log` bridges iced/winit/wgpu's `log` records.
+tracing-subscriber = { workspace = true, features = ["env-filter", "fmt", "std", "tracing-log"] }
+# Image paste: the raw Wayland data-control payload, read with a 64 MiB
+# cap and decoded only by `myxstream-artwork`.
+wl-clipboard-rs.workspace = true
+
+[dev-dependencies]
+iced_test.workspace = true
+myxstream-widgets = { path = "../myxstream-widgets", version = "=0.9.8", features = ["test-support"] }
+pretty_assertions.workspace = true
+proptest = { workspace = true, features = ["std"] }
+serde.workspace = true
+tempfile.workspace = true
+# Paused-clock tests (reconnect cadence, call timeouts, timers) and the
+# fake-daemon harness.
+tokio = { workspace = true, features = ["io-util", "macros", "net", "rt", "sync", "test-util", "time"] }
+
+[lints]
+workspace = true

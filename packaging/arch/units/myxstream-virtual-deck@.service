@@ -1,0 +1,17 @@
+[Unit]
+Description=myXstream virtual deck %i
+After=graphical-session.target myxstream-deckd.service
+Wants=myxstream-deckd.service
+PartOf=graphical-session.target
+
+[Service]
+Type=exec
+Environment="PATH=%h/.local/bin:/usr/local/bin:/usr/bin"
+ExecStart=/usr/bin/env myxstream-gui --virtual-deck %i
+Restart=on-failure
+RestartPreventExitStatus=2 3 4
+RestartSec=2
+SyslogIdentifier=myxstream-virtual-deck-%i
+
+# Deliberately no installation section: each instance is started on demand
+# by the CLI and is never enabled at login or by a package scriptlet.

@@ -1,0 +1,31 @@
+[Unit]
+Description=myXstream audio daemon
+# Ordering copied from omarchy-speaker-tuning.service: pipewire.service is
+# socket-activated, so Requires= resolves even though it reports "disabled".
+After=pipewire.service wireplumber.service
+Requires=pipewire.service
+Wants=wireplumber.service
+# A client hosting filter-chains loses its connection when PipeWire goes
+# away, so it must restart with it.
+PartOf=pipewire.service
+
+[Service]
+Type=simple
+Slice=session.slice
+# User managers can start before the login shell has imported ~/.local/bin.
+# Supply the two supported install locations explicitly so first boot does not
+# race later environment imports. The package entry point remains /usr/bin;
+# editable/user installs expose the same command through ~/.local/bin.
+Environment="PATH=%h/.local/bin:/usr/local/bin:/usr/bin"
+ExecStart=/usr/bin/env myxstream-audiod
+Restart=on-failure
+RestartSec=2
+# audiod's bounded graceful drain and teardown budget is about 83 seconds.
+# Pin it above that budget instead of inheriting a shorter distro default.
+TimeoutStopSec=90s
+# Exit 4 is "another instance already holds the lock" -- a correct refusal,
+# not a fault. Without this, Restart=on-failure would retry it every 2s.
+RestartPreventExitStatus=4
+
+[Install]
+WantedBy=graphical-session.target myxstream.target

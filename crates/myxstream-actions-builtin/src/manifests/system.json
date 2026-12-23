@@ -1,0 +1,585 @@
+{
+  "Name": "System",
+  "Category": "System",
+  "CategoryIcon": "cat-system",
+  "Icon": "cat-system",
+  "Version": "1.1.0",
+  "x-myxstream": {
+    "categoryId": "system",
+    "order": 60,
+    "role": "cyan"
+  },
+  "Actions": [
+    {
+      "UUID": "app.myxstream.desktop.url",
+      "Name": "Website",
+      "Tooltip": "Open a web address, or send a request in the background.",
+      "Icon": "website",
+      "States": [
+        {
+          "Image": "website"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "x-myxstream": {
+        "aliases": [
+          "Open web address",
+          "URL",
+          "Desktop"
+        ],
+        "containers": [
+          "multiAction",
+          "keyLogic",
+          "actionWheel",
+          "actionTrigger"
+        ],
+        "settings": [
+          {
+            "key": "url",
+            "type": "text",
+            "label": "URL",
+            "default": "",
+            "placeholder": "https://",
+            "maxLength": 2048,
+            "commit": "draft"
+          },
+          {
+            "key": "openWith",
+            "type": "select",
+            "label": "Open with",
+            "default": "default",
+            "source": "browsers",
+            "options": [
+              {
+                "value": "default",
+                "label": "Default Browser"
+              },
+              {
+                "value": "get",
+                "label": "Call in background"
+              },
+              "--"
+            ]
+          },
+          {
+            "type": "helper",
+            "text": "The reply is not shown.",
+            "visibleWhen": "openWith == \"get\""
+          },
+          {
+            "key": "method",
+            "type": "select",
+            "label": "Method",
+            "default": "get",
+            "visibleWhen": "openWith == \"get\"",
+            "omitWhenHidden": true,
+            "options": [
+              {
+                "value": "get",
+                "label": "GET"
+              },
+              {
+                "value": "post",
+                "label": "POST"
+              }
+            ]
+          },
+          {
+            "key": "contentType",
+            "type": "select",
+            "label": "Content type",
+            "default": "json",
+            "visibleWhen": "openWith == \"get\" && method == \"post\"",
+            "omitWhenHidden": true,
+            "options": [
+              {
+                "value": "json",
+                "label": "JSON"
+              },
+              {
+                "value": "form",
+                "label": "Form"
+              },
+              {
+                "value": "text",
+                "label": "Plain text"
+              }
+            ]
+          },
+          {
+            "key": "body",
+            "type": "textarea",
+            "label": "Body",
+            "default": "",
+            "maxLength": 4096,
+            "visibleWhen": "openWith == \"get\" && method == \"post\"",
+            "omitWhenHidden": true
+          }
+        ],
+        "unconfiguredField": "url"
+      }
+    },
+    {
+      "UUID": "app.myxstream.system.hotkey-switch",
+      "Name": "Hotkey Switch",
+      "Tooltip": "Flip between two states, sending the hotkey set for each.",
+      "Icon": "hotkey-switch-on",
+      "States": [
+        {
+          "Image": "hotkey-switch-on",
+          "Name": "First"
+        },
+        {
+          "Image": "hotkey-switch-off",
+          "Name": "Second"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "x-myxstream": {
+        "aliases": [
+          "Toggle",
+          "Hotkey"
+        ],
+        "containers": [
+          "keyLogic",
+          "actionWheel",
+          "actionTrigger"
+        ],
+        "settings": [
+          {
+            "key": "hotkey1",
+            "type": "hotkey",
+            "label": "Hotkey 1",
+            "default": null,
+            "placeholder": "Click to assign"
+          },
+          {
+            "key": "hotkey2",
+            "type": "hotkey",
+            "label": "Hotkey 2",
+            "default": null,
+            "placeholder": "Click to assign"
+          }
+        ]
+      }
+    },
+    {
+      "UUID": "app.myxstream.desktop.shortcut",
+      "Name": "Hotkey",
+      "Tooltip": "Send a keyboard shortcut, as if typed on a keyboard.",
+      "Icon": "hotkey",
+      "States": [
+        {
+          "Image": "hotkey"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "SupportedInMultiActions": true,
+      "Encoder": {
+        "layout": "$A1",
+        "StackColor": "#a53de0",
+        "TriggerDescription": {
+          "Rotate": "Sends the left or right hotkey once per step",
+          "Push": "Sends the press hotkey",
+          "Touch": "Sends the press hotkey"
+        }
+      },
+      "x-myxstream": {
+        "aliases": [
+          "Send shortcut",
+          "Shortcut",
+          "Keyboard",
+          "Desktop"
+        ],
+        "containers": [
+          "multiAction",
+          "keyLogic",
+          "actionWheel",
+          "actionTrigger",
+          "dialStack"
+        ],
+        "settings": [
+          {
+            "type": "presets",
+            "key": "preset",
+            "label": "Actions",
+            "source": "hotkeyPresets",
+            "placeholder": "Preset Actions",
+            "controller": "Keypad"
+          },
+          {
+            "key": "hotkey",
+            "type": "hotkey",
+            "label": "Hotkey",
+            "default": null,
+            "placeholder": "Click to assign",
+            "controller": "Keypad"
+          },
+          {
+            "key": "rotateCcw",
+            "type": "hotkey",
+            "label": "Turn left",
+            "default": null,
+            "placeholder": "Click to assign",
+            "controller": "Encoder"
+          },
+          {
+            "key": "rotateCw",
+            "type": "hotkey",
+            "label": "Turn right",
+            "default": null,
+            "placeholder": "Click to assign",
+            "controller": "Encoder"
+          },
+          {
+            "key": "press",
+            "type": "hotkey",
+            "label": "Press or touch",
+            "default": null,
+            "placeholder": "Click to assign",
+            "controller": "Encoder"
+          },
+          {
+            "type": "presets",
+            "key": "dialPreset",
+            "label": "Actions",
+            "group": "Presets",
+            "source": "hotkeyPresets",
+            "placeholder": "Preset Actions",
+            "controller": "Encoder",
+            "targets": [
+              { "key": "rotateCcw", "label": "Turn left" },
+              { "key": "rotateCw", "label": "Turn right" },
+              { "key": "press", "label": "Press or touch" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "UUID": "app.myxstream.desktop.file",
+      "Name": "Open",
+      "Tooltip": "Open a file or folder with its default application.",
+      "Icon": "open",
+      "States": [
+        {
+          "Image": "open"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "x-myxstream": {
+        "aliases": [
+          "Open local file",
+          "File",
+          "Folder",
+          "Desktop"
+        ],
+        "containers": [
+          "multiAction",
+          "keyLogic",
+          "actionWheel",
+          "actionTrigger"
+        ],
+        "settings": [
+          {
+            "key": "path",
+            "type": "path",
+            "label": "File or folder",
+            "default": "",
+            "placeholder": "/path/to/file",
+            "route": "fileOrFolder",
+            "commit": "draft"
+          }
+        ],
+        "unconfiguredField": "path"
+      }
+    },
+    {
+      "UUID": "app.myxstream.desktop.application",
+      "Name": "Open Application",
+      "Tooltip": "Launch an application, or bring it to the front if it is already running.",
+      "Icon": "app",
+      "States": [
+        {
+          "Image": "app"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "x-myxstream": {
+        "aliases": [
+          "Launch or focus application",
+          "Launch",
+          "App",
+          "Desktop"
+        ],
+        "containers": [
+          "multiAction",
+          "keyLogic",
+          "actionWheel",
+          "actionTrigger"
+        ],
+        "settings": [
+          {
+            "key": "desktopId",
+            "type": "select",
+            "label": "App",
+            "default": "",
+            "source": "applications",
+            "placeholder": "Choose an app"
+          },
+          {
+            "key": "bringToFront",
+            "type": "checkbox",
+            "default": true,
+            "label": "Bring to front if already running"
+          }
+        ],
+        "unconfiguredField": "desktopId"
+      }
+    },
+    {
+      "UUID": "app.myxstream.system.close",
+      "Name": "Close Application",
+      "Tooltip": "Close an application's windows, or quit a program.",
+      "Icon": "close",
+      "States": [
+        {
+          "Image": "close"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "x-myxstream": {
+        "aliases": [
+          "Quit",
+          "Kill"
+        ],
+        "containers": [
+          "multiAction",
+          "keyLogic",
+          "actionWheel",
+          "actionTrigger"
+        ],
+        "settings": [
+          {
+            "key": "desktopId",
+            "type": "select",
+            "label": "App",
+            "default": "",
+            "source": "applications",
+            "placeholder": "Choose an app"
+          },
+          {
+            "key": "path",
+            "type": "path",
+            "label": "Program file",
+            "default": "",
+            "placeholder": "/usr/bin/program",
+            "route": "file",
+            "commit": "draft"
+          },
+          {
+            "key": "force",
+            "type": "checkbox",
+            "label": "Force quit",
+            "default": false
+          }
+        ]
+      }
+    },
+    {
+      "UUID": "app.myxstream.desktop.text",
+      "Name": "Text",
+      "Tooltip": "Paste or type text into the focused application.",
+      "Icon": "text",
+      "States": [
+        {
+          "Image": "text"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "x-myxstream": {
+        "aliases": [
+          "Type text",
+          "Paste",
+          "Desktop"
+        ],
+        "containers": [
+          "multiAction",
+          "keyLogic",
+          "actionWheel",
+          "actionTrigger"
+        ],
+        "settings": [
+          {
+            "key": "text",
+            "type": "textarea",
+            "label": "Text",
+            "default": "",
+            "placeholder": "Add text here.",
+            "maxLength": 4096,
+            "counter": {
+              "mode": {
+                "type": 4096
+              }
+            }
+          },
+          {
+            "key": "pressEnter",
+            "type": "checkbox",
+            "label": "Press Enter after message",
+            "default": false
+          },
+          {
+            "key": "mode",
+            "type": "select",
+            "label": "Text mode",
+            "default": "paste",
+            "options": [
+              {
+                "value": "paste",
+                "label": "Paste from Clipboard"
+              },
+              {
+                "value": "type",
+                "label": "Simulate typing"
+              }
+            ],
+            "tooltip": "Paste: put the text on the clipboard and paste it. Simulate typing: type it key by key (up to 4096 characters)."
+          }
+        ],
+        "unconfiguredField": "text"
+      }
+    },
+    {
+      "UUID": "app.myxstream.desktop.command",
+      "Name": "Run Command",
+      "Tooltip": "Run a trusted program with exact arguments and no shell.",
+      "Icon": "command",
+      "States": [
+        {
+          "Image": "command"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "x-myxstream": {
+        "aliases": [
+          "Run explicit command",
+          "Command",
+          "Desktop"
+        ],
+        "containers": [
+          "multiAction",
+          "keyLogic",
+          "actionWheel",
+          "actionTrigger"
+        ],
+        "settings": [],
+        "unconfiguredField": "executable"
+      }
+    },
+    {
+      "UUID": "app.myxstream.system.omarchy",
+      "Name": "Omarchy",
+      "Tooltip": "Open Omarchy surfaces or toggle night light and stay-awake.",
+      "Icon": "cat-system",
+      "States": [
+        {
+          "Image": "omarchy-menu"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "x-myxstream": {
+        "aliases": [],
+        "containers": [
+          "multiAction",
+          "keyLogic",
+          "actionWheel",
+          "actionTrigger"
+        ],
+        "settings": []
+      }
+    },
+    {
+      "UUID": "app.myxstream.system.info",
+      "Name": "System Information",
+      "Tooltip": "Show CPU, memory, swap, disk, temperature or battery state.",
+      "Icon": "info-cpu",
+      "States": [
+        {
+          "Image": "info-cpu"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "x-myxstream": {
+        "aliases": [],
+        "defaultTitle": "",
+        "titlePlaceholder": "Metric name",
+        "containers": [
+          "keyLogic"
+        ],
+        "faces": [
+          { "controller": "Keypad", "reads": ["title", "showTitle", "image", "titleSize"] }
+        ],
+        "settings": []
+      }
+    },
+    {
+      "UUID": "app.myxstream.system.ai-usage",
+      "Name": "AI Usage",
+      "Tooltip": "Show an AI agent's usage from Omarchy's agents panel.",
+      "Icon": "ai-usage",
+      "States": [
+        {
+          "Image": "ai-usage"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "x-myxstream": {
+        "aliases": [],
+        "unconfiguredField": "agent",
+        "defaultTitle": "",
+        "titlePlaceholder": "Agent name",
+        "containers": [
+          "keyLogic"
+        ],
+        "faces": [
+          { "controller": "Keypad", "reads": ["title", "showTitle", "image", "titleSize"] }
+        ],
+        "settings": []
+      }
+    }
+  ]
+}

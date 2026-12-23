@@ -1,0 +1,349 @@
+{
+ "grid": {
+    "flat": "48-unit box · 5-unit stroke · butt caps · miter joins",
+    "key": "48-unit box · native snapped rasterisation"
+ },
+ "device": [
+  {
+   "id": "speaker",
+   "label": "Speaker"
+  },
+  {
+   "id": "speakers-stereo",
+   "label": "Stereo speakers"
+  },
+  {
+   "id": "headphones",
+   "label": "Headphones"
+  },
+  {
+   "id": "headset",
+   "label": "Headset"
+  },
+  {
+   "id": "microphone",
+   "label": "Microphone"
+  },
+  {
+   "id": "earbuds",
+   "label": "Earbuds"
+  },
+  {
+   "id": "interface",
+   "label": "Audio interface"
+  },
+  {
+   "id": "display",
+   "label": "Display audio"
+  },
+  {
+   "id": "bluetooth",
+   "label": "Bluetooth"
+  },
+  {
+   "id": "webcam",
+   "label": "Webcam mic"
+  },
+  {
+   "id": "phone",
+   "label": "Phone"
+  },
+  {
+   "id": "line",
+   "label": "Line in"
+  },
+  {
+   "id": "capture",
+   "label": "Capture card"
+  },
+  {
+   "id": "virtual",
+   "label": "Virtual device"
+  }
+ ],
+ "channel": [
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "voice",
+   "label": "Voice"
+  },
+  {
+   "id": "chat",
+   "label": "Chat"
+  },
+  {
+   "id": "game",
+   "label": "Game"
+  },
+  {
+   "id": "system",
+   "label": "System"
+  },
+  {
+   "id": "browser",
+   "label": "Browser"
+  },
+  {
+   "id": "media",
+   "label": "Media"
+  },
+  {
+   "id": "call",
+   "label": "Call"
+  },
+  {
+   "id": "stream",
+   "label": "Stream"
+  },
+  {
+   "id": "sfx",
+   "label": "Sound effects"
+  },
+  {
+   "id": "alerts",
+   "label": "Alerts"
+  },
+  {
+   "id": "general",
+   "label": "General"
+  }
+ ],
+ "keys": {
+  "builtin": [
+   {
+    "id": "mic-mute",
+    "label": "Mute mic",
+    "glyph": "mic-off",
+    "role": "red",
+    "state": "on"
+   },
+   {
+    "id": "mic-live",
+    "label": "Mic live",
+    "glyph": "mic-on",
+    "role": "green",
+    "state": "off"
+   },
+   {
+    "id": "out-mute",
+    "label": "Mute output",
+    "glyph": "speaker-off",
+    "role": "red",
+    "state": "on"
+   },
+   {
+    "id": "out-live",
+    "label": "Output live",
+    "glyph": "speaker",
+    "role": "green",
+    "state": "off"
+   },
+   {
+    "id": "ptt",
+    "label": "Push to talk",
+    "glyph": "mic-on",
+    "role": "green",
+    "state": "on"
+   },
+   {
+    "id": "vol-up",
+    "label": "Volume up",
+    "glyph": "vol-up",
+    "role": "blue",
+    "state": "on"
+   },
+   {
+    "id": "vol-down",
+    "label": "Volume down",
+    "glyph": "vol-down",
+    "role": "blue",
+    "state": "on"
+   },
+   {
+    "id": "dial",
+    "label": "Level dial",
+    "glyph": "dial",
+    "role": "blue",
+    "state": "on"
+   },
+   {
+    "id": "switch-output",
+    "label": "Switch output",
+    "glyph": "switch-output",
+    "role": "cyan",
+    "state": "on"
+   },
+   {
+    "id": "monitor",
+    "label": "Monitor mix",
+    "glyph": "headphones",
+    "role": "cyan",
+    "state": "on"
+   },
+   {
+    "id": "bleep",
+    "label": "Bleep",
+    "glyph": "bleep",
+    "role": "yellow",
+    "state": "on"
+   },
+   {
+    "id": "duck",
+    "label": "Duck",
+    "glyph": "duck",
+    "role": "yellow",
+    "state": "on"
+   },
+   {
+    "id": "record",
+    "label": "Record",
+    "glyph": "record",
+    "role": "red",
+    "state": "on"
+   },
+   {
+    "id": "marker",
+    "label": "Clip marker",
+    "glyph": "marker",
+    "role": "orange",
+    "state": "on"
+   },
+   {
+    "id": "soundboard",
+    "label": "Soundboard",
+    "glyph": "soundboard",
+    "role": "orange",
+    "state": "on"
+   },
+   {
+    "id": "scene",
+    "label": "Mixer profile",
+    "glyph": "scene",
+    "role": "magenta",
+    "state": "on"
+   },
+   {
+    "id": "fx",
+    "label": "Effects bypass",
+    "glyph": "fx",
+    "role": "magenta",
+    "state": "on"
+   },
+   {
+    "id": "page-prev",
+    "label": "Previous page",
+    "glyph": "page-prev",
+    "role": "nav",
+    "state": "on"
+   },
+   {
+    "id": "page-next",
+    "label": "Next page",
+    "glyph": "page-next",
+    "role": "nav",
+    "state": "on"
+   },
+   {
+    "id": "back",
+    "label": "Back",
+    "glyph": "back",
+    "role": "nav",
+    "state": "on"
+   }
+  ],
+  "brand": [
+   {
+    "id": "youtube",
+    "label": "YouTube",
+    "glyph": "play",
+    "bg": "#FF0033",
+    "ink": "#FFFFFF"
+   },
+   {
+    "id": "spotify",
+    "label": "Spotify",
+    "glyph": "note",
+    "bg": "#1ED760",
+    "ink": "#0C0E10"
+   },
+   {
+    "id": "twitch",
+    "label": "Twitch",
+    "glyph": "broadcast",
+    "bg": "#9146FF",
+    "ink": "#FFFFFF"
+   },
+   {
+    "id": "discord",
+    "label": "Discord",
+    "glyph": "headset",
+    "bg": "#5865F2",
+    "ink": "#FFFFFF"
+   },
+   {
+    "id": "obs",
+    "label": "OBS Studio",
+    "glyph": "record-ring",
+    "bg": "#302E31",
+    "ink": "#FFFFFF"
+   },
+   {
+    "id": "steam",
+    "label": "Steam",
+    "glyph": "gamepad",
+    "bg": "#1B2838",
+    "ink": "#66C0F4"
+   },
+   {
+    "id": "zoom",
+    "label": "Zoom",
+    "glyph": "camera",
+    "bg": "#0B5CFF",
+    "ink": "#FFFFFF"
+   },
+   {
+    "id": "soundcloud",
+    "label": "SoundCloud",
+    "glyph": "waveform",
+    "bg": "#FF5500",
+    "ink": "#FFFFFF"
+   },
+   {
+    "id": "slack",
+    "label": "Slack",
+    "glyph": "bubble",
+    "bg": "#4A154B",
+    "ink": "#ECB22E"
+   },
+   {
+    "id": "firefox",
+    "label": "Firefox",
+    "glyph": "browser",
+    "bg": "#FF7139",
+    "ink": "#20123A"
+   }
+  ]
+ },
+ "themes": [
+  "tokyo-night",
+  "catppuccin",
+  "gruvbox",
+  "matte-black",
+  "flexoki-light"
+ ],
+ "png": {
+  "sizes": [
+      72,
+      80,
+      96,
+      112,
+      120,
+      144,
+      288
+  ],
+    "note": "Native key sizes; face boxes are 12, 13, 16, 20, 22, 24, 28 and 32 px"
+ }
+}

@@ -1,0 +1,350 @@
+{
+  "Name": "Infobar",
+  "Category": "Infobar",
+  "CategoryIcon": "cat-clocks",
+  "Icon": "cat-clocks",
+  "Version": "1.0.0",
+  "x-myxstream": {
+    "categoryId": "infobar",
+    "order": 90,
+    "role": "nav"
+  },
+  "Actions": [
+    {
+      "UUID": "app.myxstream.infobar.clock",
+      "Name": "Clock and pages",
+      "Tooltip": "Show the time and the page on the Neo Infobar.",
+      "Icon": "clock",
+      "States": [
+        {
+          "Image": "clock"
+        }
+      ],
+      "Controllers": [
+        "Neo"
+      ],
+      "SupportedInMultiActions": false,
+      "x-myxstream": {
+        "aliases": [
+          "Infobar",
+          "Clock",
+          "Pages"
+        ],
+        "settings": [
+          {
+            "key": "style",
+            "type": "select",
+            "label": "Style",
+            "default": "digital",
+            "tab": "appearance", "zone": "face",
+            "optionPreview": true,
+            "retiredOptions": { "segment": "digital" },
+            "options": [
+              {
+                "value": "digital",
+                "label": "Digital"
+              },
+              {
+                "value": "thin",
+                "label": "Digital Thin"
+              },
+              {
+                "value": "dots",
+                "label": "Dot Matrix"
+              },
+              {
+                "value": "analogue",
+                "label": "Analogue"
+              },
+              {
+                "value": "terminal",
+                "label": "Terminal"
+              }
+            ]
+          },
+          {
+            "key": "showTime",
+            "type": "checkbox",
+            "label": "Time",
+            "default": true,
+            "tab": "appearance", "zone": "face"
+          },
+          {
+            "key": "showSeconds",
+            "type": "checkbox",
+            "label": "Seconds",
+            "default": false,
+            "tab": "appearance", "zone": "face",
+            "visibleWhen": "showTime == true"
+          },
+          {
+            "key": "hour12",
+            "type": "checkbox",
+            "label": "12-hour",
+            "default": false,
+            "tab": "appearance", "zone": "face",
+            "visibleWhen": "showTime == true"
+          },
+          {
+            "key": "showDate",
+            "type": "checkbox",
+            "label": "Date",
+            "default": false,
+            "tab": "appearance", "zone": "face",
+            "visibleWhen": "style != \"dots\""
+          },
+          {
+            "key": "showPageName",
+            "type": "checkbox",
+            "label": "Page name",
+            "default": true,
+            "tab": "appearance", "zone": "face",
+            "visibleWhen": "style != \"dots\""
+          },
+          {
+            "key": "pageIndicator",
+            "type": "select",
+            "label": "Page indicator",
+            "default": "pips",
+            "tab": "appearance", "zone": "face",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "count",
+                "label": "N of M"
+              },
+              {
+                "value": "pips",
+                "label": "Pips"
+              }
+            ]
+          },
+          {
+            "key": "zone",
+            "type": "text",
+            "label": "Time zone",
+            "default": "",
+            "placeholder": "Europe/London",
+            "helper": "An IANA time zone. Leave empty for this computer's time zone.",
+            "maxLength": 64,
+            "commit": "draft",
+            "visibleWhen": "showTime == true"
+          },
+          {
+            "key": "timeColour",
+            "type": "select",
+            "label": "Time colour",
+            "default": "default",
+            "tab": "appearance", "zone": "face", "optionPreview": "swatch",
+            "options": [
+              {
+                "value": "default",
+                "label": "Style default"
+              },
+              {
+                "value": "fg_bright",
+                "label": "Foreground"
+              },
+              {
+                "value": "fg_dim",
+                "label": "Dim foreground"
+              },
+              {
+                "value": "surface_2",
+                "label": "Surface"
+              },
+              {
+                "value": "key_ground",
+                "label": "Key ground"
+              },
+              {
+                "value": "bg_deep",
+                "label": "Deep ground"
+              },
+              {
+                "value": "red",
+                "label": "Theme Colour 1",
+                "neutralLabel": "Red"
+              },
+              {
+                "value": "orange",
+                "label": "Theme Colour 2",
+                "neutralLabel": "Orange"
+              },
+              {
+                "value": "yellow",
+                "label": "Theme Colour 3",
+                "neutralLabel": "Yellow"
+              },
+              {
+                "value": "green",
+                "label": "Theme Colour 4",
+                "neutralLabel": "Green"
+              },
+              {
+                "value": "cyan",
+                "label": "Theme Colour 5",
+                "neutralLabel": "Cyan"
+              },
+              {
+                "value": "blue",
+                "label": "Theme Colour 6",
+                "neutralLabel": "Blue"
+              },
+              {
+                "value": "magenta",
+                "label": "Theme Colour 7",
+                "neutralLabel": "Magenta"
+              }
+            ]
+          },
+          {
+            "key": "dateColour",
+            "type": "select",
+            "label": "Date colour",
+            "default": "fg_dim",
+            "tab": "appearance", "zone": "face", "optionPreview": "swatch",
+            "options": [
+              {
+                "value": "fg_bright",
+                "label": "Foreground"
+              },
+              {
+                "value": "fg_dim",
+                "label": "Dim foreground"
+              },
+              {
+                "value": "surface_2",
+                "label": "Surface"
+              },
+              {
+                "value": "key_ground",
+                "label": "Key ground"
+              },
+              {
+                "value": "bg_deep",
+                "label": "Deep ground"
+              },
+              {
+                "value": "red",
+                "label": "Theme Colour 1",
+                "neutralLabel": "Red"
+              },
+              {
+                "value": "orange",
+                "label": "Theme Colour 2",
+                "neutralLabel": "Orange"
+              },
+              {
+                "value": "yellow",
+                "label": "Theme Colour 3",
+                "neutralLabel": "Yellow"
+              },
+              {
+                "value": "green",
+                "label": "Theme Colour 4",
+                "neutralLabel": "Green"
+              },
+              {
+                "value": "cyan",
+                "label": "Theme Colour 5",
+                "neutralLabel": "Cyan"
+              },
+              {
+                "value": "blue",
+                "label": "Theme Colour 6",
+                "neutralLabel": "Blue"
+              },
+              {
+                "value": "magenta",
+                "label": "Theme Colour 7",
+                "neutralLabel": "Magenta"
+              }
+            ]
+          },
+          {
+            "key": "touchTint",
+            "type": "select",
+            "label": "Touch tint",
+            "default": "",
+            "tab": "appearance", "zone": "face", "optionPreview": "swatch",
+            "options": [
+              {
+                "value": "",
+                "label": "Style default"
+              },
+              {
+                "value": "accent",
+                "label": "Accent"
+              },
+              {
+                "value": "fg_bright",
+                "label": "Foreground"
+              },
+              {
+                "value": "fg_dim",
+                "label": "Dim foreground"
+              },
+              {
+                "value": "surface_2",
+                "label": "Surface"
+              },
+              {
+                "value": "key_ground",
+                "label": "Key ground"
+              },
+              {
+                "value": "bg_deep",
+                "label": "Deep ground"
+              },
+              {
+                "value": "red",
+                "label": "Theme Colour 1",
+                "neutralLabel": "Red"
+              },
+              {
+                "value": "orange",
+                "label": "Theme Colour 2",
+                "neutralLabel": "Orange"
+              },
+              {
+                "value": "yellow",
+                "label": "Theme Colour 3",
+                "neutralLabel": "Yellow"
+              },
+              {
+                "value": "green",
+                "label": "Theme Colour 4",
+                "neutralLabel": "Green"
+              },
+              {
+                "value": "cyan",
+                "label": "Theme Colour 5",
+                "neutralLabel": "Cyan"
+              },
+              {
+                "value": "blue",
+                "label": "Theme Colour 6",
+                "neutralLabel": "Blue"
+              },
+              {
+                "value": "magenta",
+                "label": "Theme Colour 7",
+                "neutralLabel": "Magenta"
+              },
+              {
+                "value": "dim",
+                "label": "Dim",
+                "currentValueOnly": true
+              }
+            ],
+            "helper": "The colour of both touch points while there is another page. Style default follows the style."
+          }
+        ]
+      }
+    }
+  ]
+}

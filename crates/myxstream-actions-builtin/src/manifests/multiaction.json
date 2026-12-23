@@ -1,0 +1,246 @@
+{
+  "Name": "Multi Action",
+  "Category": "Multi Action",
+  "CategoryIcon": "cat-multiaction",
+  "Icon": "cat-multiaction",
+  "Version": "1.1.0",
+  "x-myxstream": {
+    "categoryId": "multiaction",
+    "order": 40,
+    "role": "magenta"
+  },
+  "Actions": [
+    {
+      "UUID": "app.myxstream.workflow.sequence",
+      "Name": "Multi Action",
+      "Tooltip": "Run up to 32 actions in order from one press.",
+      "Icon": "multi-run",
+      "States": [
+        {
+          "Image": "multi-run"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "x-myxstream": {
+        "aliases": [
+          "Sequence",
+          "Workflow"
+        ],
+        "containers": []
+      }
+    },
+    {
+      "UUID": "app.myxstream.workflow.switch",
+      "Name": "Multi Action Switch",
+      "Tooltip": "Run one of two sets of actions, alternating on each press.",
+      "Icon": "multi-switch-a",
+      "States": [
+        {
+          "Image": "multi-switch-a",
+          "Name": "First press"
+        },
+        {
+          "Image": "multi-switch-b",
+          "Name": "Second press"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "x-myxstream": {
+        "aliases": [
+          "Toggle",
+          "Workflow"
+        ],
+        "containers": []
+      }
+    },
+    {
+      "UUID": "app.myxstream.workflow.random",
+      "Name": "Random Action",
+      "Tooltip": "Run one of up to 32 actions, picked at random on each press.",
+      "Icon": "multi-random",
+      "States": [
+        {
+          "Image": "multi-random"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "x-myxstream": {
+        "aliases": [
+          "Shuffle",
+          "Workflow"
+        ],
+        "containers": []
+      }
+    },
+    {
+      "UUID": "app.myxstream.workflow.key-logic",
+      "Name": "Key Logic",
+      "Tooltip": "Run a different action for a press, a double press and a hold.",
+      "Icon": "key-logic",
+      "States": [
+        {
+          "Image": "key-logic"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "VisibleInActionsList": false,
+      "x-myxstream": {
+        "aliases": [
+          "Double press",
+          "Long press",
+          "Hold",
+          "Workflow"
+        ],
+        "containers": []
+      }
+    },
+    {
+      "UUID": "app.myxstream.dial.bank",
+      "Name": "Dial Stack",
+      "Tooltip": "Stack up to 16 dial actions on one dial; push to move to the next.",
+      "Icon": "dial-stack",
+      "States": [
+        {
+          "Image": "dial-stack"
+        }
+      ],
+      "Controllers": [
+        "Encoder"
+      ],
+      "SupportedInMultiActions": false,
+      "Encoder": {
+        "TriggerDescription": {
+          "Push": "Shows the next dial in the stack",
+          "Rotate": "Controls the dial that is showing",
+          "Touch": "Controls the dial that is showing"
+        }
+      },
+      "x-myxstream": {
+        "aliases": [
+          "Dial bank",
+          "Workflow"
+        ],
+        "containers": []
+      }
+    },
+    {
+      "UUID": "app.myxstream.dial.selector",
+      "Name": "Action Wheel",
+      "Tooltip": "Turn to pick one of up to 16 key actions; press or touch to run it.",
+      "Icon": "action-wheel",
+      "States": [
+        {
+          "Image": "action-wheel"
+        }
+      ],
+      "Controllers": [
+        "Encoder"
+      ],
+      "SupportedInMultiActions": false,
+      "Encoder": {
+        "TriggerDescription": {
+          "Rotate": "Picks an action",
+          "Push": "Runs the picked action",
+          "Touch": "Runs the picked action"
+        }
+      },
+      "x-myxstream": {
+        "aliases": [
+          "Action selector",
+          "Workflow"
+        ],
+        "containers": []
+      }
+    },
+    {
+      "UUID": "app.myxstream.dial.trigger",
+      "Name": "Action Trigger",
+      "Tooltip": "Run a key action for a left turn, a press and a right turn.",
+      "Icon": "action-trigger",
+      "States": [
+        {
+          "Image": "action-trigger"
+        }
+      ],
+      "Controllers": [
+        "Encoder"
+      ],
+      "SupportedInMultiActions": false,
+      "Encoder": {
+        "TriggerDescription": {
+          "Rotate": "Runs Turn left or Turn right",
+          "Push": "Runs the Press action",
+          "Touch": "As Press"
+        }
+      },
+      "x-myxstream": {
+        "aliases": [
+          "Rotate",
+          "Workflow"
+        ],
+        "containers": []
+      }
+    },
+    {
+      "UUID": "app.myxstream.workflow.wait",
+      "Name": "Delay",
+      "Tooltip": "Wait before the next action in a Multi Action or Switch.",
+      "Icon": "delay",
+      "States": [
+        {
+          "Image": "delay"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "VisibleInActionsList": false,
+      "x-myxstream": {
+        "aliases": [
+          "Wait"
+        ],
+        "containers": [
+          "multiAction"
+        ]
+      }
+    },
+    {
+      "UUID": "app.myxstream.workflow.condition",
+      "Name": "Audio condition",
+      "Tooltip": "Carry on only if an audio channel is in the chosen state.",
+      "Icon": "condition",
+      "States": [
+        {
+          "Image": "condition"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "VisibleInActionsList": false,
+      "x-myxstream": {
+        "defaultTitle": "Audio condition",
+        "aliases": [
+          "Condition"
+        ],
+        "containers": [
+          "multiAction"
+        ]
+      }
+    }
+  ]
+}

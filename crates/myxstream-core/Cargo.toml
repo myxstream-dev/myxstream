@@ -1,0 +1,30 @@
+[package]
+name = "myxstream-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+# The `SkinSource` change stream; no tokio type in Tier 0.
+futures-core.workspace = true
+hex.workspace = true
+serde = { workspace = true, features = ["std"] }
+serde_json = { workspace = true, features = ["arbitrary_precision", "preserve_order", "std"] }
+sha2.workspace = true
+thiserror.workspace = true
+time.workspace = true
+toml = { workspace = true, features = ["parse", "serde", "std"] }
+toml_edit.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+proptest = { workspace = true, features = ["std"] }
+# The abort-hook test's re-executed child marks itself non-dumpable before
+# it aborts, so no core dump reaches the system crash reporter.
+rustix = { workspace = true, features = ["process"] }
+serde = { workspace = true, features = ["derive", "std"] }
+
+[lints]
+workspace = true

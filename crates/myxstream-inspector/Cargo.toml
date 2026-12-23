@@ -1,0 +1,48 @@
+[package]
+name = "myxstream-inspector"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+anyhow.workspace = true
+# Direct GTK3 only for `glib::set_prgname` (the Wayland app_id), the GTK
+# init check, the native chrome widgets, their CSS and the badged dialogs.
+# Never the glib `str_iter`/`VariantStrIter` APIs (RUSTSEC-2024-0429,
+# check-deps).
+gtk.workspace = true
+# Typed script results for the theme check.
+javascriptcore-rs.workspace = true
+# The helper channel: DTOs and the symmetric peer.
+myxstream-core = { path = "../myxstream-core", version = "=0.9.8" }
+myxstream-ipc = { path = "../myxstream-ipc", version = "=0.9.8" }
+# `Roots::from_env` resolves `D/plugins` exactly as deckd does.
+myxstream-store = { path = "../myxstream-store", version = "=0.9.8" }
+# `fs`: fd 0 type check and `O_NOFOLLOW` opens;
+# `stdio`: fd 0 replaced by /dev/null once the channel is taken.
+rustix = { workspace = true, features = ["fs", "stdio", "std"] }
+# Response headers for `myx-pi:` (`X-Content-Type-Options: nosniff`): the
+# 4.1 API takes them only as a response-type `SoupMessageHeaders`. The same
+# version webkit2gtk locks.
+soup3.workspace = true
+# tao defaults (rwh_06, x11, dbus) stay off: the window is GTK-only and is
+# never registered on D-Bus.
+tao.workspace = true
+# The channel I/O runtime: one current-thread runtime.
+tokio = { workspace = true, features = ["macros", "net", "rt", "sync", "time"] }
+tracing = { workspace = true, features = ["std"] }
+tracing-journald.workspace = true
+tracing-subscriber = { workspace = true, features = ["env-filter", "fmt", "std"] }
+# The package scheme, WebKit's web-process sandbox, native WebSockets and
+# the navigation and dialogue policies. v2_40 supplies the main-frame response
+# flag.
+webkit2gtk = { workspace = true, features = ["v2_40"] }
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio = { workspace = true, features = ["io-util", "macros", "net", "rt", "sync", "test-util", "time"] }
+
+[lints]
+workspace = true

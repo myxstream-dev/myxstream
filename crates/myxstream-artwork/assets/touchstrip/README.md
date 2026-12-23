@@ -1,0 +1,46 @@
+# Bundled touch-strip artwork
+
+- `manifest.json` lists the artwork available to the touch-strip renderer.
+- `patterns/*.png` contains the bundled strip patterns.
+- `themes/*.png` contains the Follow-theme backgrounds.
+
+The renderer decodes the PNGs and retints patterns where required. The PNGs
+contain embedded C2PA content credentials.
+
+The artwork is licensed under GPL-3.0-or-later. See the root `LICENSE` and `NOTICE`
+files. Copyright 2026 myXstream contributors.
+
+## SHA-256
+
+```text
+024e05d46b4d12be2e34ccf1939217fe1e1bf903fb647d59bf8966eda1edbbb3  manifest.json
+39018c3836d07417992e9af8b37d0a1d226e6799516432f115c711cc76ee632a  patterns/bricks.png
+df47e86b9bb4c088faf9855f1dfa6737c9864ca039f6dbd6bb1e71af1c7362fe  patterns/dither.png
+338f6773928ba965fc509053c888d200befd9f6c401beb6f49494157eaec4a0a  patterns/dotmatrix.png
+b5a765e558cb61b3c9c0de12e47f7b4d7dfdd4bc4763826c61e4c3badbf0aedb  patterns/grid.png
+0468c1a7b335165a246ab865a34288ab86f93c11a72afcf6f3127705016236ce  patterns/hatch.png
+a9f6150dfef0181eed9b14c1d41dba16740b637f6c787d758eac8ee5c685d868  patterns/ramp.png
+36c1b924b6babd67d6d967636efc9b22251eab0e32d1a0e7c018a48f231f682c  patterns/scanlines.png
+4782f9ae210f87f834c7df77ceaa8312409675c0191679a2c71da83eaf8043c9  patterns/stars.png
+d96e03c4952673ff7211c0f3640ea497433347360945a27d4cce9b34a4834d84  patterns/synthgrid.png
+4897f2efacc12f075aaa3808b041d1b40bbd20e20cea8bae97c706fbdbf69eff  patterns/tiles.png
+04cc3d1ab40cfd8100af4398457cac967b5b9e85b38ad0e7c39f33c3ea5ea673  themes/catppuccin-latte.png
+9c9022d8c0725e24c002dc4170232bf2150ffedbf84cd0aa1e83401f604a5fbc  themes/catppuccin.png
+ad7fa091882e0f2fd4a884fbeb809eece69ca4b1e2f2bf3bf008a5743fe014c5  themes/ethereal.png
+61d89b0640c50a29b9db5a90b805196641c5cb9a4165dd0d8f2f854308d20edb  themes/everforest.png
+8421043e9375cc3441a98ed23806d5d258b8771187ffe8b219f1deabd2f23cb2  themes/flexoki-light.png
+4cb538255aee6daca34e51933f7f13895485f3b8fedaf9c57f645dd2df34f81d  themes/gruvbox.png
+e4d434a5ebba2cc57c709f795b47feb4d209633a463b6c1ebe53fb57fd83be1f  themes/hackerman.png
+f1e68bdbf3602a11891ab4ed708e259dda203f7e7a4316b1d79e1217cdc1b475  themes/kanagawa.png
+c632288f98af13a1e2679571204a43dc54f035f39ecae1cc100da636b6e6badc  themes/lumon.png
+6727520213c652361afebe77680fa9fa65e3ca8139e779a132531aef041a2409  themes/matte-black.png
+f13a5e06bb32cdcbb9bcd19067903650ae88df2cdabfcfbd154049e019d1c080  themes/miasma.png
+4a33f305353465b1374ab5de3c6507f5576505e22c0696601beef1bd7ad283d6  themes/nord.png
+326a0f627cde513dae96826d8a5e01f78fe2e3df28be9891c9761fc37dfcf590  themes/osaka-jade.png
+d9341e3a0fb496a20b1dc153eee4c392069e591f6fbb7c77dde2f2af61a02e1c  themes/retro-82.png
+1f37d7a9c94f9a82a43c4c9f4c4e601938266635bae17177038dd84aaff65f58  themes/ristretto.png
+dd78d576eb204193697df8614c57a67ec87dbad6df619f2c87c37015330fa949  themes/rose-pine.png
+98f4eff9bc2767c6fc3c7c90144da0deae877c979d7ec06e2dffdc740239ccbd  themes/tokyo-night.png
+dd107665af467ff2c0368a89fe93038498ddff2f3f42c74f98ac146739491766  themes/vantablack.png
+bba5d818664ae42fa449259b8bbb6a0adb5f2c790b135481e1daa4ba66e22cc2  themes/white.png
+```

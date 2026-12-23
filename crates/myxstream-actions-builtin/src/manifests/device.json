@@ -1,0 +1,359 @@
+{
+  "Name": "Device Control",
+  "Category": "Device Control",
+  "CategoryIcon": "cat-device",
+  "Icon": "cat-device",
+  "Version": "1.1.0",
+  "x-myxstream": {
+    "categoryId": "device",
+    "order": 30,
+    "role": "yellow"
+  },
+  "Actions": [
+    {
+      "UUID": "app.myxstream.deck.brightness",
+      "Name": "Brightness",
+      "Tooltip": "Make the Stream Deck brighter or darker, or set a level.",
+      "Icon": "brightness-up",
+      "States": [
+        {
+          "Image": "brightness-up"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "x-myxstream": {
+        "aliases": [
+          "Set brightness",
+          "Display",
+          "Deck"
+        ],
+        "containers": [
+          "multiAction",
+          "keyLogic",
+          "actionWheel",
+          "actionTrigger"
+        ],
+        "settings": [
+          {
+            "key": "device",
+            "type": "select",
+            "label": "Deck",
+            "default": "this",
+            "source": "decks",
+            "options": [
+              {
+                "value": "this",
+                "label": "This deck"
+              },
+              {
+                "value": "all",
+                "label": "All decks"
+              },
+              "--"
+            ]
+          },
+          {
+            "key": "action",
+            "type": "select",
+            "label": "Action",
+            "default": "brighter",
+            "optionPreview": true,
+            "options": [
+              {
+                "value": "brighter",
+                "label": "Brighter"
+              },
+              {
+                "value": "darker",
+                "label": "Darker"
+              },
+              "--",
+              {
+                "value": "maximum",
+                "label": "Maximum"
+              },
+              {
+                "value": "high",
+                "label": "High"
+              },
+              {
+                "value": "medium",
+                "label": "Medium"
+              },
+              {
+                "value": "low",
+                "label": "Low"
+              },
+              {
+                "value": "minimum",
+                "label": "Minimum"
+              },
+              "--",
+              {
+                "value": "level",
+                "label": "Custom level"
+              }
+            ]
+          },
+          {
+            "key": "percent",
+            "type": "int",
+            "label": "Level",
+            "default": 50,
+            "min": 0,
+            "max": 100,
+            "suffix": "%",
+            "visibleWhen": "action == \"level\""
+          },
+          {
+            "key": "step",
+            "type": "int",
+            "label": "Step",
+            "default": 10,
+            "min": 1,
+            "max": 100,
+            "suffix": "%",
+            "visibleWhen": "action in [\"brighter\", \"darker\"]"
+          }
+        ]
+      }
+    },
+    {
+      "UUID": "app.myxstream.deck.brightness-dial",
+      "Name": "Brightness",
+      "Tooltip": "Turn to change the Stream Deck's brightness.",
+      "Icon": "brightness-medium",
+      "States": [
+        {
+          "Image": "brightness-medium"
+        }
+      ],
+      "Controllers": [
+        "Encoder"
+      ],
+      "SupportedInMultiActions": false,
+      "Encoder": {
+        "layout": "$B1",
+        "StackColor": "#e0dd3d",
+        "TriggerDescription": {
+          "Rotate": "Adjust brightness"
+        }
+      },
+      "x-myxstream": {
+        "aliases": [
+          "Brightness dial",
+          "Display",
+          "Deck"
+        ],
+        "containers": [
+          "dialStack"
+        ],
+        "faces": [
+          { "controller": "Encoder", "reads": ["title", "showTitle", "titleStyle", "titleSize"] }
+        ],
+        "settings": [
+          {
+            "key": "device",
+            "type": "select",
+            "label": "Deck",
+            "default": "this",
+            "source": "decks",
+            "options": [
+              {
+                "value": "this",
+                "label": "This deck"
+              },
+              {
+                "value": "all",
+                "label": "All decks"
+              },
+              "--"
+            ]
+          },
+          {
+            "key": "face", "type": "select", "label": "Style", "default": "v1",
+            "controller": "Encoder", "tab": "appearance", "zone": "face", "optionPreview": true,
+            "options": [
+              { "value": "v1", "label": "Fader" },
+              { "value": "v2", "label": "Arc" },
+              { "value": "v3", "label": "Segments" },
+              { "value": "v4", "label": "Big number" }
+            ]
+          },
+          {
+            "key": "levelColour", "type": "select", "label": "Level colour", "default": "yellow",
+            "controller": "Encoder", "tab": "appearance", "zone": "face", "optionPreview": "swatch",
+            "options": [
+              { "value": "fg_bright", "label": "Foreground" },
+              { "value": "fg_dim", "label": "Dim foreground" },
+              { "value": "surface_2", "label": "Surface" },
+              { "value": "key_ground", "label": "Key ground" },
+              { "value": "bg_deep", "label": "Deep ground" },
+              { "value": "red", "label": "Theme Colour 1", "neutralLabel": "Red" },
+              { "value": "orange", "label": "Theme Colour 2", "neutralLabel": "Orange" },
+              { "value": "yellow", "label": "Theme Colour 3", "neutralLabel": "Yellow" },
+              { "value": "green", "label": "Theme Colour 4", "neutralLabel": "Green" },
+              { "value": "cyan", "label": "Theme Colour 5", "neutralLabel": "Cyan" },
+              { "value": "blue", "label": "Theme Colour 6", "neutralLabel": "Blue" },
+              { "value": "magenta", "label": "Theme Colour 7", "neutralLabel": "Magenta" }
+            ]
+          },
+          {
+            "hidden": true, "key": "background", "type": "select", "label": "Background", "default": "plate",
+            "controller": "Encoder", "tab": "appearance", "zone": "face", "optionPreview": true,
+            "hideWithImage": true,
+            "options": [
+              { "value": "plate", "label": "Plate" },
+              { "value": "transparent", "label": "Transparent" }
+            ]
+          },
+          {
+            "hidden": true, "key": "plateColour", "type": "select", "label": "Plate colour", "default": "key_ground",
+            "controller": "Encoder", "tab": "appearance", "zone": "face", "optionPreview": true,
+            "hideWithImage": true, "visibleWhen": "background == \"plate\"",
+            "options": "deckPalette"
+          },
+          {
+            "key": "step",
+            "type": "int",
+            "label": "Step per tick",
+            "default": 5,
+            "min": 1,
+            "max": 25,
+            "suffix": "%"
+          }
+        ]
+      }
+    },
+    {
+      "UUID": "app.myxstream.deck.display",
+      "Name": "Sleep",
+      "Tooltip": "Put a Stream Deck to sleep, wake it, or start its screensaver.",
+      "Icon": "sleep",
+      "States": [
+        {
+          "Image": "sleep"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "x-myxstream": {
+        "terminalLastOperations": [
+          "sleep",
+          "screensaver"
+        ],
+        "aliases": [
+          "Display power",
+          "Wake",
+          "Screensaver",
+          "Deck"
+        ],
+        "containers": [
+          "multiAction",
+          "keyLogic",
+          "actionWheel",
+          "actionTrigger"
+        ],
+        "settings": [
+          {
+            "key": "device",
+            "type": "select",
+            "label": "Deck",
+            "default": "this",
+            "source": "decks",
+            "options": [
+              {
+                "value": "this",
+                "label": "This deck"
+              },
+              {
+                "value": "all",
+                "label": "All decks"
+              },
+              "--"
+            ]
+          },
+          {
+            "key": "operation",
+            "type": "select",
+            "label": "Action",
+            "default": "sleep",
+            "options": [
+              {
+                "value": "sleep",
+                "label": "Sleep"
+              },
+              {
+                "value": "wake",
+                "label": "Wake"
+              },
+              {
+                "value": "screensaver",
+                "label": "Start screensaver"
+              }
+            ]
+          },
+          {
+            "type": "helper",
+            "text": "Change sleep timing and the screensaver in Settings → Devices."
+          },
+          {
+            "type": "button",
+            "key": "openSettings",
+            "label": "Open Settings…",
+            "route": "settings.devices"
+          }
+        ]
+      }
+    },
+    {
+      "UUID": "app.myxstream.deck.virtual-toggle",
+      "Name": "Toggle Virtual Deck",
+      "Tooltip": "Show or hide a virtual Stream Deck window.",
+      "Icon": "cat-device",
+      "States": [
+        {
+          "Image": "virtual-shown",
+          "Name": "Shown"
+        },
+        {
+          "Image": "virtual-hidden",
+          "Name": "Hidden"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "x-myxstream": {
+        "setState": true,
+        "aliases": [
+          "Virtual deck",
+          "Show deck",
+          "Hide deck",
+          "Deck"
+        ],
+        "containers": [
+          "multiAction",
+          "keyLogic",
+          "actionWheel",
+          "actionTrigger"
+        ],
+        "settings": [
+          {
+            "key": "device",
+            "type": "select",
+            "label": "Virtual deck",
+            "default": "",
+            "source": "virtualDecks"
+          }
+        ]
+      }
+    }
+  ]
+}

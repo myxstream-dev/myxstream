@@ -1,0 +1,17 @@
+accepted = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    "BSL-1.0",
+    "GPL-3.0-or-later",
+]
+# Keep the release build graph, including the dependencies of host proc macros.
+ignore-dev-dependencies = true
+
+[hexf-parse]
+accepted = ["CC0-1.0"]

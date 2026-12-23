@@ -1,0 +1,55 @@
+[package]
+name = "myxstream-widgets"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+default = []
+# Diagnostic carousel frame traces never ship in the
+# default/release feature set. The GUI forwards its instrument feature here.
+instrument = []
+# Screen crates enable this from their dev-dependencies to load captured layout
+# dumps and run the ui-diff tier comparators (`test_support`).
+test-support = ["dep:myxstream-render", "dep:resvg", "dep:sha2"]
+
+[dependencies]
+iced = { workspace = true, features = ["wgpu", "tiny-skia", "crisp", "wayland", "x11", "tokio", "canvas", "svg", "image-without-codecs", "advanced"] }
+lru.workspace = true
+# The schema grammar the field registry renders.
+myxstream-actions = { path = "../myxstream-actions", version = "=0.9.8" }
+myxstream-artwork = { path = "../myxstream-artwork", version = "=0.9.8" }
+myxstream-core = { path = "../myxstream-core", version = "=0.9.8" }
+myxstream-render = { path = "../myxstream-render", version = "=0.9.8", optional = true }
+resvg = { workspace = true, optional = true }
+serde = { workspace = true, features = ["derive", "std"] }
+# `preserve_order`: dumps keep their key order.
+serde_json = { workspace = true, features = ["preserve_order", "std"] }
+sha2 = { workspace = true, optional = true }
+thiserror.workspace = true
+# The carousel's CPU page-face composition. The
+# exact package iced already resolves through `iced_tiny_skia`, so it adds no
+# lock entry.
+tiny-skia = { workspace = true, features = ["std"] }
+tracing.workspace = true
+unicode-segmentation.workspace = true
+
+[dev-dependencies]
+iced_test.workspace = true
+myxstream-sounds = { path = "../myxstream-sounds", version = "=0.9.8" }
+myxstream-render = { path = "../myxstream-render", version = "=0.9.8" }
+# Semantics snapshots (`src/om/**/snapshots`), the brief's insta rule.
+insta.workspace = true
+pretty_assertions.workspace = true
+proptest = { workspace = true, features = ["std"] }
+# The unit tests compile `test_support` without the feature; they need the
+# same crates the feature brings in.
+resvg.workspace = true
+sha2.workspace = true
+# Deck tests encode PNG fixtures for the artwork decode seam.
+tiny-skia = { workspace = true, features = ["png-format"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,31 @@
+[package]
+name = "myxstream-deck-model"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+hex.workspace = true
+# Shared value types (Id, Digest, Asset, PackageId, colours,
+# Timestamp) and the TOML document layer for the device settings codec
+# (Tier 0 -> Tier 0).
+myxstream-core = { path = "../myxstream-core", version = "=0.9.8" }
+serde = { workspace = true, features = ["derive", "std"] }
+serde_json = { workspace = true, features = ["arbitrary_precision", "preserve_order", "raw_value", "std"] }
+sha2.workspace = true
+thiserror.workspace = true
+# `Timestamp`: normalise a stored offset to UTC and write `Z`.
+time.workspace = true
+
+[dev-dependencies]
+# Property tests of the store codecs (model -> bytes -> model; unknown
+# members; generated ids).
+proptest = { workspace = true, features = ["std"] }
+# Keep the load-memory test's expected allocator abort away from the desktop
+# crash reporter by marking only its re-executed child non-dumpable.
+rustix = { workspace = true, features = ["process"] }
+
+[lints]
+workspace = true

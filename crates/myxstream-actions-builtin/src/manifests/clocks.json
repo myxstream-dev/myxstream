@@ -1,0 +1,588 @@
+{
+  "Name": "Clocks",
+  "Category": "Clocks",
+  "CategoryIcon": "cat-clocks",
+  "Icon": "cat-clocks",
+  "Version": "1.0.0",
+  "x-myxstream": {
+    "categoryId": "clocks",
+    "order": 20,
+    "role": "cyan"
+  },
+  "Actions": [
+    {
+      "UUID": "app.myxstream.clocks.clock",
+      "Name": "Clock",
+      "Tooltip": "Show the time, in one of ten original faces.",
+      "Icon": "clock",
+      "States": [
+        {
+          "Image": "clock"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "SupportedInMultiActions": false,
+      "Encoder": {
+        "layout": "$A0",
+        "StackColor": "#0000FF",
+        "TriggerDescription": {
+          "Rotate": "Next location, or set the timer",
+          "Touch": "Next location"
+        }
+      },
+      "x-myxstream": {
+        "wheelFace": "standaloneDial",
+        "aliases": [
+          "Time",
+          "Clock",
+          "Date"
+        ],
+        "defaultTitle": "",
+        "titlePlaceholder": "Location name",
+        "containers": [
+          "keyLogic",
+          "actionWheel",
+          "actionTrigger",
+          "dialStack"
+        ],
+        "faces": [
+          { "controller": "Keypad", "reads": ["title", "showTitle", "titleStyle", "titleSize", "image"] },
+          { "controller": "Encoder", "reads": ["title", "showTitle", "titleStyle", "titleSize"] }
+        ],
+        "settings": [
+          {
+            "key": "face",
+            "type": "select",
+            "label": "Style",
+            "default": "default",
+            "tab": "appearance",
+            "zone": "face",
+            "optionPreview": true,
+            "retiredOptions": { "seg7": "seg7-rounded" },
+            "options": [
+              {
+                "value": "classic",
+                "label": "Classic"
+              },
+              {
+                "value": "minimal",
+                "label": "Minimal"
+              },
+              {
+                "value": "railway",
+                "label": "Railway"
+              },
+              {
+                "value": "bold",
+                "label": "Bold"
+              },
+              "--",
+              {
+                "value": "default",
+                "label": "Digital"
+              },
+              {
+                "value": "thin",
+                "label": "Digital Thin"
+              },
+              {
+                "value": "heavy",
+                "label": "Digital Heavy"
+              },
+              {
+                "value": "stacked",
+                "label": "Stacked"
+              },
+              "--",
+              {
+                "value": "seg7-rounded",
+                "label": "Rounded Segment"
+              },
+              {
+                "value": "dots",
+                "label": "Dot Matrix"
+              }
+            ]
+          },
+          {
+            "key": "showDate",
+            "type": "checkbox",
+            "label": "Date",
+            "default": false,
+            "tab": "appearance", "zone": "face", "row": "show", "rowLabel": "Show"
+          },
+          {
+            "key": "showWeekday",
+            "type": "checkbox",
+            "label": "Weekday",
+            "default": false,
+            "tab": "appearance", "zone": "face", "row": "show"
+          },
+          {
+            "key": "showSeconds",
+            "type": "checkbox",
+            "label": "Seconds",
+            "default": false,
+            "tab": "appearance", "zone": "face", "row": "show"
+          },
+          {
+            "key": "showFace",
+            "type": "checkbox",
+            "label": "Disc",
+            "default": true,
+            "tab": "appearance", "zone": "face", "row": "show",
+            "visibleWhen": "face in [\"classic\", \"minimal\", \"railway\", \"bold\"]"
+          },
+          {
+            "key": "hour12",
+            "type": "checkbox",
+            "label": "12-hour",
+            "default": false,
+            "tab": "appearance", "zone": "face", "row": "format", "rowLabel": "Format"
+          },
+          {
+            "key": "flashColons",
+            "type": "checkbox",
+            "label": "Flash colons",
+            "default": false,
+            "tab": "appearance", "zone": "face", "row": "format",
+            "visibleWhen": "face in [\"default\", \"thin\", \"heavy\", \"stacked\"]"
+          },
+          {
+            "key": "stripColons",
+            "type": "checkbox",
+            "label": "Strip colons",
+            "default": false,
+            "tab": "appearance", "zone": "face", "row": "format",
+            "visibleWhen": "face in [\"seg7-rounded\", \"dots\"]"
+          },
+          {
+            "key": "timeColour",
+            "type": "select",
+            "label": "Time colour",
+            "default": "fg_bright",
+            "tab": "appearance", "zone": "face", "row": "colours", "optionPreview": "swatch",
+            "options": [
+              {
+                "value": "fg_bright",
+                "label": "Foreground"
+              },
+              {
+                "value": "fg_dim",
+                "label": "Dim foreground"
+              },
+              {
+                "value": "surface_2",
+                "label": "Surface"
+              },
+              {
+                "value": "key_ground",
+                "label": "Key ground"
+              },
+              {
+                "value": "bg_deep",
+                "label": "Deep ground"
+              },
+              {
+                "value": "red",
+                "label": "Theme Colour 1",
+                "neutralLabel": "Red"
+              },
+              {
+                "value": "orange",
+                "label": "Theme Colour 2",
+                "neutralLabel": "Orange"
+              },
+              {
+                "value": "yellow",
+                "label": "Theme Colour 3",
+                "neutralLabel": "Yellow"
+              },
+              {
+                "value": "green",
+                "label": "Theme Colour 4",
+                "neutralLabel": "Green"
+              },
+              {
+                "value": "cyan",
+                "label": "Theme Colour 5",
+                "neutralLabel": "Cyan"
+              },
+              {
+                "value": "blue",
+                "label": "Theme Colour 6",
+                "neutralLabel": "Blue"
+              },
+              {
+                "value": "magenta",
+                "label": "Theme Colour 7",
+                "neutralLabel": "Magenta"
+              }
+            ]
+          },
+          {
+            "key": "dateColour",
+            "type": "select",
+            "label": "Date colour",
+            "default": "fg_bright",
+            "tab": "appearance", "zone": "face", "row": "colours", "optionPreview": "swatch",
+            "options": [
+              {
+                "value": "fg_bright",
+                "label": "Foreground"
+              },
+              {
+                "value": "fg_dim",
+                "label": "Dim foreground"
+              },
+              {
+                "value": "surface_2",
+                "label": "Surface"
+              },
+              {
+                "value": "key_ground",
+                "label": "Key ground"
+              },
+              {
+                "value": "bg_deep",
+                "label": "Deep ground"
+              },
+              {
+                "value": "red",
+                "label": "Theme Colour 1",
+                "neutralLabel": "Red"
+              },
+              {
+                "value": "orange",
+                "label": "Theme Colour 2",
+                "neutralLabel": "Orange"
+              },
+              {
+                "value": "yellow",
+                "label": "Theme Colour 3",
+                "neutralLabel": "Yellow"
+              },
+              {
+                "value": "green",
+                "label": "Theme Colour 4",
+                "neutralLabel": "Green"
+              },
+              {
+                "value": "cyan",
+                "label": "Theme Colour 5",
+                "neutralLabel": "Cyan"
+              },
+              {
+                "value": "blue",
+                "label": "Theme Colour 6",
+                "neutralLabel": "Blue"
+              },
+              {
+                "value": "magenta",
+                "label": "Theme Colour 7",
+                "neutralLabel": "Magenta"
+              }
+            ]
+          },
+          {
+            "key": "faceColour",
+            "type": "select",
+            "label": "Face colour",
+            "default": "surface_2",
+            "tab": "appearance", "zone": "face", "optionPreview": "swatch",
+            "options": [
+              {
+                "value": "fg_bright",
+                "label": "Foreground"
+              },
+              {
+                "value": "fg_dim",
+                "label": "Dim foreground"
+              },
+              {
+                "value": "surface_2",
+                "label": "Surface"
+              },
+              {
+                "value": "key_ground",
+                "label": "Key ground"
+              },
+              {
+                "value": "bg_deep",
+                "label": "Deep ground"
+              },
+              {
+                "value": "red",
+                "label": "Theme Colour 1",
+                "neutralLabel": "Red"
+              },
+              {
+                "value": "orange",
+                "label": "Theme Colour 2",
+                "neutralLabel": "Orange"
+              },
+              {
+                "value": "yellow",
+                "label": "Theme Colour 3",
+                "neutralLabel": "Yellow"
+              },
+              {
+                "value": "green",
+                "label": "Theme Colour 4",
+                "neutralLabel": "Green"
+              },
+              {
+                "value": "cyan",
+                "label": "Theme Colour 5",
+                "neutralLabel": "Cyan"
+              },
+              {
+                "value": "blue",
+                "label": "Theme Colour 6",
+                "neutralLabel": "Blue"
+              },
+              {
+                "value": "magenta",
+                "label": "Theme Colour 7",
+                "neutralLabel": "Magenta"
+              }
+            ],
+            "visibleWhen": "face in [\"classic\", \"minimal\", \"railway\", \"bold\"]"
+          },
+          {
+            "key": "zones",
+            "type": "timezones",
+            "label": "Locations",
+            "default": [],
+            "placeholder": "Europe/London, Asia/Tokyo",
+            "helper": "IANA time zones, separated by commas. Leave empty for this computer's time zone."
+          },
+          {
+            "type": "helper", "text": "Pressing the key moves to the next location.",
+            "controller": "Keypad"
+          },
+          {
+            "key": "useTimer",
+            "type": "checkbox",
+            "label": "Use timer",
+            "default": true,
+            "controller": "Encoder",
+            "group": "Timer",
+            "helper": "Turning the dial sets a countdown, one minute per step. It plays on the selected channel."
+          },
+          {
+            "key": "channel", "type": "select", "label": "Output", "default": "system",
+            "source": "inputChannels", "options": [],
+            "helper": "Sounds play into an Audio Desk input channel, so its effects and routing apply.",
+            "controller": "Encoder", "group": "Timer", "visibleWhen": "useTimer == true"
+          },
+          {
+            "key": "volume",
+            "type": "slider",
+            "label": "Timer volume",
+            "default": 20,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "suffix": "%",
+            "controller": "Encoder",
+            "group": "Timer",
+            "visibleWhen": "useTimer == true"
+          },
+          {
+            "hidden": true, "key": "background", "type": "select", "label": "Background",
+            "default": "transparent", "optionPreview": true, "tab": "appearance", "zone": "face", "hideWithImage": true,
+            "options": [
+              { "value": "plate", "label": "Plate" },
+              { "value": "transparent", "label": "Transparent" }
+            ]
+          },
+          {
+            "hidden": true, "key": "plateColour", "type": "select", "label": "Plate colour",
+            "default": "key_ground", "optionPreview": true, "tab": "appearance", "zone": "face", "hideWithImage": true,
+            "visibleWhen": "background == \"plate\"",
+            "options": "deckPalette"
+          }
+        ]
+      }
+    },
+    {
+      "UUID": "app.myxstream.clocks.world",
+      "Name": "World Clock",
+      "Tooltip": "Show the time and daylight in another time zone.",
+      "Icon": "world-clock",
+      "States": [
+        {
+          "Image": "world-clock"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "SupportedInMultiActions": false,
+      "Encoder": {
+        "layout": "$A0",
+        "StackColor": "#0000FF",
+        "TriggerDescription": {
+          "Rotate": "Next location",
+          "Touch": "Next location"
+        }
+      },
+      "x-myxstream": {
+        "wheelFace": "standaloneDial",
+        "aliases": [
+          "Time zone",
+          "Clock",
+          "City"
+        ],
+        "defaultTitle": "",
+        "titlePlaceholder": "Location name",
+        "containers": [
+          "keyLogic",
+          "actionWheel",
+          "actionTrigger",
+          "dialStack"
+        ],
+        "faces": [
+          { "controller": "Keypad", "reads": ["title", "showTitle", "titleStyle", "titleSize", "image"] },
+          { "controller": "Encoder", "reads": ["title", "showTitle", "titleStyle", "titleSize"] }
+        ],
+        "settings": [
+          {
+            "key": "longTime",
+            "type": "checkbox",
+            "label": "Seconds",
+            "default": false,
+            "tab": "appearance", "zone": "face", "row": "show", "rowLabel": "Show"
+          },
+          {
+            "key": "showTicks",
+            "type": "checkbox",
+            "label": "Ticks",
+            "default": true,
+            "tab": "appearance", "zone": "face", "row": "show"
+          },
+          {
+            "key": "showDate", "type": "checkbox", "label": "Date", "default": false,
+            "controller": "Encoder", "tab": "appearance", "zone": "face", "row": "show"
+          },
+          {
+            "key": "hour12",
+            "type": "checkbox",
+            "label": "12-hour",
+            "default": false,
+            "tab": "appearance", "zone": "face", "row": "format", "rowLabel": "Format"
+          },
+          {
+            "key": "iconColour",
+            "type": "select",
+            "label": "Ring colour",
+            "default": "fg_bright",
+            "tab": "appearance", "zone": "face", "optionPreview": "swatch",
+            "options": [
+              { "value": "fg_bright", "label": "Foreground" },
+              { "value": "fg_dim", "label": "Dim foreground" },
+              { "value": "surface_2", "label": "Surface" },
+              { "value": "key_ground", "label": "Key ground" },
+              { "value": "bg_deep", "label": "Deep ground" },
+              { "value": "red", "label": "Theme Colour 1", "neutralLabel": "Red" },
+              { "value": "orange", "label": "Theme Colour 2", "neutralLabel": "Orange" },
+              { "value": "yellow", "label": "Theme Colour 3", "neutralLabel": "Yellow" },
+              { "value": "green", "label": "Theme Colour 4", "neutralLabel": "Green" },
+              { "value": "cyan", "label": "Theme Colour 5", "neutralLabel": "Cyan" },
+              { "value": "blue", "label": "Theme Colour 6", "neutralLabel": "Blue" },
+              { "value": "magenta", "label": "Theme Colour 7", "neutralLabel": "Magenta" }
+            ]
+          },
+          {
+            "key": "zones",
+            "type": "timezones",
+            "label": "Locations",
+            "default": [],
+            "placeholder": "Europe/London, Asia/Tokyo",
+            "helper": "IANA time zones, separated by commas. Leave empty for this computer's time zone."
+          },
+          {
+            "type": "helper", "text": "Pressing the key moves to the next location.",
+            "controller": "Keypad"
+          },
+          {
+            "hidden": true, "key": "background", "type": "select", "label": "Background",
+            "default": "transparent", "optionPreview": true, "tab": "appearance", "zone": "face", "hideWithImage": true,
+            "options": [
+              { "value": "plate", "label": "Plate" },
+              { "value": "transparent", "label": "Transparent" }
+            ]
+          },
+          {
+            "hidden": true, "key": "plateColour", "type": "select", "label": "Plate colour",
+            "default": "key_ground", "optionPreview": true, "tab": "appearance", "zone": "face", "hideWithImage": true,
+            "visibleWhen": "background == \"plate\"",
+            "options": "deckPalette"
+          }
+        ]
+      }
+    },
+    {
+      "UUID": "app.myxstream.deck.timer",
+      "Name": "Timer",
+      "Tooltip": "Count down, show the time left, then play a sound.",
+      "Icon": "timer",
+      "States": [{ "Image": "timer" }],
+      "Controllers": ["Keypad"],
+      "SupportedInMultiActions": false,
+      "x-myxstream": {
+        "aliases": ["Countdown", "Stopwatch"],
+        "containers": ["keyLogic", "actionWheel", "actionTrigger"],
+        "settings": [
+          {
+            "key": "duration", "type": "int", "label": "Duration",
+            "default": 30, "min": 1, "max": 3600, "suffix": "s", "durationFormat": true
+          },
+          {
+            "key": "sound", "type": "select", "label": "Sound", "default": "connect",
+            "options": [
+              { "value": "none", "label": "None" },
+              { "value": "connect", "label": "Connect" },
+              { "value": "connection-lost", "label": "Connection Lost" },
+              { "value": "disconnect", "label": "Disconnect" },
+              { "value": "find", "label": "Find" },
+              "--",
+              { "value": "custom", "label": "Other…" }
+            ]
+          },
+          {
+            "key": "soundFile", "type": "path", "label": "Sound file", "default": "",
+            "visibleWhen": "sound == \"custom\"", "route": "soundFile", "commit": "draft"
+          },
+          {
+            "key": "channel", "type": "select", "label": "Plays through",
+            "default": "system", "source": "inputChannels",
+            "options": [{ "value": "system", "label": "System" }, "--"],
+            "visibleWhen": "sound != \"none\"",
+            "helper": "Sounds play into an Audio Desk input channel, so its effects and routing apply."
+          },
+          {
+            "hidden": true, "key": "background", "type": "select", "label": "Background",
+            "default": "themed", "tab": "appearance", "zone": "face",
+            "options": [
+              { "value": "themed", "label": "Themed" },
+              { "value": "plate", "label": "Plate" },
+              { "value": "transparent", "label": "Transparent" }
+            ]
+          },
+          {
+            "hidden": true, "key": "plateColour", "type": "select", "label": "Plate colour",
+            "default": "key_ground", "optionPreview": "swatch", "tab": "appearance", "zone": "face",
+            "visibleWhen": "background == \"plate\"",
+            "options": "deckPalette"
+          }
+        ]
+      }
+    }
+  ]
+}

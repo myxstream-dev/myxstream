@@ -1,0 +1,723 @@
+{
+  "note": "Deck Key glyphs in library order. The role selects the glyph palette and state off marks the off side of a toggle.",
+  "keys": [
+    {
+      "glyph": "multi-run",
+      "label": "Multi Action",
+      "role": "magenta",
+      "tags": [
+        "multi action",
+        "sequence"
+      ]
+    },
+    {
+      "glyph": "multi-switch-a",
+      "label": "Multi Action Switch A",
+      "role": "magenta",
+      "tags": [
+        "multi action",
+        "switch"
+      ]
+    },
+    {
+      "glyph": "multi-switch-b",
+      "label": "Multi Action Switch B",
+      "role": "magenta",
+      "tags": [
+        "multi action",
+        "switch"
+      ]
+    },
+    {
+      "glyph": "multi-random",
+      "label": "Random Action",
+      "role": "magenta",
+      "tags": [
+        "multi action",
+        "random",
+        "shuffle"
+      ]
+    },
+    {
+      "glyph": "key-logic",
+      "label": "Key Logic",
+      "role": "magenta",
+      "tags": [
+        "multi action",
+        "press",
+        "hold"
+      ]
+    },
+    {
+      "glyph": "delay",
+      "label": "Delay",
+      "role": "magenta",
+      "tags": [
+        "multi action",
+        "wait"
+      ]
+    },
+    {
+      "glyph": "condition",
+      "label": "Condition",
+      "role": "magenta",
+      "tags": [
+        "multi action",
+        "audio",
+        "if"
+      ]
+    },
+    {
+      "glyph": "dial-stack",
+      "label": "Dial Stack",
+      "role": "magenta",
+      "tags": [
+        "multi action",
+        "dial",
+        "bank"
+      ]
+    },
+    {
+      "glyph": "action-wheel",
+      "label": "Action Wheel",
+      "role": "magenta",
+      "tags": [
+        "multi action",
+        "dial",
+        "selector"
+      ]
+    },
+    {
+      "glyph": "action-trigger",
+      "label": "Action Trigger",
+      "role": "magenta",
+      "tags": [
+        "multi action",
+        "dial",
+        "trigger"
+      ]
+    },
+    {
+      "glyph": "trig-push",
+      "label": "Dial push",
+      "role": "magenta",
+      "tags": [
+        "multi action",
+        "dial",
+        "trigger",
+        "gesture"
+      ]
+    },
+    {
+      "glyph": "trig-rotate",
+      "label": "Dial rotate",
+      "role": "magenta",
+      "tags": [
+        "multi action",
+        "dial",
+        "trigger",
+        "gesture"
+      ]
+    },
+    {
+      "glyph": "trig-touch",
+      "label": "Touch tap",
+      "role": "magenta",
+      "tags": [
+        "multi action",
+        "touch",
+        "trigger",
+        "gesture"
+      ]
+    },
+    {
+      "glyph": "trig-longtouch",
+      "label": "Touch hold",
+      "role": "magenta",
+      "tags": [
+        "multi action",
+        "touch",
+        "trigger",
+        "gesture"
+      ]
+    },
+    {
+      "glyph": "cat-multiaction",
+      "label": "Multi Action category",
+      "role": "magenta",
+      "tags": [
+        "multi action",
+        "category"
+      ]
+    },
+    {
+      "glyph": "page-goto",
+      "label": "Go to page",
+      "role": "nav",
+      "tags": [
+        "navigation",
+        "page"
+      ]
+    },
+    {
+      "glyph": "page-home",
+      "label": "First page",
+      "role": "nav",
+      "tags": [
+        "navigation",
+        "page",
+        "home"
+      ]
+    },
+    {
+      "glyph": "page-indicator",
+      "label": "Page indicator",
+      "role": "nav",
+      "tags": [
+        "navigation",
+        "page"
+      ]
+    },
+    {
+      "glyph": "profile-switch",
+      "label": "Switch profile",
+      "role": "nav",
+      "tags": [
+        "navigation",
+        "profile"
+      ]
+    },
+    {
+      "glyph": "cat-navigation",
+      "label": "Navigation category",
+      "role": "nav",
+      "tags": [
+        "navigation",
+        "category"
+      ]
+    },
+    {
+      "glyph": "sound-play",
+      "label": "Play audio",
+      "role": "green",
+      "tags": [
+        "soundboard",
+        "sound",
+        "play"
+      ]
+    },
+    {
+      "glyph": "sound-stop",
+      "label": "Stop audio",
+      "role": "green",
+      "tags": [
+        "soundboard",
+        "sound",
+        "stop"
+      ]
+    },
+    {
+      "glyph": "brightness-up",
+      "label": "Brightness up",
+      "role": "yellow",
+      "tags": [
+        "device",
+        "brightness"
+      ]
+    },
+    {
+      "glyph": "brightness-down",
+      "label": "Brightness down",
+      "role": "yellow",
+      "tags": [
+        "device",
+        "brightness"
+      ]
+    },
+    {
+      "glyph": "brightness-min",
+      "label": "Brightness minimum",
+      "role": "yellow",
+      "tags": [
+        "device",
+        "brightness"
+      ]
+    },
+    {
+      "glyph": "brightness-low",
+      "label": "Brightness low",
+      "role": "yellow",
+      "tags": [
+        "device",
+        "brightness"
+      ]
+    },
+    {
+      "glyph": "brightness-medium",
+      "label": "Brightness medium",
+      "role": "yellow",
+      "tags": [
+        "device",
+        "brightness"
+      ]
+    },
+    {
+      "glyph": "brightness-high",
+      "label": "Brightness high",
+      "role": "yellow",
+      "tags": [
+        "device",
+        "brightness"
+      ]
+    },
+    {
+      "glyph": "brightness-max",
+      "label": "Brightness maximum",
+      "role": "yellow",
+      "tags": [
+        "device",
+        "brightness"
+      ]
+    },
+    {
+      "glyph": "sleep",
+      "label": "Sleep",
+      "role": "yellow",
+      "tags": [
+        "device",
+        "display",
+        "off"
+      ]
+    },
+    {
+      "glyph": "timer",
+      "label": "Timer",
+      "role": "yellow",
+      "tags": [
+        "device",
+        "countdown",
+        "stopwatch"
+      ]
+    },
+    {
+      "glyph": "cat-device",
+      "label": "Device Control category",
+      "role": "yellow",
+      "tags": [
+        "device",
+        "category"
+      ]
+    },
+    {
+      "glyph": "hotkey",
+      "label": "Hotkey",
+      "role": "cyan",
+      "tags": [
+        "system",
+        "keyboard",
+        "shortcut"
+      ]
+    },
+    {
+      "glyph": "hotkey-switch-on",
+      "label": "Hotkey Switch on",
+      "role": "cyan",
+      "tags": [
+        "system",
+        "keyboard",
+        "toggle"
+      ]
+    },
+    {
+      "glyph": "hotkey-switch-off",
+      "label": "Hotkey Switch off",
+      "role": "cyan",
+      "state": "off",
+      "tags": [
+        "system",
+        "keyboard",
+        "toggle"
+      ]
+    },
+    {
+      "glyph": "hotkey-dial",
+      "label": "Hotkey dial",
+      "role": "cyan",
+      "tags": [
+        "system",
+        "keyboard",
+        "dial"
+      ]
+    },
+    {
+      "glyph": "text",
+      "label": "Text",
+      "role": "cyan",
+      "tags": [
+        "system",
+        "type",
+        "keyboard"
+      ]
+    },
+    {
+      "glyph": "open",
+      "label": "Open file or folder",
+      "role": "cyan",
+      "tags": [
+        "system",
+        "file",
+        "folder"
+      ]
+    },
+    {
+      "glyph": "app",
+      "label": "Open application",
+      "role": "cyan",
+      "tags": [
+        "system",
+        "application",
+        "launch"
+      ]
+    },
+    {
+      "glyph": "close",
+      "label": "Close window",
+      "role": "cyan",
+      "tags": [
+        "system",
+        "window",
+        "quit"
+      ]
+    },
+    {
+      "glyph": "command",
+      "label": "Run command",
+      "role": "cyan",
+      "tags": [
+        "system",
+        "terminal",
+        "shell"
+      ]
+    },
+    {
+      "glyph": "website",
+      "label": "Website",
+      "role": "cyan",
+      "tags": [
+        "system",
+        "web",
+        "browser",
+        "url"
+      ]
+    },
+    {
+      "glyph": "website-get",
+      "label": "Website request",
+      "role": "cyan",
+      "tags": [
+        "system",
+        "web",
+        "url",
+        "request"
+      ]
+    },
+    {
+      "glyph": "media-play-pause",
+      "label": "Play / pause",
+      "role": "cyan",
+      "tags": [
+        "system",
+        "media",
+        "multimedia"
+      ]
+    },
+    {
+      "glyph": "media-stop",
+      "label": "Stop",
+      "role": "cyan",
+      "tags": [
+        "system",
+        "media",
+        "multimedia"
+      ]
+    },
+    {
+      "glyph": "media-prev",
+      "label": "Previous track",
+      "role": "cyan",
+      "tags": [
+        "system",
+        "media",
+        "multimedia"
+      ]
+    },
+    {
+      "glyph": "media-next",
+      "label": "Next track",
+      "role": "cyan",
+      "tags": [
+        "system",
+        "media",
+        "multimedia"
+      ]
+    },
+    {
+      "glyph": "media-dial-volume",
+      "label": "Media volume dial",
+      "role": "cyan",
+      "tags": [
+        "system",
+        "media",
+        "dial",
+        "volume"
+      ]
+    },
+    {
+      "glyph": "media-dial-player",
+      "label": "Media player dial",
+      "role": "cyan",
+      "tags": [
+        "system",
+        "media",
+        "dial"
+      ]
+    },
+    {
+      "glyph": "cat-system",
+      "label": "System category",
+      "role": "cyan",
+      "tags": [
+        "system",
+        "omarchy",
+        "category"
+      ]
+    },
+    {
+      "glyph": "info-cpu", "label": "CPU use", "role": "cyan",
+      "tags": ["system", "cpu", "processor"]
+    },
+    {
+      "glyph": "info-memory", "label": "Memory use", "role": "cyan",
+      "tags": ["system", "memory", "ram"]
+    },
+    {
+      "glyph": "info-swap", "label": "Swap use", "role": "cyan",
+      "tags": ["system", "swap", "memory"]
+    },
+    {
+      "glyph": "info-disk", "label": "Disk use", "role": "cyan",
+      "tags": ["system", "disk", "storage"]
+    },
+    {
+      "glyph": "info-temperature", "label": "CPU temperature", "role": "cyan",
+      "tags": ["system", "temperature", "cpu"]
+    },
+    {
+      "glyph": "info-battery", "label": "Battery", "role": "cyan",
+      "tags": ["system", "battery", "power"]
+    },
+    {
+      "glyph": "ai-usage", "label": "AI usage", "role": "cyan",
+      "tags": ["system", "ai", "agent", "usage"]
+    },
+    {
+      "glyph": "omarchy-menu", "label": "Omarchy menu", "role": "cyan",
+      "tags": ["system", "omarchy", "menu"]
+    },
+    {
+      "glyph": "omarchy-lock", "label": "Lock", "role": "cyan",
+      "tags": ["system", "omarchy", "lock"]
+    },
+    {
+      "glyph": "omarchy-nightlight", "label": "Night light", "role": "cyan",
+      "tags": ["system", "omarchy", "night light"]
+    },
+    {
+      "glyph": "omarchy-stay-awake", "label": "Stay awake", "role": "cyan",
+      "tags": ["system", "omarchy", "stay awake"]
+    },
+    {
+      "glyph": "clock",
+      "label": "Clock",
+      "role": "cyan",
+      "tags": [
+        "clocks",
+        "time"
+      ]
+    },
+    {
+      "glyph": "world-clock",
+      "label": "World clock",
+      "role": "cyan",
+      "tags": [
+        "clocks",
+        "time",
+        "timezone"
+      ]
+    },
+    {
+      "glyph": "cat-clocks",
+      "label": "Clocks category",
+      "role": "cyan",
+      "tags": [
+        "clocks",
+        "time",
+        "category"
+      ]
+    },
+    {
+      "glyph": "pause",
+      "label": "Pause",
+      "role": "cyan",
+      "tags": [
+        "media",
+        "pause"
+      ]
+    },
+    {
+      "glyph": "set-level",
+      "label": "Set level",
+      "role": "blue",
+      "tags": [
+        "audio",
+        "volume",
+        "level"
+      ]
+    },
+    {
+      "glyph": "airhorn",
+      "label": "Airhorn",
+      "role": "orange",
+      "tags": [
+        "sound",
+        "audio"
+      ]
+    },
+    {
+      "glyph": "slow-clap",
+      "label": "Slow clap",
+      "role": "orange",
+      "tags": [
+        "sound",
+        "audio"
+      ]
+    },
+    {
+      "glyph": "cymbal-crash",
+      "label": "Cymbal crash",
+      "role": "orange",
+      "tags": [
+        "sound",
+        "audio"
+      ]
+    },
+    {
+      "glyph": "drum-roll",
+      "label": "Drum roll",
+      "role": "orange",
+      "tags": [
+        "sound",
+        "audio"
+      ]
+    },
+    {
+      "glyph": "boing",
+      "label": "Boing",
+      "role": "orange",
+      "tags": [
+        "sound",
+        "audio"
+      ]
+    },
+    {
+      "glyph": "laser",
+      "label": "Laser",
+      "role": "orange",
+      "tags": [
+        "sound",
+        "audio"
+      ]
+    },
+    {
+      "glyph": "coin",
+      "label": "Coin",
+      "role": "orange",
+      "tags": [
+        "sound",
+        "audio"
+      ]
+    },
+    {
+      "glyph": "power-up",
+      "label": "Power-up",
+      "role": "orange",
+      "tags": [
+        "sound",
+        "audio"
+      ]
+    },
+    {
+      "glyph": "ding",
+      "label": "Ding",
+      "role": "orange",
+      "tags": [
+        "sound",
+        "audio"
+      ]
+    },
+    {
+      "glyph": "pop",
+      "label": "Pop",
+      "role": "orange",
+      "tags": [
+        "sound",
+        "audio"
+      ]
+    },
+    {
+      "glyph": "crickets",
+      "label": "Crickets",
+      "role": "orange",
+      "tags": [
+        "sound",
+        "audio"
+      ]
+    },
+    {
+      "glyph": "tada",
+      "label": "Tada",
+      "role": "orange",
+      "tags": [
+        "sound",
+        "audio"
+      ]
+    },
+    {
+      "glyph": "brightness-level",
+      "label": "Set brightness",
+      "role": "yellow",
+      "tags": [
+        "brightness",
+        "level"
+      ]
+    },
+    {
+      "glyph": "virtual-shown",
+      "label": "Show virtual device",
+      "role": "cyan",
+      "tags": [
+        "device",
+        "visible"
+      ]
+    },
+    {
+      "glyph": "virtual-hidden",
+      "label": "Hide virtual device",
+      "role": "cyan",
+      "tags": [
+        "device",
+        "hidden"
+      ]
+    }
+  ]
+}

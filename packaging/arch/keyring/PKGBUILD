@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# makepkg consumes metadata variables and injects srcdir/pkgdir at runtime.
+# shellcheck disable=SC2034,SC2154
+
+pkgname=myxstream-keyring
+pkgver=0.9.8
+pkgrel=1
+pkgdesc='Signing keys for the myXstream package repository'
+arch=(any)
+url='https://myxstream.app'
+license=(GPL-3.0-or-later)
+depends=(pacman)
+install=myxstream-keyring.install
+source=(myxstream.gpg myxstream-trusted myxstream-revoked)
+# The packager supplies the checksums for the release inputs.
+sha256sums=('UNRELEASED')
+
+package() {
+  local file
+  for file in "${source[@]}"; do
+    install -Dm0644 "$srcdir/$file" "$pkgdir/usr/share/pacman/keyrings/$file"
+  done
+}

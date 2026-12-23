@@ -1,0 +1,15 @@
+usr/
+usr/lib/
+usr/lib/myxstream/
+usr/lib/myxstream/myxstream-inspector
+usr/share/
+usr/share/licenses/
+usr/share/licenses/myxstream-pi/
+usr/share/licenses/myxstream-pi/LICENSE
+usr/share/licenses/myxstream-pi/NOTICE
+usr/share/licenses/myxstream-pi/THIRD_PARTY_CRATES.html
+usr/share/licenses/myxstream-pi/THIRD_PARTY_NOTICES.md
+usr/share/myxstream/
+usr/share/myxstream/omarchy/
+usr/share/myxstream/omarchy/apps/
+usr/share/myxstream/omarchy/apps/app.myxstream-inspector.lua

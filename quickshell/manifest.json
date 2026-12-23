@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "app.myxstream",
+  "name": "myXstream",
+  "version": "0.9.8",
+  "author": "myxstream.app",
+  "license": "GPL-3.0-or-later",
+  "description": "Multi-mix audio control and live application routing",
+  "kinds": ["service", "bar-widget"],
+  "keepLoaded": true,
+  "entryPoints": {
+    "service": "Service.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "myXstream",
+    "description": "Mix control, output selection, and application routing",
+    "category": "Audio",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

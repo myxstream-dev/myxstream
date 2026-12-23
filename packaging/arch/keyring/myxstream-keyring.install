@@ -1,0 +1,17 @@
+#!/bin/sh
+
+populate_myxstream() {
+    if usr/bin/pacman-key -l >/dev/null 2>&1; then
+        usr/bin/pacman-key --populate myxstream
+    fi
+}
+
+post_install() {
+    if [ -x usr/bin/pacman-key ]; then
+        populate_myxstream
+    fi
+}
+
+post_upgrade() {
+    populate_myxstream
+}

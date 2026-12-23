@@ -1,0 +1,28 @@
+[package]
+name = "myxstream-deck-hid"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+# Compiles the recording fake transport into the library so a
+# deckd harness build can inject it. Never enabled through a dependency edge
+# and never in packaged builds.
+dev-harness = []
+
+[dependencies]
+hidapi.workspace = true
+thiserror.workspace = true
+tracing = { workspace = true, features = ["std"] }
+
+[dev-dependencies]
+hex.workspace = true
+proptest = { workspace = true, features = ["std"] }
+serde = { workspace = true, features = ["derive", "std"] }
+serde_json = { workspace = true, features = ["std"] }
+sha2.workspace = true
+
+[lints]
+workspace = true

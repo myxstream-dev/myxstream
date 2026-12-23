@@ -1,0 +1,14 @@
+usr/
+usr/bin/
+usr/bin/myxstream-audiod
+usr/lib/
+usr/lib/systemd/
+usr/lib/systemd/user/
+usr/lib/systemd/user/myxstream-audiod.service
+usr/share/
+usr/share/licenses/
+usr/share/licenses/myxstream-audio/
+usr/share/licenses/myxstream-audio/LICENSE
+usr/share/licenses/myxstream-audio/NOTICE
+usr/share/licenses/myxstream-audio/THIRD_PARTY_CRATES.html
+usr/share/licenses/myxstream-audio/THIRD_PARTY_NOTICES.md

@@ -1,0 +1,7 @@
+[Unit]
+Description=myXstream background services
+Documentation=https://myxstream.app
+Wants=myxstream-audiod.service myxstream-deckd.service
+
+[Install]
+WantedBy=graphical-session.target

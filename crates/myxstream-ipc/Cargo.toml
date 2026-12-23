@@ -1,0 +1,33 @@
+[package]
+name = "myxstream-ipc"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+icu_normalizer = { workspace = true, features = ["compiled_data"] }
+icu_properties = { workspace = true, features = ["compiled_data"] }
+myxstream-actions = { path = "../myxstream-actions", version = "=0.9.8" }
+myxstream-core = { path = "../myxstream-core", version = "=0.9.8" }
+rustix = { workspace = true, features = ["fs", "net", "process", "std"] }
+serde = { workspace = true, features = ["derive", "std"] }
+serde_json = { workspace = true, features = ["std"] }
+thiserror.workspace = true
+# The client and the server: one task per connection
+# on a Unix socket; `rt` also gives the server its `JoinSet`.
+tokio = { workspace = true, features = ["macros", "net", "rt", "sync", "time"] }
+tracing.workspace = true
+
+[dev-dependencies]
+proptest = { workspace = true, features = ["std"] }
+tempfile.workspace = true
+tracing = { workspace = true, features = ["std"] }
+# Paused-clock tests: the client's timeout table and the server's
+# stall and incomplete-frame windows; `rt-multi-thread`
+# runs the server ordering and budget tests on a multi-thread runtime too.
+tokio = { workspace = true, features = ["rt-multi-thread", "test-util"] }
+
+[lints]
+workspace = true

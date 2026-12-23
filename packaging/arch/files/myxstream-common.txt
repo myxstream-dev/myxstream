@@ -1,0 +1,17 @@
+usr/
+usr/bin/
+usr/bin/myxstream
+usr/lib/
+usr/lib/systemd/
+usr/lib/systemd/user/
+usr/lib/systemd/user/myxstream.target
+usr/share/
+usr/share/doc/
+usr/share/doc/myxstream/
+usr/share/doc/myxstream/README.md
+usr/share/licenses/
+usr/share/licenses/myxstream-common/
+usr/share/licenses/myxstream-common/LICENSE
+usr/share/licenses/myxstream-common/NOTICE
+usr/share/licenses/myxstream-common/THIRD_PARTY_CRATES.html
+usr/share/licenses/myxstream-common/THIRD_PARTY_NOTICES.md

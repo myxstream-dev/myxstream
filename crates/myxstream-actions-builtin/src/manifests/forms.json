@@ -1,0 +1,777 @@
+{
+  "app.myxstream.deck.virtual-toggle": {
+    "presentation": {
+      "stateWhen": [
+        "The selected virtual deck is shown",
+        "The selected virtual deck is hidden"
+      ]
+    }
+  },
+  "app.myxstream.audio.mute": {
+    "settings": [
+      {
+        "key": "target",
+        "type": "target",
+        "label": "Audio target",
+        "kinds": [
+          "input",
+          "output",
+          "mix"
+        ],
+        "mixChoices": "cells"
+      },
+      {
+        "key": "step",
+        "type": "number",
+        "hidden": true,
+        "default": 0.01,
+        "min": 1e-05,
+        "max": 1
+      },
+      {
+        "key": "behaviour",
+        "type": "select",
+        "hidden": true,
+        "default": "toggle",
+        "options": [
+          {
+            "value": "toggle",
+            "label": "Toggle"
+          },
+          {
+            "value": "momentary",
+            "label": "Hold"
+          }
+        ]
+      }
+    ],
+    "presentation": {
+      "stateWhen": [
+        "{target} unmuted",
+        "{target} muted"
+      ],
+      "pressNote": "The key shows Muted whenever {target} is muted, including from the Audio Desk or the bar.",
+      "holdNote": "Tap toggles mute; hold for half a second to mute until you let go."
+    }
+  },
+  "app.myxstream.audio.volume": {
+    "settings": [
+      {
+        "key": "action",
+        "type": "select",
+        "label": "Action",
+        "default": "increase",
+        "controller": "Keypad",
+        "options": [
+          {
+            "value": "increase",
+            "label": "Increase"
+          },
+          {
+            "value": "decrease",
+            "label": "Decrease"
+          },
+          {
+            "value": "set",
+            "label": "Set to"
+          }
+        ]
+      },
+      {
+        "key": "shows",
+        "type": "select",
+        "label": "Shows",
+        "controller": "Keypad",
+        "tab": "appearance",
+        "zone": "text",
+        "effectiveDefaults": [
+          {
+            "when": "action == \"set\"",
+            "value": "action"
+          },
+          {
+            "value": "current"
+          }
+        ],
+        "options": [
+          {
+            "value": "current",
+            "label": "Current level"
+          },
+          {
+            "value": "action",
+            "label": "Action"
+          }
+        ]
+      },
+      {
+        "key": "target",
+        "type": "target",
+        "label": "Audio target",
+        "kinds": [
+          "input",
+          "output",
+          "mix"
+        ],
+        "mixChoices": "cells"
+      },
+      {
+        "key": "step",
+        "type": "number",
+        "label": "Step per tick",
+        "group": "Dial input",
+        "default": 0.01,
+        "min": 1e-05,
+        "max": 1,
+        "scale": 100,
+        "step": 0.01,
+        "suffix": "%",
+        "controller": "Encoder"
+      },
+      {
+        "key": "fineStep",
+        "type": "number",
+        "label": "Press + turn",
+        "group": "Dial input",
+        "default": 0.01,
+        "min": 1e-05,
+        "max": 1,
+        "scale": 100,
+        "step": 0.01,
+        "suffix": "%",
+        "controller": "Encoder"
+      },
+      {
+        "key": "face",
+        "type": "select",
+        "label": "Style",
+        "default": "v3",
+        "controller": "Encoder",
+        "tab": "appearance",
+        "zone": "face",
+        "optionPreview": true,
+        "options": [
+          { "value": "v1", "label": "Fader" },
+          { "value": "v2", "label": "Arc" },
+          { "value": "v3", "label": "Segments" },
+          { "value": "v4", "label": "Big number" }
+        ]
+      },
+      {
+        "hidden": true, "key": "background",
+        "type": "select",
+        "label": "Background",
+        "default": "plate",
+        "controller": "Encoder",
+        "tab": "appearance",
+        "zone": "face",
+        "optionPreview": true,
+        "options": [
+          { "value": "plate", "label": "Plate" },
+          { "value": "transparent", "label": "Transparent" }
+        ]
+      },
+      {
+        "hidden": true, "key": "plateColour",
+        "type": "select",
+        "label": "Plate colour",
+        "default": "key_ground",
+        "controller": "Encoder",
+        "tab": "appearance",
+        "zone": "face",
+        "optionPreview": true,
+        "visibleWhen": "background == \"plate\"",
+        "options": "deckPalette"
+      },
+      {
+        "key": "step",
+        "type": "number",
+        "label": "Step",
+        "default": 0.05,
+        "min": 0.01,
+        "max": 1,
+        "scale": 100,
+        "step": 0.01,
+        "suffix": "%",
+        "controller": "Keypad",
+        "visibleWhen": "action != \"set\"",
+        "omitWhenHidden": true
+      },
+      {
+        "key": "level",
+        "type": "number",
+        "label": "Level",
+        "default": 0.5,
+        "min": 0,
+        "max": 1,
+        "scale": 100,
+        "step": 0.01,
+        "suffix": "%",
+        "controller": "Keypad",
+        "visibleWhen": "action == \"set\"",
+        "omitWhenHidden": true
+      }
+    ]
+  },
+  "app.myxstream.workflow.sequence": {
+    "defaultTitle": "",
+    "titlePlaceholder": "Multi Action",
+    "settings": [
+      {
+        "key": "failurePolicy",
+        "type": "radio",
+        "label": "On failure",
+        "default": "stop",
+        "showIn": [
+          "editor",
+          "parent"
+        ],
+        "options": [
+          {
+            "value": "stop",
+            "label": "Stop"
+          },
+          {
+            "value": "continue",
+            "label": "Continue"
+          }
+        ]
+      },
+      {
+        "key": "stepTimeoutMs",
+        "type": "int",
+        "label": "Timeout per action",
+        "default": 5000,
+        "min": 100,
+        "max": 10000,
+        "step": 100,
+        "suffix": " ms",
+        "showIn": [
+          "editor",
+          "parent"
+        ]
+      },
+      {
+        "key": "secondPress",
+        "type": "radio",
+        "label": "Press while running",
+        "default": "ignore",
+        "showIn": [
+          "editor",
+          "parent"
+        ],
+        "options": [
+          {
+            "value": "ignore",
+            "label": "Ignore"
+          },
+          {
+            "value": "cancel",
+            "label": "Cancel"
+          }
+        ]
+      }
+    ],
+    "children": {
+      "kind": "sequence",
+      "accepts": "multiAction",
+      "controller": "Keypad",
+      "min": 0,
+      "max": 32,
+      "extra": [
+        "app.myxstream.deck.navigate"
+      ],
+      "delays": true,
+      "delayBudgetMs": 30000,
+      "editLabel": "Edit actions…",
+      "dialogTitle": "Multi Action",
+      "rules": [
+        "terminalLast",
+        "waitBudget",
+        "muteToggleOnly",
+        "knownProfile"
+      ]
+    }
+  },
+  "app.myxstream.workflow.switch": {
+    "defaultTitle": "",
+    "titlePlaceholder": "Multi Action Switch",
+    "settings": [],
+    "children": {
+      "kind": "sequence",
+      "accepts": "multiAction",
+      "controller": "Keypad",
+      "min": 0,
+      "max": 64,
+      "lists": {
+        "label": "List",
+        "options": [
+          {
+            "value": 0,
+            "label": "First press"
+          },
+          {
+            "value": 1,
+            "label": "Second press"
+          }
+        ]
+      },
+      "delays": true,
+      "editLabel": "Edit actions…",
+      "dialogTitle": "Multi Action Switch",
+      "rules": [
+        "perList",
+        "terminalLast",
+        "waitBudget",
+        "muteToggleOnly",
+        "knownProfile"
+      ]
+    }
+  },
+  "app.myxstream.workflow.random": {
+    "defaultTitle": "",
+    "titlePlaceholder": "Random Action",
+    "settings": [],
+    "children": {
+      "kind": "composition",
+      "accepts": "multiAction",
+      "controller": "Keypad",
+      "min": 0,
+      "max": 32,
+      "exclude": [
+        "app.myxstream.workflow.wait",
+        "app.myxstream.workflow.condition"
+      ],
+      "editLabel": "Edit actions…",
+      "dialogTitle": "Random Action",
+      "rules": [
+        "muteToggleOnly",
+        "knownProfile"
+      ]
+    }
+  },
+  "app.myxstream.workflow.key-logic": {
+    "defaultTitle": "",
+    "titlePlaceholder": "Key Logic",
+    "settings": [],
+    "children": {
+      "kind": "sequence",
+      "accepts": "keyLogic",
+      "controller": "Keypad",
+      "min": 0,
+      "max": 3,
+      "slots": {
+        "label": "Runs on",
+        "options": [
+          {
+            "value": "single",
+            "label": "Single press"
+          },
+          {
+            "value": "double",
+            "label": "Double press"
+          },
+          {
+            "value": "hold",
+            "label": "Hold"
+          }
+        ]
+      },
+      "editLabel": "Edit actions…",
+      "dialogTitle": "Key Logic",
+      "rules": [
+        "uniqueSlots",
+        "muteToggleOnly"
+      ]
+    }
+  },
+  "app.myxstream.dial.bank": {
+    "defaultTitle": "",
+    "titlePlaceholder": "Dial Stack",
+    "settings": [],
+    "children": {
+      "kind": "bank",
+      "accepts": "dialStack",
+      "controller": "Encoder",
+      "min": 0,
+      "max": 16,
+      "editLabel": "Edit actions…",
+      "dialogTitle": "Dial Stack",
+      "rules": []
+    }
+  },
+  "app.myxstream.dial.selector": {
+    "defaultTitle": "",
+    "titlePlaceholder": "Action Wheel",
+    "settings": [],
+    "children": {
+      "kind": "composition",
+      "accepts": "actionWheel",
+      "controller": "Keypad",
+      "min": 0,
+      "max": 16,
+      "editLabel": "Edit actions…",
+      "dialogTitle": "Action Wheel",
+      "rules": [
+        "muteToggleOnly"
+      ]
+    }
+  },
+  "app.myxstream.dial.trigger": {
+    "defaultTitle": "",
+    "titlePlaceholder": "Action Trigger",
+    "settings": [],
+    "children": {
+      "kind": "composition",
+      "accepts": "actionTrigger",
+      "controller": "Keypad",
+      "min": 0,
+      "max": 3,
+      "slots": {
+        "label": "Gesture",
+        "options": [
+          {
+            "value": "press",
+            "label": "Press"
+          },
+          {
+            "value": "rotate_ccw",
+            "label": "Turn left"
+          },
+          {
+            "value": "rotate_cw",
+            "label": "Turn right"
+          }
+        ]
+      },
+      "editLabel": "Edit actions…",
+      "dialogTitle": "Action Trigger",
+      "rules": [
+        "uniqueSlots",
+        "muteToggleOnly"
+      ]
+    }
+  },
+  "app.myxstream.workflow.wait": {
+    "settings": [
+      {
+        "key": "milliseconds",
+        "type": "int",
+        "label": "Delay",
+        "default": 1000,
+        "min": 100,
+        "max": 10000,
+        "step": 100,
+        "suffix": " ms",
+        "stepWait": true
+      }
+    ]
+  },
+  "app.myxstream.workflow.condition": {
+    "settings": [
+      {
+        "key": "target",
+        "type": "target",
+        "label": "Audio target",
+        "kinds": [
+          "input",
+          "output",
+          "mix"
+        ],
+        "mixChoices": "cells"
+      },
+      {
+        "key": "predicate",
+        "type": "select",
+        "label": "Condition",
+        "default": "available",
+        "options": [
+          {
+            "value": "available",
+            "label": "Available"
+          },
+          {
+            "value": "muted",
+            "label": "Muted"
+          },
+          {
+            "value": "unmuted",
+            "label": "Unmuted"
+          }
+        ]
+      }
+    ]
+  },
+  "app.myxstream.deck.navigate": {
+    "settings": [
+      {
+        "key": "destination",
+        "type": "select",
+        "label": "Destination",
+        "default": "home",
+        "options": [
+          {
+            "value": "next",
+            "label": "Next page"
+          },
+          {
+            "value": "previous",
+            "label": "Previous page"
+          },
+          {
+            "value": "home",
+            "label": "Home"
+          },
+          {
+            "value": "back",
+            "label": "Back",
+            "showIn": [
+              "child"
+            ]
+          },
+          {
+            "value": "page",
+            "label": "Page"
+          }
+        ]
+      },
+      {
+        "key": "pageId",
+        "type": "select",
+        "source": "pages",
+        "hidden": true,
+        "omitWhenHidden": true,
+        "default": "",
+        "visibleWhen": "destination == \"page\""
+      }
+    ]
+  },
+  "app.myxstream.desktop.command": {
+    "settings": [
+      {
+        "key": "executable",
+        "type": "path",
+        "label": "Executable",
+        "group": "Command",
+        "default": "",
+        "route": "executable",
+        "maxLength": 4096,
+        "commit": "draft"
+      },
+      {
+        "key": "startIn",
+        "type": "path",
+        "label": "Start in",
+        "group": "Command",
+        "default": "",
+        "placeholder": "Home folder",
+        "route": "folder",
+        "maxLength": 4096,
+        "commit": "draft"
+      },
+      {
+        "key": "arguments",
+        "type": "lines",
+        "label": "Arguments · one per line",
+        "group": "Command",
+        "default": [],
+        "maxItems": 32,
+        "maxLength": 4096
+      }
+    ]
+  },
+  "app.myxstream.system.omarchy": {
+    "terminalLastOperations": [
+      "lock"
+    ],
+    "settings": [
+      {
+        "key": "operation",
+        "type": "select",
+        "label": "Omarchy command",
+        "default": "menu",
+        "options": [
+          {
+            "value": "menu",
+            "label": "Menu"
+          },
+          {
+            "value": "terminal",
+            "label": "Terminal"
+          },
+          {
+            "value": "browser",
+            "label": "Browser"
+          },
+          {
+            "value": "lock",
+            "label": "Lock"
+          },
+          {
+            "value": "nightlight",
+            "label": "Night light"
+          },
+          {
+            "value": "stay-awake",
+            "label": "Stay awake"
+          }
+        ]
+      }
+    ]
+  },
+  "app.myxstream.system.info": {
+    "settings": [
+      {
+        "key": "metric",
+        "type": "select",
+        "label": "Metric",
+        "default": "cpu",
+        "options": [
+          {
+            "value": "cpu",
+            "label": "CPU use"
+          },
+          {
+            "value": "memory",
+            "label": "Memory use"
+          },
+          {
+            "value": "swap",
+            "label": "Swap use"
+          },
+          {
+            "value": "disk",
+            "label": "Disk use"
+          },
+          {
+            "value": "temperature",
+            "label": "CPU temperature"
+          },
+          {
+            "value": "battery",
+            "label": "Battery"
+          }
+        ]
+      },
+      {
+        "key": "mount",
+        "type": "text",
+        "label": "Mount point",
+        "default": "/",
+        "placeholder": "/",
+        "commit": "draft",
+        "visibleWhen": "metric == \"disk\""
+      },
+      {
+        "hidden": true, "key": "background",
+        "type": "select",
+        "label": "Background",
+        "default": "transparent",
+        "tab": "appearance",
+        "zone": "face",
+        "optionPreview": true,
+        "hideWithImage": true,
+        "options": [
+          { "value": "plate", "label": "Plate" },
+          { "value": "transparent", "label": "Transparent" }
+        ]
+      },
+      {
+        "hidden": true, "key": "plateColour",
+        "type": "select",
+        "label": "Plate colour",
+        "default": "cyan",
+        "tab": "appearance",
+        "zone": "face",
+        "optionPreview": true,
+        "hideWithImage": true,
+        "visibleWhen": "background == \"plate\"",
+        "options": "deckPalette"
+      }
+    ]
+  },
+  "app.myxstream.system.ai-usage": {
+    "settings": [
+      {
+        "key": "agent",
+        "type": "select",
+        "label": "Agent",
+        "default": "",
+        "source": "aiAgents",
+        "options": []
+      },
+      {
+        "key": "stat",
+        "type": "select",
+        "label": "Show",
+        "default": "limit-left",
+        "options": [
+          { "value": "limit-left", "label": "Limit left" },
+          { "value": "limit-used", "label": "Limit used" },
+          { "value": "reset", "label": "Time to reset" },
+          { "value": "tokens-today", "label": "Tokens today" },
+          { "value": "prompts-today", "label": "Prompts today" },
+          { "value": "sessions-today", "label": "Sessions today" }
+        ]
+      },
+      {
+        "key": "window",
+        "type": "select",
+        "label": "Limit",
+        "default": "",
+        "visibleWhen": "stat in [\"limit-left\", \"limit-used\", \"reset\"]",
+        "source": "aiLimits",
+        "options": [
+          { "value": "", "label": "First limit" }
+        ]
+      },
+      {
+        "hidden": true, "key": "background",
+        "type": "select",
+        "label": "Background",
+        "default": "transparent",
+        "tab": "appearance",
+        "zone": "face",
+        "optionPreview": true,
+        "hideWithImage": true,
+        "options": [
+          { "value": "plate", "label": "Plate" },
+          { "value": "transparent", "label": "Transparent" }
+        ]
+      },
+      {
+        "hidden": true, "key": "plateColour",
+        "type": "select",
+        "label": "Plate colour",
+        "default": "cyan",
+        "tab": "appearance",
+        "zone": "face",
+        "optionPreview": true,
+        "hideWithImage": true,
+        "visibleWhen": "background == \"plate\"",
+        "options": "deckPalette"
+      }
+    ]
+  },
+  "app.myxstream.desktop.application": {
+    "settingsPatch": {
+      "desktopId": {
+        "fillsTitle": true
+      }
+    }
+  },
+  "app.myxstream.system.close": {
+    "settingsPatch": {
+      "desktopId": {
+        "fillsTitle": true
+      }
+    }
+  },
+  "app.myxstream.desktop.shortcut": {
+    "settingsPatch": {
+      "preset": {
+        "writes": "hotkey"
+      }
+    }
+  }
+}

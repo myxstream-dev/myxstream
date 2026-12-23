@@ -1,0 +1,51 @@
+[package]
+name = "myxstream-plugins"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+# The SDK provider implements the async `ActionProvider` contract.
+async-trait.workspace = true
+futures-core.workspace = true
+# WebSocket opening handshake (`Sec-WebSocket-Accept`).
+base64 = { workspace = true, features = ["alloc"] }
+hex.workspace = true
+myxstream-actions = { path = "../myxstream-actions", version = "=0.9.8" }
+myxstream-core = { path = "../myxstream-core", version = "=0.9.8" }
+# The shared Unicode case fold for archive member collisions.
+myxstream-deck-model = { path = "../myxstream-deck-model", version = "=0.9.8" }
+# `JsonObject` is the single measuring point for plugin settings and the
+# codec value tree carries every protocol message.
+myxstream-ipc = { path = "../myxstream-ipc", version = "=0.9.8" }
+# Installed plugin and settings persistence.
+myxstream-store = { path = "../myxstream-store", version = "=0.9.8" }
+# Registration, context, inspector-session and staging ids use `getrandom(2)`.
+rustix = { workspace = true, features = ["fs", "rand", "std"] }
+# `myxstream_actions::Settings` is a `serde_json` map.
+serde_json = { workspace = true, features = ["std"] }
+sha1.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+# Installed plugin timestamps.
+time.workspace = true
+# Session and provider tasks, direct process launch and the Node.js probe.
+tokio = { workspace = true, features = ["io-util", "macros", "process", "rt", "sync", "time"] }
+tracing.workspace = true
+# Reads `.streamDeckPlugin` archives: inflate only, after
+# this crate's own strict central-directory admission.
+zip.workspace = true
+
+[dev-dependencies]
+myxstream-store = { path = "../myxstream-store", version = "=0.9.8", features = ["test-support"] }
+proptest = { workspace = true, features = ["std"] }
+tempfile.workspace = true
+# Paused-clock tests of session bounds and the Node.js probe.
+tokio = { workspace = true, features = ["io-util", "macros", "process", "rt", "sync", "test-util", "time"] }
+# Tests capture events with a thread-local subscriber.
+tracing = { workspace = true, features = ["std"] }
+
+[lints]
+workspace = true

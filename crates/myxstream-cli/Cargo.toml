@@ -1,0 +1,65 @@
+[package]
+name = "myxstream-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+# The binary is named `myxstream` in every build, so the dev stacks,
+# packaging (`/usr/bin/myxstream`) and the bind snippets agree. The program name users see is always `myxstream`,
+# independent of argv[0].
+
+[dependencies]
+# The CLI depends only on ipc, core, deck-model and the
+# actions-builtin validators.
+myxstream-core = { path = "../myxstream-core", version = "=0.9.8" }
+myxstream-ipc = { path = "../myxstream-ipc", version = "=0.9.8" }
+# Only `private_file`, the diagnostics writer the CLI shares with
+# the GUI. The CLI reads and writes no
+# store.
+myxstream-store = { path = "../myxstream-store", version = "=0.9.8" }
+# The built-in validators, action identities and container policy
+# (default features only: never `host`).
+myxstream-actions-builtin = { path = "../myxstream-actions-builtin", version = "=0.9.8" }
+# The container-policy trait the built-in policy implements
+# (the dependency rule admits `cli -> deck-model`).
+myxstream-deck-model = { path = "../myxstream-deck-model", version = "=0.9.8" }
+# Help and usage text only: the builder renders
+# `--help` and the usage block of grammar errors; user input is never parsed by
+# clap. No `color` (help is plain text), no `wrap_help` (no terminal probing,
+# so the help is the same on every terminal), no `derive`.
+clap = { workspace = true, features = ["std", "help", "usage"] }
+serde = { workspace = true, features = ["derive", "std"] }
+# `preserve_order`: daemon results are rendered in member order;
+# `arbitrary_precision`: `--params` keeps integer literals exact so values
+# outside ±(2^53−1) are refused rather than rounded.
+serde_json = { workspace = true, features = ["arbitrary_precision", "preserve_order", "std"] }
+# `fs`: `O_NOFOLLOW` opens of `--params-file`; `process`: the uid
+# for the runtime-directory fallback.
+rustix = { workspace = true, features = ["fs", "process", "std"] }
+# One short-lived, sequential process: a current-thread runtime.
+# `signal` and `sync`: SIGINT and
+# SIGTERM kill a running daemon tool's process group; `signal` adds `signal-hook-registry` to the lock.
+tokio = { workspace = true, features = ["io-util", "net", "process", "rt", "signal", "sync", "time"] }
+tracing = { workspace = true, features = ["std"] }
+# `cli.log` and the `--debug` mirror are a custom layer over the registry
+# no `fmt`, no `env-filter`.
+tracing-subscriber = { workspace = true, features = ["registry", "std"] }
+# Local time for `cli.log` timestamps from the offset the CLI
+# computes itself (src/localtime.rs).
+time = { workspace = true, features = ["std"] }
+
+[dev-dependencies]
+tempfile.workspace = true
+# Property tests: malformed `TZ` strings (src/localtime.rs).
+proptest = { workspace = true, features = ["std"] }
+# The fake daemons of tests/support run a real `myxstream-ipc` server.
+tokio = { workspace = true, features = ["macros", "net", "rt", "rt-multi-thread", "sync", "time"] }
+
+[[bin]]
+name = "myxstream"
+path = "src/main.rs"
+
+[lints]
+workspace = true

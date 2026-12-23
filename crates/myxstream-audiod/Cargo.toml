@@ -1,0 +1,56 @@
+[package]
+name = "myxstream-audiod"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+default = []
+# Compiled only into the isolated target/harness binary. Runtime
+# activation additionally requires MYXSTREAM_DEV_HARNESS_DIR.
+dev-harness = ["dep:serde_json", "serde/derive"]
+# Criterion-only access to narrow product-path seams. Packaged and ordinary
+# test binaries never compile this module.
+bench = ["dev-harness"]
+
+[dependencies]
+# The argv dispatch: derive, plain help and
+# usage text, no `color` and no `suggestions`. clap's own error exit status
+# is 2 for a usage error.
+clap = { workspace = true, features = ["derive", "error-context", "help", "std", "usage"] }
+myxstream-core = { path = "../myxstream-core", version = "=0.9.8" }
+# The tool reports (`config_tool`) and audiod's fixed error table.
+myxstream-ipc = { path = "../myxstream-ipc", version = "=0.9.8" }
+# The `mixer.toml` and `mixer-profiles.toml` codecs.
+myxstream-mixer = { path = "../myxstream-mixer", version = "=0.9.8" }
+myxstream-pw = { path = "../myxstream-pw", version = "=0.9.8" }
+# Locks, `AtomicConfig`, the restore and the `app.toml` codec.
+myxstream-store = { path = "../myxstream-store", version = "=0.9.8" }
+# `process`: the effective uid of the runtime-directory check
+# before the restore's instance lock.
+rustix = { workspace = true, features = ["fs", "process", "std"] }
+# `wire` measures DTO encodings generically (`Serialize` bound only).
+serde = { workspace = true, features = ["std"] }
+async-trait.workspace = true
+serde_json = { workspace = true, features = ["std"], optional = true }
+thiserror.workspace = true
+time = { workspace = true, features = ["std"] }
+# One multi-thread daemon runtime. Its signal streams are
+# installed immediately after the single-threaded early bind.
+tokio = { workspace = true, features = ["macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tracing = { workspace = true, features = ["std"] }
+tracing-journald.workspace = true
+# Tool-mode logging: `fmt` to stderr
+# without `ansi`, `env-filter` for `RUST_LOG`; never journald.
+tracing-subscriber = { workspace = true, features = ["env-filter", "fmt", "std"] }
+
+[dev-dependencies]
+proptest = { workspace = true, features = ["std"] }
+serde_json = { workspace = true, features = ["std"] }
+tempfile.workspace = true
+tokio = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true

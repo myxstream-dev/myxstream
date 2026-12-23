@@ -1,0 +1,20 @@
+[package]
+name = "myxstream-mixer"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+async-trait.workspace = true
+indexmap = { workspace = true, features = ["std"] }
+myxstream-core = { path = "../myxstream-core", version = "=0.9.8" }
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest = { workspace = true, features = ["std"] }
+serde_json = { workspace = true, features = ["preserve_order", "std"] }
+
+[lints]
+workspace = true

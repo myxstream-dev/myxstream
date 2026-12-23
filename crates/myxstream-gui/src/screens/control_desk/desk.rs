@@ -1,0 +1,230 @@
+//! Control Desk defaults and the complete authoring workbench implementation.
+//! `carousel_state` holds carousel state, readiness and raster inspection methods.
+//! `face_state` holds selected controls, live faces and landing-face state methods.
+//! `motion` holds workbench, sidebar and set-up motion methods.
+//! `editor_navigation` holds editor flushing, navigation and device selection methods.
+//! `synchronise` holds model synchronisation and front-face refresh methods.
+//! `rasters` holds carousel raster composition and action-tree rebuilding methods.
+//! `tray_state` holds container tray projection and mutation status methods.
+//! `setup_flow` holds deck set-up workflow and activation methods.
+//! `pages` holds page, appearance, profile and history methods.
+//! `container_writes` holds container admission, writes and editor-entry methods.
+//! `container_children` holds container child editing and page-control methods.
+//! `drag` holds control, action and nested-container drag methods.
+//! `dialogs` holds dialogue, selection-menu and device-count methods.
+
+use super::*;
+
+impl Default for ControlDesk {
+    #[expect(
+        clippy::too_many_lines,
+        reason = "one initialiser per desk state member; splitting it would only scatter the defaults"
+    )]
+    fn default() -> Self {
+        let slots = with_new_page_slot(&[]);
+        let now = Instant::now();
+        Self {
+            cover: Cover::Preparing,
+            setup: SetupFlow::Inactive,
+            setup_transition: None,
+            deck_switch: None,
+            deck_switch_fallback: None,
+            deck_switch_footer_snapshot: None,
+            theme_frame_hold: None,
+            theme_frame_status: None,
+            theme_frame_skin: None,
+            theme_frame_timed_out: None,
+            chrome_skin: None,
+            chrome_opacity: TransitionOpacity::default(),
+            setup_disconnect_notice: None,
+            setup_offered: BTreeSet::new(),
+            restore_requests: 0,
+            setup_prepared_rows: BTreeSet::new(),
+            setup_reset_waiting: BTreeSet::new(),
+            settings_reset_device: None,
+            setup_inventory_seen: false,
+            setup_offer_deferred: false,
+            setup_entry_focus_pending: false,
+            setup_origin_device: None,
+            setup_arm: SetupArm::default(),
+            setup_washes: BTreeMap::new(),
+            setup_wash_clocks: BTreeMap::new(),
+            setup_reduced: false,
+            setup_not_now_from: 0.0,
+            setup_not_now_to: 0.0,
+            setup_not_now_changed_at: now,
+            #[cfg(test)]
+            setup_review_hide_front: false,
+            selection: Selection::default(),
+            container_tray: None,
+            container_tiles: Vec::new(),
+            container_faces: BTreeMap::new(),
+            container_faces_revision: Revision::ZERO,
+            container_face_generation: 0,
+            container_face_signature: None,
+            container_tray_scroll_x: 0.0,
+            container_switch_scroll_x: BTreeMap::new(),
+            container_caption_hover: None,
+            container_caption_attention: None,
+            container_add_hover: None,
+            last_slot_activation: None,
+            selection_active: true,
+            selection_scope: None,
+            action_tab: ActionTab::Closed,
+            release_editor_for_actions: false,
+            dock_motion: DockMotion::settled(SidebarPresence::HIDDEN),
+            sidebar_skin: None,
+            editor_skin: None,
+            closing_pinned: None,
+            closing_action_tab: None,
+            dock_pinned: None,
+            dock_tab: ActionTab::Closed,
+            container_motion: ContainerMotion::settled(false),
+            deck_key_follow: None,
+            pending_cut: None,
+            place_before: DeckPlaceInputs {
+                pinned: false,
+                action_tab: ActionTab::Closed,
+                presence: SidebarPresence::HIDDEN,
+                reach: 0.0,
+            },
+            closing_container_tray: None,
+            closing_container_control: None,
+            container_control_snapshot: None,
+            part_motion: PartMotion::default(),
+            new_tile_motion: None,
+            dialog: None,
+            carousel: Carousel::new(&slots, "", Motion::default()),
+            carousel_scope: None,
+            carousel_host: None,
+            slots,
+            now,
+            busy: false,
+            error: String::new(),
+            virtual_surface_status: None,
+            virtual_surface_status_pending: None,
+            virtual_surface_status_seq: 0,
+            virtual_surface_asked_at: None,
+            ctrl_held: false,
+            save_as_name: String::new(),
+            delete_preview: None,
+            route_sheet: None,
+            device_drawer_open: false,
+            action_search: String::new(),
+            clipboard: None,
+            container_clipboard: None,
+            action_picker_device: None,
+            control_drag: None,
+            action_drag: None,
+            action_tree: action_tree_projection(ActionTreeVm::default()),
+            container_drag: None,
+            drag_refused: false,
+            pending_cross_move: None,
+            tray_move_out_history: None,
+            pending_tray_history: None,
+            container_removal_history: None,
+            pending_removal_history: None,
+            retain_container_removal_editor: false,
+            pending_container_removal_close: false,
+            promote_container_removal_close: false,
+            pending_container_removal: None,
+            pending_drop_refusal: None,
+            pending_container_confirmation: None,
+            pending_container_focus_tile: true,
+            pending_container_enter_editor: false,
+            stage_pointer_tap: None,
+            last_stage_tap: None,
+            stage_unavailable: BTreeMap::new(),
+            action_branches: BTreeMap::new(),
+            action_focus: None,
+            icons: BundledIcons::default(),
+            pending_placement_enter_editor: false,
+            pending_control_entry: None,
+            open_stage_after_save: None,
+            open_stage_child_after_save: None,
+            editor_was_pinned: false,
+            select_menu: None,
+            edit_menu: None,
+            infobar_copy_body: String::new(),
+            infobar_copy_scope: None,
+            touch_strip_copy_body: String::new(),
+            touch_strip_copy_scope: None,
+            closed_menu: None,
+            editor_status: EditorStatus::default(),
+            stale_draft_notice: false,
+            editor_flush: Box::new(UnwiredEditorFlush),
+            editor_flush_requested: false,
+            pending_navigation: None,
+            navigation_after_editor_write: None,
+            editor_writing: false,
+            navigation_after_commit: None,
+            page_affordances_started: None,
+            created_raster_seed: None,
+            faces: FaceCache::default(),
+            cold_page_handoff_pending: false,
+            authored_face_ids: BTreeMap::new(),
+            authored_pages: BTreeMap::new(),
+            authored_key: None,
+            carousel_palette_identity: None,
+            preview_faces: None,
+            carousel_raster_signature: None,
+            carousel_raster_inputs: BTreeMap::new(),
+            carousel_current_raster_pending: None,
+            carousel_raster_pending: None,
+            carousel_raster_retry: None,
+            carousel_counters: CarouselCounters::default(),
+            carousel_rasters: Arc::new(HashMap::new()),
+            dirty_carousel_rasters: BTreeSet::new(),
+            dirty_carousel_event: None,
+            #[cfg(test)]
+            carousel_seeded_raster: None,
+            new_page_raster: None,
+            appearance: AppearanceDraft::default(),
+            appearance_opener: None,
+            appearance_preview_generation: 0,
+            touch_previews: BTreeMap::new(),
+            touch_previews_digest: None,
+            touch_previews_token: None,
+            touch_picker: None,
+            touch_copy_opener: None,
+            colour: None,
+            pending_assign: None,
+            pinned: None,
+            remove_target: None,
+            preserve_pin_on_sync: false,
+            settings_request: None,
+            pending_live_page: None,
+            pending_live_profile: None,
+            operation_notice: String::new(),
+            save_as_notice: None,
+            notice_until: None,
+            busy_press_baseline: None,
+            footer_hint: String::new(),
+            footer_status: String::new(),
+            narrow: false,
+            submitted: false,
+            undo_pending: false,
+            delete_reason: Some("Select a profile to delete."),
+            can_live_edit: false,
+            touch_value: "none".to_owned(),
+            follow_label: "",
+            touch_anchor: Rectangle::default(),
+            edit_menu_invocation: (Rectangle::default(), super::EditMenuTarget::Deck),
+            touch_display_anchor: None,
+        }
+    }
+}
+
+mod carousel_state;
+mod container_children;
+mod container_writes;
+mod dialogs;
+mod drag;
+mod editor_navigation;
+mod face_state;
+mod motion;
+mod pages;
+mod rasters;
+mod setup_flow;
+mod synchronise;
+mod tray_state;

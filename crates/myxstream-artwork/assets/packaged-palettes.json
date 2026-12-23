@@ -1,0 +1,106 @@
+{
+ "touchStripBase": "tokyo-night",
+ "screensaverBase": "tokyo-night",
+ "palettes": {
+  "tokyo-night": {
+   "bg": "#1A1B26",
+   "bgd": "#0E0E14",
+   "fg": "#A9B1D6",
+   "fgb": "#C0CAF5",
+   "accent": "#7AA2F7",
+   "dim": "#414868",
+   "red": "#F7768E",
+   "orange": "#EB927B",
+   "yellow": "#E0AF68",
+   "cyan": "#449DAB",
+   "hot": "#9DB6F6",
+   "ramp": [
+    "#DAECC6",
+    "#BBDD97",
+    "#9ECE6A",
+    "#678549",
+    "#39482E"
+   ]
+  },
+  "catppuccin": {
+   "bg": "#1E1E2E",
+   "bgd": "#11111B",
+   "fg": "#BAC2DE",
+   "fgb": "#CDD6F4",
+   "accent": "#89B4FA",
+   "dim": "#45475A",
+   "red": "#F38BA8",
+   "orange": "#FAB387",
+   "yellow": "#F9E2AF",
+   "cyan": "#94E2D5",
+   "hot": "#ABC5F7",
+   "ramp": [
+    "#D6E6FD",
+    "#B0CDFC",
+    "#89B4FA",
+    "#5A77A6",
+    "#31405A"
+   ]
+  },
+  "gruvbox": {
+   "bg": "#282828",
+   "bgd": "#141617",
+   "fg": "#D4BE98",
+   "fgb": "#EBDBB2",
+   "accent": "#7DAEA3",
+   "dim": "#504945",
+   "red": "#EA6962",
+   "orange": "#E78A4E",
+   "yellow": "#D8A657",
+   "cyan": "#89B482",
+   "hot": "#B4C4AA",
+   "ramp": [
+    "#D5E5E1",
+    "#A9CBC3",
+    "#7DAEA3",
+    "#53746D",
+    "#2E403C"
+   ]
+  },
+  "matte-black": {
+   "bg": "#121212",
+   "bgd": "#050505",
+   "fg": "#BEBEBE",
+   "fgb": "#EAEAEA",
+   "accent": "#E68E0D",
+   "dim": "#333333",
+   "red": "#D35F5F",
+   "orange": "#E68E0D",
+   "yellow": "#FFC107",
+   "cyan": "#26A69A",
+   "hot": "#E8BC7C",
+   "ramp": [
+    "#F8DDB2",
+    "#F0B85C",
+    "#E68E0D",
+    "#99600A",
+    "#543506"
+   ]
+  },
+  "flexoki-light": {
+   "bg": "#FFFCF0",
+   "bgd": "#E6E4D9",
+   "fg": "#100F0F",
+   "fgb": "#100F0F",
+   "accent": "#205EA6",
+   "dim": "#B7B5AC",
+   "red": "#AF3029",
+   "orange": "#BC5215",
+   "yellow": "#855B00",
+   "cyan": "#24837B",
+   "hot": "#18365A",
+   "ramp": [
+    "#C6D7EE",
+    "#8FB0DC",
+    "#205EA6",
+    "#17426F",
+    "#0E2740"
+   ]
+  }
+ }
+}

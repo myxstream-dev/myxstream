@@ -1,0 +1,240 @@
+{
+  "Name": "Navigation",
+  "Category": "Navigation",
+  "CategoryIcon": "cat-navigation",
+  "Icon": "cat-navigation",
+  "Version": "1.1.0",
+  "x-myxstream": {
+    "categoryId": "navigation",
+    "order": 50,
+    "role": "nav"
+  },
+  "Actions": [
+    {
+      "UUID": "app.myxstream.deck.profile",
+      "Name": "Switch Profile",
+      "Tooltip": "Show another profile on a Stream Deck.",
+      "Icon": "profile-switch",
+      "States": [
+        {
+          "Image": "profile-switch"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "x-myxstream": {
+        "terminalLast": true,
+        "aliases": [
+          "Select profile",
+          "Profile"
+        ],
+        "containers": [
+          "multiAction",
+          "keyLogic",
+          "actionWheel",
+          "actionTrigger"
+        ],
+        "settings": [
+          {
+            "key": "device",
+            "type": "select",
+            "label": "Device",
+            "default": "current",
+            "source": "decks",
+            "options": [
+              {
+                "value": "current",
+                "label": "Current"
+              },
+              "--"
+            ]
+          },
+          {
+            "key": "profileId",
+            "type": "select",
+            "label": "Profile",
+            "default": "next",
+            "source": "profiles",
+            "options": [
+              {
+                "value": "next",
+                "label": "Next Profile"
+              },
+              "--"
+            ],
+            "helper": "'Next Profile' jumps to the next profile in the profiles list."
+          },
+          {
+            "key": "page",
+            "type": "int",
+            "label": "Page",
+            "default": 1,
+            "min": 1,
+            "max": 999,
+            "visibleWhen": "profileId != \"next\""
+          }
+        ]
+      }
+    },
+    {
+      "UUID": "app.myxstream.deck.page-previous",
+      "Name": "Previous Page",
+      "Tooltip": "Show the previous page.",
+      "Icon": "page-prev",
+      "States": [
+        {
+          "Image": "page-prev"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "x-myxstream": {
+        "terminalLast": true,
+        "terminalLastPage": true,
+        "aliases": [
+          "Page",
+          "Back"
+        ],
+        "containers": [
+          "multiAction",
+          "keyLogic",
+          "actionWheel",
+          "actionTrigger"
+        ],
+        "settings": []
+      }
+    },
+    {
+      "UUID": "app.myxstream.deck.page-next",
+      "Name": "Next Page",
+      "Tooltip": "Show the next page.",
+      "Icon": "page-next",
+      "States": [
+        {
+          "Image": "page-next"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "x-myxstream": {
+        "terminalLast": true,
+        "terminalLastPage": true,
+        "aliases": [
+          "Page",
+          "Forward"
+        ],
+        "containers": [
+          "multiAction",
+          "keyLogic",
+          "actionWheel",
+          "actionTrigger"
+        ],
+        "settings": []
+      }
+    },
+    {
+      "UUID": "app.myxstream.deck.page-goto",
+      "Name": "Go To Page",
+      "Tooltip": "Show a chosen page of this profile.",
+      "Icon": "page-goto",
+      "States": [
+        {
+          "Image": "page-goto"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "x-myxstream": {
+        "keyFaceField": "filledText",
+        "terminalLast": true,
+        "terminalLastPage": true,
+        "aliases": [
+          "Page",
+          "Jump"
+        ],
+        "containers": [
+          "multiAction",
+          "keyLogic",
+          "actionWheel",
+          "actionTrigger"
+        ],
+        "settings": [
+          {
+            "key": "page",
+            "type": "select",
+            "label": "Page",
+            "default": "",
+            "source": "pages",
+            "placeholder": "Choose a page"
+          }
+        ],
+        "unconfiguredField": "page"
+      }
+    },
+    {
+      "UUID": "app.myxstream.deck.page-indicator",
+      "Name": "Page Indicator",
+      "Tooltip": "Show the current page number.",
+      "Icon": "page-indicator",
+      "States": [
+        {
+          "Image": "page-indicator"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "x-myxstream": {
+        "keyFaceField": "filledText",
+        "aliases": [
+          "Page",
+          "number"
+        ],
+        "containers": [
+          "keyLogic"
+        ],
+        "settings": []
+      }
+    },
+    {
+      "UUID": "app.myxstream.deck.navigate",
+      "Name": "Change page",
+      "Tooltip": "Move to another page, the home page, or the previous page.",
+      "Icon": "page-next",
+      "States": [
+        {
+          "Image": "page-next"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "VisibleInActionsList": false,
+      "x-myxstream": {
+        "terminalLast": true,
+        "terminalLastPage": true,
+        "aliases": [
+          "Page",
+          "Home",
+          "Back"
+        ],
+        "containers": [
+          "keyLogic",
+          "actionWheel",
+          "actionTrigger"
+        ],
+        "settings": []
+      }
+    }
+  ]
+}

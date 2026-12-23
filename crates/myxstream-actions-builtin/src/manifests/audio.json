@@ -1,0 +1,180 @@
+{
+  "Name": "Audio",
+  "Category": "Audio",
+  "CategoryIcon": "dial",
+  "Icon": "dial",
+  "Version": "1.1.0",
+  "x-myxstream": { "categoryId": "audio", "order": 10, "role": "blue" },
+  "Actions": [
+    {
+      "UUID": "app.myxstream.audio.volume",
+      "Name": "Volume",
+      "Tooltip": "Adjust an Audio Desk Input, Output or Send.",
+      "Icon": "dial",
+      "States": [{ "Image": "vol-up" }],
+      "Controllers": ["Keypad", "Encoder"],
+      "SupportedInMultiActions": true,
+      "Encoder": {
+        "layout": "$A1",
+        "StackColor": "#4ae03d",
+        "TriggerDescription": {
+          "Rotate": "Adjust volume; press and turn for fine steps",
+          "Touch": "Mute or unmute"
+        }
+      },
+      "x-myxstream": {
+        "aliases": ["Audio", "Volume"],
+        "unconfiguredField": "target",
+        "containers": ["multiAction", "keyLogic", "actionWheel", "actionTrigger", "dialStack"],
+        "faces": [
+          { "controller": "Keypad", "reads": ["title", "showTitle", "image", "titleStyle", "titleSize"] },
+          { "controller": "Encoder", "reads": ["title", "showTitle", "titleStyle", "titleSize"] }
+        ]
+      }
+    },
+    {
+      "UUID": "app.myxstream.audio.mute",
+      "Name": "Mute",
+      "Tooltip": "Toggle or hold mute for an Input, Output or Send.",
+      "Icon": "mic-off",
+      "States": [
+        { "Image": "mic-on", "Name": "Live" },
+        { "Image": "mic-off", "Name": "Muted" }
+      ],
+      "Controllers": ["Keypad"],
+      "SupportedInMultiActions": true,
+      "x-myxstream": {
+        "aliases": ["Audio"],
+        "setState": true,
+        "unconfiguredField": "target",
+        "containers": ["multiAction", "keyLogic", "actionWheel", "actionTrigger"],
+        "faces": [{ "controller": "Keypad", "reads": ["title", "showTitle", "image", "titleStyle", "titleSize"] }],
+        "gestures": {
+          "hold": [{
+            "id": "momentary",
+            "label": "Hold to mute",
+            "settings": { "behaviour": "momentary" },
+            "clear": { "behaviour": "toggle" }
+          }]
+        }
+      }
+    },
+    {
+      "UUID": "app.myxstream.desktop.media",
+      "Name": "Multimedia",
+      "Tooltip": "Control media playback or play a sound.",
+      "Icon": "media-play-pause",
+      "States": [{ "Image": "media-play-pause" }],
+      "Controllers": ["Keypad", "Encoder"],
+      "SupportedInMultiActions": true,
+      "Encoder": {
+        "layout": "$A1",
+        "StackColor": "#4ae03d",
+        "TriggerDescription": {
+          "Rotate": "Previous / next track",
+          "Touch": "Play / pause"
+        }
+      },
+      "x-myxstream": {
+        "aliases": ["Media control", "Play", "Pause", "Sound", "Audio"],
+        "containers": ["multiAction", "keyLogic", "actionWheel", "actionTrigger", "dialStack"],
+        "states": [
+          {
+            "when": "action == \"playPause\"",
+            "states": [
+              { "Image": "play", "Name": "Playing" },
+              { "Image": "pause", "Name": "Paused" }
+            ]
+          }
+        ],
+        "faces": [
+          { "controller": "Keypad", "visibleWhen": "action == \"sound\"", "reads": ["title", "showTitle", "image", "titleStyle", "titleSize"] },
+          { "controller": "Encoder", "reads": [] }
+        ],
+        "settings": [
+          {
+            "hidden": true, "key": "background", "type": "select", "label": "Background",
+            "default": "plate", "controller": "Encoder", "optionPreview": true, "tab": "appearance", "zone": "face",
+            "options": [
+              { "value": "plate", "label": "Plate" },
+              { "value": "transparent", "label": "Transparent" }
+            ]
+          },
+          {
+            "hidden": true, "key": "plateColour", "type": "select", "label": "Plate colour",
+            "default": "key_ground", "controller": "Encoder", "optionPreview": true, "tab": "appearance", "zone": "face",
+            "visibleWhen": "background == \"plate\"",
+            "options": "deckPalette"
+          },
+          {
+            "key": "action", "type": "select", "label": "Action",
+            "default": "playPause", "controller": "Keypad",
+            "options": [
+              { "value": "previous", "label": "Previous Track" },
+              { "value": "playPause", "label": "Play / Pause" },
+              { "value": "next", "label": "Next Track" },
+              { "value": "stop", "label": "Stop" },
+              "--", { "value": "sound", "label": "Play Sound" }
+            ]
+          },
+          {
+            "key": "sound", "fileKey": "file", "type": "sound", "label": "Sound",
+            "options": [
+              { "value": "airhorn", "label": "Airhorn" },
+              { "value": "slow-clap", "label": "Slow clap" },
+              { "value": "cymbal-crash", "label": "Cymbal crash" },
+              { "value": "drum-roll", "label": "Drum roll" },
+              { "value": "boing", "label": "Boing" },
+              { "value": "laser", "label": "Laser" },
+              { "value": "coin", "label": "Coin" },
+              { "value": "power-up", "label": "Power-up" },
+              { "value": "ding", "label": "Ding" },
+              { "value": "pop", "label": "Pop" },
+              { "value": "crickets", "label": "Crickets" },
+              { "value": "tada", "label": "Tada" }
+            ],
+            "helper": "Supported formats: WAV, FLAC, OGG, Opus, MP3 and AIFF.",
+            "controller": "Keypad", "visibleWhen": "action == \"sound\"", "omitWhenHidden": true
+          },
+          {
+            "key": "mode", "type": "select", "label": "Playback", "default": "play-stop",
+            "controller": "Keypad", "visibleWhen": "action == \"sound\"", "omitWhenHidden": true,
+            "options": [
+              { "value": "play-stop", "label": "Play / Stop" },
+              { "value": "play-overlap", "label": "Play / Overlap" },
+              { "value": "play-restart", "label": "Play / Restart" },
+              { "value": "loop-stop", "label": "Loop / Stop" }
+            ]
+          },
+          {
+            "key": "fade", "type": "select", "label": "Fade", "default": "none",
+            "controller": "Keypad", "visibleWhen": "action == \"sound\"", "omitWhenHidden": true,
+            "options": [
+              { "value": "none", "label": "No Fade" },
+              { "value": "in", "label": "Fade In" },
+              { "value": "out", "label": "Fade Out" },
+              { "value": "in-out", "label": "Fade In & Out" }
+            ]
+          },
+          {
+            "key": "fadeSeconds", "type": "int", "label": "Fade duration", "default": 1,
+            "min": 1, "max": 5, "suffix": "s", "controller": "Keypad",
+            "visibleWhen": "action == \"sound\" && fade != \"none\"", "omitWhenHidden": true
+          },
+          {
+            "key": "volume", "type": "slider", "label": "Volume", "default": 50,
+            "min": 0, "max": 100, "step": 1, "suffix": "%", "controller": "Keypad",
+            "visibleWhen": "action == \"sound\"", "omitWhenHidden": true
+          },
+          {
+            "key": "channel", "type": "select", "label": "Output", "default": "system",
+            "source": "inputChannels",
+            "options": [],
+            "helper": "Sounds play into an Audio Desk input channel, so its effects and routing apply.",
+            "controller": "Keypad", "visibleWhen": "action == \"sound\"", "omitWhenHidden": true
+          }
+        ]
+      }
+    }
+  ]
+}

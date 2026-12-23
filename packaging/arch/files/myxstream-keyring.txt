@@ -1,0 +1,8 @@
+.INSTALL
+usr/
+usr/share/
+usr/share/pacman/
+usr/share/pacman/keyrings/
+usr/share/pacman/keyrings/myxstream-revoked
+usr/share/pacman/keyrings/myxstream-trusted
+usr/share/pacman/keyrings/myxstream.gpg

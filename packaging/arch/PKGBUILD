@@ -1,0 +1,307 @@
+#!/usr/bin/env bash
+# Maintainer: myXstream contributors
+# makepkg consumes metadata variables and injects srcdir/pkgdir at runtime.
+# shellcheck disable=SC2034,SC2154
+
+pkgbase=myxstream
+pkgname=(
+  myxstream-common
+  myxstream-audio
+  myxstream-deck
+  myxstream-gui
+  myxstream-pi
+  myxstream-bar
+  myxstream
+)
+pkgver=0.9.8
+pkgrel=1
+pkgdesc='PipeWire mixer and Stream Deck control for Omarchy'
+arch=(x86_64)
+url='https://myxstream.app'
+license=(GPL-3.0-or-later)
+options=(!debug !lto)
+# Built in prepare() because the distribution package is older and omits
+# some crates from the notices.
+_cargo_about_ver=0.9.3
+makedepends=(
+  rust
+  clang
+  hidapi
+  libjpeg-turbo
+  libpipewire
+  libxkbcommon
+  pipewire
+  pipewire-audio
+  pkgconf
+  qt6-declarative
+  quickshell
+  systemd
+  ttf-jetbrains-mono-nerd
+  'webkit2gtk-4.1>=2.40'
+  wireplumber
+)
+_source_dir="${pkgbase}-${pkgver}"
+_target=x86_64-unknown-linux-gnu
+# Set by the packager to a local file name or a public archive URL.
+_archive_location=''
+source=("${_source_dir}.tar.gz::${_archive_location:-${_source_dir}.tar.gz}")
+# Deliberately fails verification until the packager supplies the archive hash.
+sha256sums=('UNRELEASED')
+
+prepare() {
+  cd "$_source_dir" || return
+  export CARGO_HOME="$srcdir/cargo-home"
+  cargo install --locked --version "=$_cargo_about_ver" --features cli --root "$srcdir/tools" cargo-about
+  # The notice generator reads the whole dependency graph, so every
+  # platform's crates are fetched, not only the build target's.
+  cargo fetch --locked
+}
+
+_check_crate_notices() {
+  local dependencies
+  dependencies="$(cargo tree --frozen --workspace --target "$_target" \
+    --edges normal,build --prefix none)" || return
+  sed -nE 's/^([^ ]+) v([^ ]+).*$/\1 \2/p' <<<"$dependencies" |
+    LC_ALL=C sort -u >"$srcdir/expected-crate-notices"
+  sed -nE 's@^<li>([^ ]+) ([^<]+)</li>$@\1 \2@p' "$srcdir/THIRD_PARTY_CRATES.html" |
+    LC_ALL=C sort -u >"$srcdir/generated-crate-notices"
+  if [[ ! -s "$srcdir/expected-crate-notices" ]] ||
+    ! diff -u --label 'release build crates' --label 'crate notices' \
+      "$srcdir/expected-crate-notices" "$srcdir/generated-crate-notices"; then
+    printf 'Generated crate notices do not cover the release build.\n' >&2
+    return 1
+  fi
+}
+
+build() {
+  cd "$_source_dir" || return
+  export CARGO_HOME="$srcdir/cargo-home"
+  export PATH="$srcdir/tools/bin:$PATH"
+  export MYXSTREAM_LIBEXECDIR=/usr/lib/myxstream
+  export MYXSTREAM_DATADIR=/usr/share/myxstream
+
+  local sysroot
+  sysroot="$(rustc --print sysroot)" || return
+  local -a rustflags=()
+  if [[ -n "${CARGO_ENCODED_RUSTFLAGS:-}" ]]; then
+    IFS=$'\x1f' read -r -a rustflags <<<"$CARGO_ENCODED_RUSTFLAGS"
+  else
+    read -r -a rustflags <<<"${RUSTFLAGS:-}"
+  fi
+  rustflags+=(
+    "--remap-path-prefix=$srcdir=/build"
+    "--remap-path-prefix=$CARGO_HOME=/build/cargo"
+    "--remap-path-prefix=$sysroot=/build/rust"
+  )
+  local IFS=$'\x1f'
+  export CARGO_ENCODED_RUSTFLAGS="${rustflags[*]}"
+  cargo about generate --frozen --workspace --target "$_target" --fail \
+    --output-file "$srcdir/THIRD_PARTY_CRATES.html" packaging/arch/about.hbs
+  _check_crate_notices
+  cargo build --frozen --release --workspace --target-dir target
+}
+
+check() {
+  cd "$_source_dir" || return
+  local program version
+  for program in myxstream myxstream-audiod myxstream-deckd myxstream-gui \
+    myxstream-helper myxstream-inspector; do
+    [[ -x "target/release/$program" ]] || {
+      printf 'Missing release program: %s\n' "$program" >&2
+      return 1
+    }
+  done
+  version="$(XDG_STATE_HOME="$srcdir/check-state" target/release/myxstream --version)" || return
+  [[ "$version" == "myxstream $pkgver" ]] || {
+    printf 'Unexpected myxstream --version output: %s\n' "$version" >&2
+    return 1
+  }
+}
+
+_install_licences() {
+  install -Dm0644 -t "$pkgdir/usr/share/licenses/${pkgname[0]}" \
+    LICENSE NOTICE THIRD_PARTY_NOTICES.md "$srcdir/THIRD_PARTY_CRATES.html"
+}
+
+package_myxstream-common() {
+  pkgdesc='myXstream shared command-line interface and package data'
+  depends=(glibc libgcc systemd)
+  optdepends=('omarchy: bar registration and desktop integration')
+  conflicts=(myxstream-common-git)
+  replaces=(myxstream-common-git)
+
+  cd "$_source_dir" || return
+  install -Dm0755 target/release/myxstream "$pkgdir/usr/bin/myxstream"
+  install -Dm0644 packaging/arch/units/myxstream.target \
+    "$pkgdir/usr/lib/systemd/user/myxstream.target"
+  install -Dm0644 README.md "$pkgdir/usr/share/doc/myxstream/README.md"
+  _install_licences
+}
+
+package_myxstream-audio() {
+  pkgdesc='myXstream PipeWire audio daemon'
+  depends=(
+    "myxstream-common=$pkgver-$pkgrel"
+    glibc
+    libgcc
+    libpipewire
+    pipewire
+    pipewire-audio
+    wireplumber
+  )
+  optdepends=(
+    'lsp-plugins-lv2: LSP audio effects'
+    'cmt: LADSPA audio effects'
+    'x42-plugins-lv2: x42 audio effects'
+    'rtkit: scoped realtime scheduling for myXstream'
+    'lua: syntax-check the optional Omarchy volume-key include'
+  )
+  conflicts=(myxstream-audio-git)
+  replaces=(myxstream-audio-git)
+
+  cd "$_source_dir" || return
+  install -Dm0755 target/release/myxstream-audiod \
+    "$pkgdir/usr/bin/myxstream-audiod"
+  install -Dm0644 packaging/arch/units/myxstream-audiod.service \
+    "$pkgdir/usr/lib/systemd/user/myxstream-audiod.service"
+  _install_licences
+}
+
+package_myxstream-deck() {
+  pkgdesc='myXstream Stream Deck daemon and seat permissions'
+  depends=(
+    "myxstream-common=$pkgver-$pkgrel"
+    glibc
+    libgcc
+    libjpeg-turbo
+    glib2
+    hidapi
+    libxkbcommon
+    wayland
+    pipewire
+    pipewire-audio
+    ca-certificates
+  )
+  optdepends=(
+    'fontconfig: discover system fonts for deck rendering'
+    'nodejs>=20: run JavaScript Stream Deck plugins'
+    'wl-clipboard: paste text through the Wayland clipboard'
+    'wtype: type-text action'
+    'gtk3: launch desktop entries with gtk-launch'
+    'uwsm: place launched applications in app.slice'
+    'hyprland: context rules and lock detection'
+    'omarchy: desktop actions and OSD integration'
+  )
+  conflicts=(myxstream-deck-git)
+  replaces=(myxstream-deck-git)
+
+  cd "$_source_dir" || return
+  install -Dm0755 target/release/myxstream-deckd \
+    "$pkgdir/usr/bin/myxstream-deckd"
+  install -Dm0755 target/release/myxstream-helper \
+    "$pkgdir/usr/lib/myxstream/myxstream-helper"
+  install -Dm0644 packaging/arch/units/myxstream-deckd.service \
+    "$pkgdir/usr/lib/systemd/user/myxstream-deckd.service"
+  install -Dm0644 packaging/arch/70-myxstream-streamdeck.rules \
+    "$pkgdir/usr/lib/udev/rules.d/70-myxstream-streamdeck.rules"
+  _install_licences
+}
+
+package_myxstream-gui() {
+  pkgdesc='myXstream Audio Desk and Control Desk application'
+  depends=(
+    "myxstream-common=$pkgver-$pkgrel"
+    glibc
+    libgcc
+    ttf-jetbrains-mono-nerd
+    wayland
+    libxkbcommon
+    vulkan-icd-loader
+  )
+  optdepends=(
+    'hyprland: restore the remembered window mode'
+    'xdg-utils: open help links'
+    'omarchy: desktop launcher and editor integration'
+    'libglvnd: EGL graphics fallback'
+    'libx11: X11 display fallback'
+    'libxcursor: X11 cursor support'
+    'libxi: X11 input support'
+    'libxkbcommon-x11: X11 keyboard support'
+  )
+  conflicts=(myxstream-gui-git)
+  replaces=(myxstream-gui-git)
+
+  cd "$_source_dir" || return
+  install -Dm0755 target/release/myxstream-gui \
+    "$pkgdir/usr/bin/myxstream-gui"
+  install -Dm0644 packaging/arch/units/myxstream-gui.service \
+    "$pkgdir/usr/lib/systemd/user/myxstream-gui.service"
+  install -Dm0644 packaging/arch/units/myxstream-virtual-deck@.service \
+    "$pkgdir/usr/lib/systemd/user/myxstream-virtual-deck@.service"
+  install -Dm0644 packaging/arch/data/applications/app.myxstream.desktop \
+    "$pkgdir/usr/share/applications/app.myxstream.desktop"
+  install -Dm0644 crates/myxstream-gui/assets/myxstream-icon.png \
+    "$pkgdir/usr/share/pixmaps/app.myxstream.png"
+  install -Dm0644 packaging/arch/data/hypr/apps/app.myxstream.lua \
+    "$pkgdir/usr/share/myxstream/omarchy/apps/app.myxstream.lua"
+  _install_licences
+}
+
+package_myxstream-pi() {
+  pkgdesc='myXstream isolated Stream Deck Property Inspector support'
+  depends=(
+    "myxstream-gui=$pkgver-$pkgrel"
+    'webkit2gtk-4.1>=2.40'
+    cairo
+    gdk-pixbuf2
+    glib2
+    glibc
+    gtk3
+    libgcc
+    libsoup3
+  )
+  conflicts=(myxstream-pi-git)
+  replaces=(myxstream-pi-git)
+
+  cd "$_source_dir" || return
+  install -Dm0755 target/release/myxstream-inspector \
+    "$pkgdir/usr/lib/myxstream/myxstream-inspector"
+  install -Dm0644 packaging/arch/data/hypr/apps/app.myxstream-inspector.lua \
+    "$pkgdir/usr/share/myxstream/omarchy/apps/app.myxstream-inspector.lua"
+  _install_licences
+}
+
+package_myxstream-bar() {
+  pkgdesc='myXstream Omarchy Quickshell bar plugin'
+  depends=("myxstream-common=$pkgver-$pkgrel" qt6-declarative quickshell)
+  optdepends=('omarchy: bar registration and desktop integration')
+  conflicts=(myxstream-bar-git)
+  replaces=(myxstream-bar-git)
+
+  cd "$_source_dir" || return
+  while IFS= read -r -d '' file; do
+    local relative="${file#quickshell/}"
+    install -Dm0644 "$file" "$pkgdir/usr/share/myxstream/quickshell/$relative"
+  done < <(find quickshell -type f ! -name manifest.json -print0)
+  install -Dm0644 quickshell/manifest.json \
+    "$pkgdir/usr/share/myxstream/quickshell/manifest.json"
+  _install_licences
+}
+
+package_myxstream() {
+  pkgdesc='Complete myXstream Audio Desk and Control Desk installation'
+  depends=(
+    "myxstream-audio=$pkgver-$pkgrel"
+    "myxstream-deck=$pkgver-$pkgrel"
+    "myxstream-gui=$pkgver-$pkgrel"
+    "myxstream-bar=$pkgver-$pkgrel"
+  )
+  optdepends=(
+    "myxstream-pi=$pkgver-$pkgrel: third-party Stream Deck Property Inspectors"
+  )
+  conflicts=(myxstream-git)
+  replaces=(myxstream-git)
+
+  cd "$_source_dir" || return
+  _install_licences
+}

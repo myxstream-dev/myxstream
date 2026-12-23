@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=myXstream
+Comment=Audio Desk and Control Desk for Omarchy
+Exec=myxstream gui
+Icon=app.myxstream
+Terminal=false
+Categories=AudioVideo;Audio;Utility;
+StartupWMClass=app.myxstream

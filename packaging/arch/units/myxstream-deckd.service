@@ -1,0 +1,15 @@
+[Unit]
+Description=myXstream Stream Deck sidecar
+# Independent: audio controls reconnect when audiod becomes available.
+
+[Service]
+Type=simple
+# Match the audio unit and avoid a first-login PATH race.
+Environment="PATH=%h/.local/bin:/usr/local/bin:/usr/bin"
+ExecStart=/usr/bin/env myxstream-deckd
+Restart=on-failure
+RestartSec=2
+RestartPreventExitStatus=4
+
+[Install]
+WantedBy=graphical-session.target myxstream.target

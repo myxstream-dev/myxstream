@@ -1,0 +1,163 @@
+[workspace]
+members = [
+    "crates/myxstream-core",
+    "crates/myxstream-mixer",
+    "crates/myxstream-deck-model",
+    "crates/myxstream-actions",
+    "crates/myxstream-ipc",
+    "crates/myxstream-store",
+    "crates/myxstream-artwork",
+    "crates/myxstream-sounds",
+    "crates/myxstream-pw",
+    "crates/myxstream-deck-hid",
+    "crates/myxstream-render",
+    "crates/myxstream-plugins",
+    "crates/myxstream-actions-builtin",
+    "crates/myxstream-audiod",
+    "crates/myxstream-deckd",
+    "crates/myxstream-cli",
+    "crates/myxstream-gui",
+    "crates/myxstream-widgets",
+    "crates/myxstream-inspector",
+    "crates/myxstream-helper",
+]
+resolver = "3"
+
+[workspace.package]
+version = "0.9.8"
+edition = "2024"
+rust-version = "1.98"
+license = "GPL-3.0-or-later"
+
+# Approved direct dependencies use exact workspace pins.
+[workspace.dependencies]
+accesskit = { version = "=0.25.2", default-features = false }
+accesskit_unix = { version = "=0.24.1", default-features = false }
+anyhow = "=1.0.104"
+ashpd = { version = "=0.13.13", default-features = false }
+async-trait = "=0.1.92"
+base64 = { version = "=0.23.1", default-features = false }
+calloop = { version = "=0.14.4", default-features = false }
+clap = { version = "=4.6.7", default-features = false }
+# RFC 4648 base64, base32hex and lowercase hexadecimal, myxstream-deckd only.
+data-encoding = { version = "=2.11.1", default-features = false, features = ["std"] }
+ebur128 = { version = "=0.1.10", default-features = false }
+futures = { version = "=0.3.34", default-features = false }
+futures-core = { version = "=0.3.34", default-features = false }
+hex = "=0.4.3"
+# Dev-dependency of myxstream-sounds only; its asset tests parse each embedded WAV.
+hound = { version = "=3.5.1", default-features = false }
+hidapi = { version = "=2.6.7", default-features = false, features = ["linux-shared-hidraw"] }
+iced = { version = "=0.14.0", default-features = false }
+iced_test = { version = "=0.14.0", default-features = false }
+icu_normalizer = { version = "=2.3.0", default-features = false }
+icu_properties = { version = "=2.3.0", default-features = false }
+image = { version = "=0.25.10", default-features = false, features = ["png", "webp", "jpeg"] }
+insta = { version = "=1.49.0", default-features = false }
+indexmap = { version = "=2.14.2", default-features = false }
+libspa = { version = "=0.10.1", default-features = false }
+lru = { version = "=0.18.5", default-features = false }
+pipewire = { version = "=0.10.1", default-features = false }
+pretty_assertions = "=1.4.1"
+proptest = { version = "=1.12.0", default-features = false }
+resvg = { version = "=0.45.1", default-features = false }
+rustix = { version = "=1.1.6", default-features = false }
+# Website GET's HTTPS client, only in
+# myxstream-deckd's `desktop_http` module. rustls never below 0.23.46
+# (RUSTSEC-2026-0285, RUSTSEC-2026-0346…0349).
+rustls = { version = "=0.23.46", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+rustls-native-certs = { version = "=0.8.5", default-features = false }
+serde = { version = "=1.0.230", default-features = false }
+serde_json = { version = "=1.0.157", default-features = false }
+self_cell = { version = "=1.3.0", default-features = false }
+sha2 = { version = "=0.11.0", default-features = false }
+sha1 = { version = "=0.11.0", default-features = false }
+# Deck text outlines and autohinting, myxstream-render only.
+skrifa = { version = "=0.44.0", default-features = false, features = ["std"] }
+smithay-client-toolkit = { version = "=0.20.0", default-features = false }
+tempfile = "=3.27.0"
+thiserror = "=2.0.21"
+time = { version = "=0.3.55", default-features = false, features = ["formatting", "parsing"] }
+tiny-skia = { version = "=0.11.4", default-features = false }
+tokio = { version = "=1.54.1", default-features = false }
+toml = { version = "=1.1.6", default-features = false }
+toml_edit = { version = "=0.25.15", default-features = false, features = ["parse", "display"] }
+tracing = { version = "=0.1.44", default-features = false }
+tracing-journald = { version = "=0.3.2", default-features = false }
+tracing-subscriber = { version = "=0.3.23", default-features = false }
+# Encode only, myxstream-render only. pkg-config alone, so it neither builds nor downloads libjpeg-turbo.
+turbojpeg = { version = "=1.5.1", default-features = false, features = ["pkg-config"] }
+# Extended grapheme clusters (UAX #29) for text elision and tracking in the GUI crates.
+unicode-segmentation = { version = "=1.13.3", default-features = false }
+ureq = { version = "=3.5.1", default-features = false, features = ["rustls-no-provider"] }
+# v5 only: ids are stable, never random.
+uuid = { version = "=1.29.0", default-features = false, features = ["v5"] }
+# Parse the compositor's XKB keymap for real-keycode hotkey injection. Kept
+# inside deckd's Omarchy desktop seam.
+xkbcommon = { version = "=0.8.0", default-features = false }
+# Deck text coverage masks, myxstream-render only.
+zeno = { version = "=0.3.3", default-features = false, features = ["eval", "std"] }
+# GUI image paste (raw Wayland data-control bytes).
+wl-clipboard-rs = { version = "=0.9.5", default-features = false }
+gtk = "=0.18.2"
+javascriptcore-rs = "=1.1.2"
+soup3 = "=0.5.0"
+tao = { version = "=0.37.2", default-features = false }
+webkit2gtk = "=2.0.2"
+zip = { version = "=9.2.1", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"
+await_holding_lock = "deny"
+undocumented_unsafe_blocks = "deny"
+redundant_clone = "deny"
+clone_on_ref_ptr = "deny"
+indexing_slicing = "warn"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+opt-level = 2
+
+[profile.dev.package.myxstream-render]
+opt-level = 1
+
+[profile.dev.package.myxstream-core]
+opt-level = 1
+
+[profile.dev.package.myxstream-deck-model]
+opt-level = 1
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.preview]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true
+
+[profile.profiling]
+inherits = "release"
+debug = "line-tables-only"
+strip = "none"

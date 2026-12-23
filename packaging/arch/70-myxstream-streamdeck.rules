@@ -1,0 +1,4 @@
+# Give the active local seat access to Elgato Stream Deck HID interfaces.
+# Do not use MODE=0666 or a permanent plugdev group: logind owns seat access.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0fd9", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="0fd9", TAG+="uaccess"

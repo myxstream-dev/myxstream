@@ -1,0 +1,293 @@
+{
+  "action-trigger": [
+    "edae8c51448fc4ecd99bec0d01ac734e8d28852884d21f739a975bafb2af243a"
+  ],
+  "action-wheel": [
+    "ef47184e58007b6585afe8b0367fe72dec98ab26dd98d2d3a25d95922cf07e3a"
+  ],
+  "airhorn": [
+    "09e5205a140cf200b0f0687c509f210c7f728c4a3f8bdaed6af6ede33a7841a1"
+  ],
+  "app": [
+    "8ad27bfe8d1b76759a83ee3a54dc5117d2e223b2a2533c33ecdba9bfa41666ea"
+  ],
+  "back": [
+    "f99bd9477d143e76670923f89ba405f740599b9c30b21c36d9f6a50b9e3d9d5a"
+  ],
+  "bleep": [
+    "9e46ec519dab4d52c3cb866c7a82c2af7c47d75792a5ecb9bd546d5fbdf070af"
+  ],
+  "boing": [
+    "c00f2ae8eed73040b1a1ea62ea6af5a1edd23d0630dc7c6552305faa80ca25bb"
+  ],
+  "brightness-down": [
+    "a6c12620d217fca38f7b4b777bbab6b92949643ddbefaad9f220953b3010c8cb"
+  ],
+  "brightness-high": [
+    "a9401db3beea49c26da855bbfe5498a7c1ddc693d2fd1b855b1aa0a5ca4eaea9"
+  ],
+  "brightness-low": [
+    "633b4d44854e58bd8b54a9d5d523176f840275376eacfc60c621b7e8837487a2"
+  ],
+  "brightness-max": [
+    "913d0c930a333c0fa82df5eda49cafba104443f2744d33c1305bbf15f359014f"
+  ],
+  "brightness-medium": [
+    "21fa986217acab99d1a58c440900311c922e718d759dd01f1183acd5ddc3322d"
+  ],
+  "brightness-min": [
+    "6b2badb63da95de2a9bb36192db9a062e548cbbd022ee0d2944511ab8cdf274c"
+  ],
+  "brightness-up": [
+    "af9ce0d2054db7f50316a4238f86eed3d82470e96351177079650261de7f2472"
+  ],
+  "cat-clocks": [
+    "b8e2a223a622a1a16129ad52dda858c24fc8350eefad2b9b182c6f31b1075510"
+  ],
+  "cat-device": [
+    "c6378293e001dcb3f91012544bf103681f3f5be25c409458815cee5282628d2e"
+  ],
+  "cat-multiaction": [
+    "3228edea3924706095c7b2a6bfc7d25b4060f8e246a2cb51980e1c88611da3b8"
+  ],
+  "cat-navigation": [
+    "a8421510005d5c879d8a436516525981ddbfa0601700a8859cf69e3feb02b39d"
+  ],
+  "cat-system": [
+    "723cf2bed0cd95f1af24eb2d43527cb1ab8826923db07e8bf5f46e615c1e040f"
+  ],
+  "clock": [
+    "3023d162a9a10f548a3ed26096e14503260cef9df3acf65bea45f3cdde6b5447"
+  ],
+  "close": [
+    "04a6fcf0f84db077f58fe972d30325161cb244cbbbd35fd3fed3550dc126fd60"
+  ],
+  "coin": [
+    "3eb54a884118c54eb87c68ca5e437c60c93cce6ce35d34e2172c4f5777512c33"
+  ],
+  "command": [
+    "a235fb7ef9fe599b2729baf7bebbbf1f171c68f9bb73bb6e4e92929b210883c5"
+  ],
+  "condition": [
+    "9cdabead7fda61e30f2acc6082cfe4b16d87e0c56de6cc3873370728e60d2a8c"
+  ],
+  "crickets": [
+    "9b262bfe2821a2ea6fac7861f917ce668ba515560ff4e14ab0d0bdfc36c6cd5b"
+  ],
+  "cymbal-crash": [
+    "f7fe6fcfdbefdfd7f308c306b720d79b17e5ed7211a907641277a9bb0b9ad931"
+  ],
+  "delay": [
+    "73980822ea5d18cc6b15953190da1da1f06861e2ae7bf697efc9bc1a27463f54"
+  ],
+  "dial": [
+    "28e3bbaaa098087c352448403470fad76fbd95585a588269e2dd2a58868145d9"
+  ],
+  "dial-stack": [
+    "435ed4e6b9015a827caffbcbe0763d9d6c9bc73ad4a99c7f23910632695a3ee7"
+  ],
+  "ding": [
+    "30b57bab22ea50233be10d51f0b05ee296d9734dac2561de4e1143fd8d983087"
+  ],
+  "discord": [
+    "12441301e3a64fe171598a451d53c110d3435b524c62293b49c8c91199893896"
+  ],
+  "drum-roll": [
+    "e327facab51774b82882adc66cb4206b203abcb9d9db14ac1f70c1cbe7340237"
+  ],
+  "duck": [
+    "a6c25eb2c1c16da5f9383cdfb65949e6285e42aacd5fe81546fb928cd9ff23cb"
+  ],
+  "firefox": [
+    "1aecb673e07ebfd4163475bbc56fd89a328aa543a6061274e9cd1a1051350e9d"
+  ],
+  "fx": [
+    "3490fa156f5419945b5132d3dae261411457c694ddfa864fa333cba4cf39da68"
+  ],
+  "hotkey": [
+    "c1e2ace811c93df0eb14478b3adc978b01a55e4d0d5a137d5001e576e95c4e17"
+  ],
+  "hotkey-dial": [
+    "a9b6424244274e533a116506a99ce5f4ba8597a35d05e859cb429f8bf4dff890"
+  ],
+  "hotkey-switch-off": [
+    "175aa342d9e8ba403ae055c49da5ced5bab059c8e91159405a52959b531b1747"
+  ],
+  "hotkey-switch-on": [
+    "12c7271ffd713ec9ce8d61cba998d000d109396916fb19afc3a67103847e56d7"
+  ],
+  "key-logic": [
+    "084d47885e74d3a85453cbe6d0d1d74a2933a628db26887c1309d2cb9c0ef7a9"
+  ],
+  "laser": [
+    "002d923b054312a58fbf366d985145f51d48e37694ce07ff6ae1d3297c979ac0"
+  ],
+  "marker": [
+    "c34470fa28c7f8c9799065c197caade1dc23a8964f740182efa06c91ca8f5bf1"
+  ],
+  "media-dial-player": [
+    "69ad162d7d0a64ee866803b4e3b4b2293b9464a1015bba88d61056faf720933a"
+  ],
+  "media-dial-volume": [
+    "fc446a0ce5615a6b2d13b172d43a4d2c05ad0ffd1ec39a5ba481e24128285830"
+  ],
+  "media-next": [
+    "3baa15ba836eb948f293371254b68e5bb3422990f60f57aeb02b5a9e82b858a3"
+  ],
+  "media-play-pause": [
+    "167799a7c34e104bd5fa69cf28d839ad370849f2345e08a20b079ce0dfc3ef45"
+  ],
+  "media-prev": [
+    "50d228e9fdf1450e0759c7d200e3bb30ca94dffca03da4a14b6fd81724463945"
+  ],
+  "media-stop": [
+    "4e1f64edf78cc8b5507d7291c87972cedff5a1f9bec0ebd1683f7118a41ba97f"
+  ],
+  "mic-live": [
+    "ccceb2503593623ebef6f1c30b52c3e58be3f4c8053915743a87d9c047c3f4fb"
+  ],
+  "mic-mute": [
+    "b1cd39e793affa81508b092e350c95a5ccfdfbb94263e4987009ce1ce6f72ac1"
+  ],
+  "monitor": [
+    "6d0fce6e48a8cfd79b89797e671182d2cde40b167314bd818178457191bd98c3"
+  ],
+  "multi-random": [
+    "74e7fe05eb01eafea7e8ab51e2b9afc233da41e76d06c5065a9f071d758b9f53"
+  ],
+  "multi-run": [
+    "52b015e5b3893d212d2b7b7906b3f192e56eb6652504f31bd2ec0ef5298cf733"
+  ],
+  "multi-switch-a": [
+    "013ce5101c6b55cea36025494495264512e2d648677a58e9dcec98d6bbf20183"
+  ],
+  "multi-switch-b": [
+    "1a326261044fad7d9eeb2fe5aefd7d9549ebf51f297710e77d3d1b8378b9161f"
+  ],
+  "obs": [
+    "4ac92a8e06c652b2c644428f7c812f9dee0c622f463c7e86eccc65b6145a9ccc"
+  ],
+  "open": [
+    "af165339610ee51f46f0fdee05f3deab45463bc31518a68032228125647e28da"
+  ],
+  "out-live": [
+    "ec907c9b7608c4932d715f6da7a74ad6e980eb8257dd54a168fe76909086561b"
+  ],
+  "out-mute": [
+    "1eccfba199ddd2e0042e9a285975a2212919ed9ecd7ca729e37f8638465848b4"
+  ],
+  "page-goto": [
+    "1b088f2948dbff5efb89f2bd3de1e90dd773bd5bd79cf7559a1fc1b6eead7c47"
+  ],
+  "page-home": [
+    "f5b54cb9779d94138ac5f1fe35e344df169887a3b22ef5aea422030a02d64112"
+  ],
+  "page-indicator": [
+    "a704ee65cf259c4194473cabd61efc1dd569af76f52be90d12b0a679190ae3f6"
+  ],
+  "page-next": [
+    "1ce462c2e140003672cb34edeff2a8891d9357a4bdd4baa81ab5a7732762140a"
+  ],
+  "page-prev": [
+    "1af027672ba805ab08915992f502f537d95a1324baee9082e5f694480ef94f7a"
+  ],
+  "pause": [
+    "0c73f5892da68560620cb8b54dea6443059268064f0c63827b10f1e99f808db2"
+  ],
+  "pop": [
+    "f047f2c1445d628e640f21db1b2ca402db02cc03e670cd2ff975a7fb7c943be8"
+  ],
+  "power-up": [
+    "acfe9b0cc3a3a289450c1e2efd74d8b97111b46ee6ab4b24537bb649ea920b28"
+  ],
+  "profile-switch": [
+    "18f45ee8c5a08534ae02212de5af92316476705a176113f0ef9106b3490c4690"
+  ],
+  "ptt": [
+    "03760ba53540ad42fa373196d9c77e94bcb144d1dc26d7dd16e14c063e5850c6"
+  ],
+  "record": [
+    "281a884466dfcadacf7d22cffccf05782bfd32014c4027115898a2b785e9d5f4"
+  ],
+  "scene": [
+    "e6d0585b880633237137eccb8029b2a706588859add2ca4c7d8e31f9e5ab4745"
+  ],
+  "set-level": [
+    "8ba10a2472509e26c56432be18dc62c1af91c10c8b723ef2a19dbbe87032efbb"
+  ],
+  "slack": [
+    "fe1ea3dd6cc31ddaeb19571be70e21b8207f3a09b3f8a491e4239a0643c14813"
+  ],
+  "sleep": [
+    "95652f6fa2472f93df3ea2e7c3566aff691dc4879f092fd1d2990f0011f76830"
+  ],
+  "slow-clap": [
+    "50796094cdaf056dc763915d14b0a48c90f45e134fa8bc313d862fc98d1f0b81"
+  ],
+  "sound-play": [
+    "25524b43a16d9990decce71076be44323784b3ed423bde15a26cc72e6349cc32"
+  ],
+  "sound-stop": [
+    "d7cb9b6bfd21f4cae57f46a9d64298ce3710433030d0bfae137e6fe5dfe14c62"
+  ],
+  "soundboard": [
+    "7ea8e44b4c791faf32de9ceb4e2afecaf5ed9683ea2021328d3c39b06a298294"
+  ],
+  "soundcloud": [
+    "a605e2ca2d66d5c68edcb35e6ce8fe0dcfbd62a28301632edac9bfcfecd874a1"
+  ],
+  "spotify": [
+    "cf47b245455d401e81c4a78a730357f7ec2e9e610b37d30b96e18bd1fcd256cf"
+  ],
+  "steam": [
+    "9e2c5b1d52fb6488b6b428e2d8a283759cc668dc1350fb6cc2f38f1f82a34517"
+  ],
+  "switch-output": [
+    "5aff80a9474a6af3bda26a0ac4bd943f9f90127416f1216292dacdfa2846e33b"
+  ],
+  "tada": [
+    "cbd03250a655387b6247c0131ab24e1fe91fcffd686aed17322c769857d7b43c"
+  ],
+  "text": [
+    "2cafe0d0b907da5a366bf61f2d99059cc27c09d1248c9113f490c36263eaf98b"
+  ],
+  "timer": [
+    "3dd5f7980795cf370105fe1af11d9694387e57fbad43db0a768fcf189986eb1b"
+  ],
+  "trig-longtouch": [
+    "40fc9d192fa834bf1d403b362ed6e1bb182b7cd53113471b85e84e09aa0f4810"
+  ],
+  "trig-push": [
+    "eb1447365535ed6a056843684986c08a270ea59cc38eb76a0d5ad57ff99d65fb"
+  ],
+  "trig-rotate": [
+    "10375959a0bc62528a62948f58d80cba1c404c90384f0ca165acb262d85b6583"
+  ],
+  "trig-touch": [
+    "5da2db18b28913228cc69dbc65d38a5e448c84be387cb789d09edaddb0b26597"
+  ],
+  "twitch": [
+    "f627d94b94c1e245f66e9b4bc9e5e931f949d3763478bb779fd7b731c1c7afe5"
+  ],
+  "vol-down": [
+    "6c79b9add38800227a140248fcbad4060d1ff52c5b5eaed50d3f0a30eddc9f5d"
+  ],
+  "vol-up": [
+    "37a360c8e48c0d9357f9abcd6b3f66c31eaa87d76850e0ecff42b098e3c8a545"
+  ],
+  "website": [
+    "308be162bf7500cd0e3cde689aacb3edacab6783a3d4b7d5e15ad972d6320db5"
+  ],
+  "website-get": [
+    "7ce09948a7286988587303e464f1690f0e2727043bf6c055ecf3b99a636669db"
+  ],
+  "world-clock": [
+    "ba063ed0671c9168428837a21198d566b9a65228a28fd2014a8e63d3e2fb5884"
+  ],
+  "youtube": [
+    "d6172dab47e978c27cfe7df13858d41eec932189b0cf03c77fd3ae1d52301d72"
+  ],
+  "zoom": [
+    "ce1cdbf74c6f7ad1b68134aa2d8f0a374d2d79836ac3f121a30d4b0a108ac83d"
+  ]
+}

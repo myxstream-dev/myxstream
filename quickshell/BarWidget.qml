@@ -1,12 +1,10 @@
 import QtQuick
 import Quickshell
-import Quickshell.Io
 import qs.Ui
 import qs.Commons
 // Qt 6.12's QtQuick Color singleton shadows a bare Color.
 import qs.Commons as Commons
 import "skins/Skins.js" as Skins
-import "Model.js" as Model
 
 Panel {
   id: root
@@ -65,17 +63,7 @@ Panel {
   implicitWidth: showBarIcon ? button.implicitWidth : 0
   implicitHeight: showBarIcon ? button.implicitHeight : 0
 
-  // Open reloads the command override before reading it.
-  FileView {
-    id: devOpenFile
-    path: Model.devOpenPath(Quickshell.env("XDG_RUNTIME_DIR"))
-    blockAllReads: true
-    printErrors: false
-  }
-  function openArgv() {
-    devOpenFile.reload()
-    return Model.openArgv(devOpenFile.text())
-  }
+  OpenLauncher { id: openLauncher }
 
   function pendingKey(kind, id) { return ctl.pendingKey(kind, id) }
   function inputForId(id) { return ctl.inputForId(id) }
@@ -248,7 +236,7 @@ Panel {
       Connections {
         target: root.skin
         ignoreUnknownSignals: true
-        function onOpenRequested() { Util.execArgv(root.openArgv()); root.close() }
+        function onOpenRequested() { openLauncher.launch(); root.close() }
         function onStartRequested() { Util.execArgv(["systemctl", "--user", "start", "myxstream-audiod"]) }
         function onOutputSelected(id) { root.selectedOutputId = id }
         function onRowFocused(rowId) { ctl.focusRow(rowId) }

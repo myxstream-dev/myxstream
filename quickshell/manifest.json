@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "app.myxstream",
   "name": "myXstream",
-  "version": "0.9.8",
+  "version": "0.9.9",
   "author": "myxstream.app",
   "license": "GPL-3.0-or-later",
   "description": "Multi-mix audio control and live application routing",

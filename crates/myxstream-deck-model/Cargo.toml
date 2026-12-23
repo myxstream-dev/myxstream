@@ -11,7 +11,7 @@ hex.workspace = true
 # Shared value types (Id, Digest, Asset, PackageId, colours,
 # Timestamp) and the TOML document layer for the device settings codec
 # (Tier 0 -> Tier 0).
-myxstream-core = { path = "../myxstream-core", version = "=0.9.8" }
+myxstream-core = { path = "../myxstream-core", version = "=0.9.9" }
 serde = { workspace = true, features = ["derive", "std"] }
 serde_json = { workspace = true, features = ["arbitrary_precision", "preserve_order", "raw_value", "std"] }
 sha2.workspace = true

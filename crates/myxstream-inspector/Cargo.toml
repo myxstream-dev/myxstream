@@ -16,10 +16,10 @@ gtk.workspace = true
 # Typed script results for the theme check.
 javascriptcore-rs.workspace = true
 # The helper channel: DTOs and the symmetric peer.
-myxstream-core = { path = "../myxstream-core", version = "=0.9.8" }
-myxstream-ipc = { path = "../myxstream-ipc", version = "=0.9.8" }
+myxstream-core = { path = "../myxstream-core", version = "=0.9.9" }
+myxstream-ipc = { path = "../myxstream-ipc", version = "=0.9.9" }
 # `Roots::from_env` resolves `D/plugins` exactly as deckd does.
-myxstream-store = { path = "../myxstream-store", version = "=0.9.8" }
+myxstream-store = { path = "../myxstream-store", version = "=0.9.9" }
 # `fs`: fd 0 type check and `O_NOFOLLOW` opens;
 # `stdio`: fd 0 replaced by /dev/null once the channel is taken.
 rustix = { workspace = true, features = ["fs", "stdio", "std"] }

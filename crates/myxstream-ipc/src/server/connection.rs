@@ -25,8 +25,8 @@ use super::outbound::{CloseReason, Next};
 use super::reader::{FrameReader, Step};
 use super::transport::{send_buffer_size, set_send_buffer_size, shutdown};
 use crate::codec::{
-    EncodeError, EncodedReply, NoParams, ReplyFault, Request, RequestId, admit, encode_error,
-    encode_reply,
+    ASCII_GROWTH, EncodeError, EncodedReply, NoParams, ReplyFault, Request, RequestId, admit,
+    ascii_reply, encode_error, encode_reply,
 };
 use crate::dto::system::{Hello, TopicsParams};
 use crate::error::{RpcError, ToRpc};
@@ -145,8 +145,13 @@ impl<S: Service> Reader<'_, S> {
                     // Answer with id null, flush, close.
                     let error = RpcError::request_too_large(limit);
                     let reply = encode_error(None, &error, self.bounds.max_frame);
-                    self.finish(reply.map(|frame| errored(frame, error)), reservation, "")
-                        .await;
+                    self.finish(
+                        reply.map(|frame| errored(frame, error)),
+                        None,
+                        reservation,
+                        "",
+                    )
+                    .await;
                     self.daemon()
                         .close_after_flush(self.conn, CloseReason::OversizeFrame);
                     break;
@@ -344,8 +349,13 @@ impl<S: Service> Reader<'_, S> {
                 drop(parse_permit);
                 let error = rejection.error().clone(); // clone: the queued reply retains its log metadata after admission drops.
                 let reply = encode_error(rejection.id(), &error, max_frame);
-                self.finish(reply.map(|frame| errored(frame, error)), reservation, "")
-                    .await;
+                self.finish(
+                    reply.map(|frame| errored(frame, error)),
+                    rejection.id(),
+                    reservation,
+                    "",
+                )
+                .await;
                 return;
             }
         };
@@ -361,6 +371,7 @@ impl<S: Service> Reader<'_, S> {
             let reply = encode_error(Some(&id), &error, max_frame);
             self.finish(
                 reply.map(|frame| errored(frame, error)),
+                Some(&id),
                 reservation,
                 &method,
             )
@@ -374,13 +385,21 @@ impl<S: Service> Reader<'_, S> {
                 drop(request);
                 drop(parse_permit);
                 span.in_scope(|| tracing::debug!("built-in answered"));
-                self.finish(reply, reservation, &method).await;
+                self.finish(reply, Some(&id), reservation, &method).await;
             }
             Route::Handler(handler) => {
                 let prepared = (handler.prepare)(&request);
+                // A bound counts the reply as encoded; its ASCII form may be
+                // longer.
+                let growth = if self.conn.is_ascii() {
+                    ASCII_GROWTH
+                } else {
+                    1
+                };
                 let bound = handler
                     .reply_bound
                     .unwrap_or(max_frame.get())
+                    .saturating_mul(growth)
                     .min(max_frame.get());
                 drop(request);
                 drop(parse_permit);
@@ -391,6 +410,7 @@ impl<S: Service> Reader<'_, S> {
                         let reply = encode_error(Some(&id), &error, max_frame);
                         self.finish(
                             reply.map(|frame| errored(frame, error)),
+                            Some(&id),
                             reservation,
                             &method,
                         )
@@ -409,8 +429,11 @@ impl<S: Service> Reader<'_, S> {
                 );
                 // clone: the handler owns its handle on the daemon state.
                 let service = Arc::clone(&self.shared.service);
-                let reply = call(service, handle, id, max_frame).instrument(span).await;
-                self.finish(reply, reservation, &method).await;
+                // clone: the id also names a reply replaced in `finish`.
+                let reply = call(service, handle, id.clone(), max_frame)
+                    .instrument(span)
+                    .await;
+                self.finish(reply, Some(&id), reservation, &method).await;
             }
         }
     }
@@ -426,6 +449,17 @@ impl<S: Service> Reader<'_, S> {
         match builtin {
             Builtin::Hello => match request.params::<NoParams>() {
                 Ok(NoParams {}) => encode_reply(id, Ok(&self.shared.hello), max_frame),
+                Err(error) => {
+                    let error = error.to_rpc();
+                    encode_error(Some(id), &error, max_frame).map(|frame| errored(frame, error))
+                }
+            },
+            Builtin::AsciiFrames => match request.params::<NoParams>() {
+                Ok(NoParams {}) => {
+                    // Before the reply is queued, which is thus ASCII too.
+                    self.daemon().write_ascii(self.conn);
+                    encode_reply(id, Ok(&NoParams {}), max_frame)
+                }
                 Err(error) => {
                     let error = error.to_rpc();
                     encode_error(Some(id), &error, max_frame).map(|frame| errored(frame, error))
@@ -494,13 +528,20 @@ impl<S: Service> Reader<'_, S> {
     }
 
     /// Queues a reply, shrinking (or, after a bound violation, growing) the
-    /// reservation to its encoded size.
+    /// reservation to its size as written. This is where a reply takes its
+    /// ASCII form, on a connection that asked for it; `id` is its request's.
     async fn finish(
         &self,
         reply: Result<EncodedReply, EncodeError>,
+        id: Option<&RequestId>,
         mut reservation: OwnedSemaphorePermit,
         method: &str,
     ) {
+        let reply = if self.conn.is_ascii() {
+            reply.and_then(|reply| ascii_reply(reply, id, self.bounds.max_frame))
+        } else {
+            reply
+        };
         let EncodedReply {
             frame,
             fault,

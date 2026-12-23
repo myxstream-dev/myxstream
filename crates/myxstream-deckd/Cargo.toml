@@ -30,17 +30,17 @@ futures-core.workspace = true
 image.workspace = true
 lru.workspace = true
 # The built-in provider (the host feature is deckd's alone).
-myxstream-actions-builtin = { path = "../myxstream-actions-builtin", version = "=0.9.8", features = ["host"] }
-myxstream-actions = { path = "../myxstream-actions", version = "=0.9.8" }
-myxstream-artwork = { path = "../myxstream-artwork", version = "=0.9.8" }
-myxstream-core = { path = "../myxstream-core", version = "=0.9.8" }
-myxstream-deck-hid = { path = "../myxstream-deck-hid", version = "=0.9.8" }
-myxstream-deck-model = { path = "../myxstream-deck-model", version = "=0.9.8" }
-myxstream-ipc = { path = "../myxstream-ipc", version = "=0.9.8" }
-myxstream-plugins = { path = "../myxstream-plugins", version = "=0.9.8" }
-myxstream-render = { path = "../myxstream-render", version = "=0.9.8" }
-myxstream-sounds = { path = "../myxstream-sounds", version = "=0.9.8" }
-myxstream-store = { path = "../myxstream-store", version = "=0.9.8" }
+myxstream-actions-builtin = { path = "../myxstream-actions-builtin", version = "=0.9.9", features = ["host"] }
+myxstream-actions = { path = "../myxstream-actions", version = "=0.9.9" }
+myxstream-artwork = { path = "../myxstream-artwork", version = "=0.9.9" }
+myxstream-core = { path = "../myxstream-core", version = "=0.9.9" }
+myxstream-deck-hid = { path = "../myxstream-deck-hid", version = "=0.9.9" }
+myxstream-deck-model = { path = "../myxstream-deck-model", version = "=0.9.9" }
+myxstream-ipc = { path = "../myxstream-ipc", version = "=0.9.9" }
+myxstream-plugins = { path = "../myxstream-plugins", version = "=0.9.9" }
+myxstream-render = { path = "../myxstream-render", version = "=0.9.9" }
+myxstream-sounds = { path = "../myxstream-sounds", version = "=0.9.9" }
+myxstream-store = { path = "../myxstream-store", version = "=0.9.9" }
 # Website HTTP(S) GET in `desktop_http` only
 rustls.workspace = true
 rustls-native-certs.workspace = true
@@ -70,7 +70,7 @@ tiny-skia = { workspace = true, features = ["png-format", "std"] }
 [dev-dependencies]
 # HID goldens: report digests and hex in the committed subsets.
 hex.workspace = true
-myxstream-store = { path = "../myxstream-store", version = "=0.9.8", features = ["test-support"] }
+myxstream-store = { path = "../myxstream-store", version = "=0.9.9", features = ["test-support"] }
 proptest = { workspace = true, features = ["std"] }
 sha2.workspace = true
 tempfile.workspace = true

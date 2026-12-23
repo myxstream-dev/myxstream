@@ -19,10 +19,10 @@ test-support = ["dep:myxstream-render", "dep:resvg", "dep:sha2"]
 iced = { workspace = true, features = ["wgpu", "tiny-skia", "crisp", "wayland", "x11", "tokio", "canvas", "svg", "image-without-codecs", "advanced"] }
 lru.workspace = true
 # The schema grammar the field registry renders.
-myxstream-actions = { path = "../myxstream-actions", version = "=0.9.8" }
-myxstream-artwork = { path = "../myxstream-artwork", version = "=0.9.8" }
-myxstream-core = { path = "../myxstream-core", version = "=0.9.8" }
-myxstream-render = { path = "../myxstream-render", version = "=0.9.8", optional = true }
+myxstream-actions = { path = "../myxstream-actions", version = "=0.9.9" }
+myxstream-artwork = { path = "../myxstream-artwork", version = "=0.9.9" }
+myxstream-core = { path = "../myxstream-core", version = "=0.9.9" }
+myxstream-render = { path = "../myxstream-render", version = "=0.9.9", optional = true }
 resvg = { workspace = true, optional = true }
 serde = { workspace = true, features = ["derive", "std"] }
 # `preserve_order`: dumps keep their key order.
@@ -38,8 +38,8 @@ unicode-segmentation.workspace = true
 
 [dev-dependencies]
 iced_test.workspace = true
-myxstream-sounds = { path = "../myxstream-sounds", version = "=0.9.8" }
-myxstream-render = { path = "../myxstream-render", version = "=0.9.8" }
+myxstream-sounds = { path = "../myxstream-sounds", version = "=0.9.9" }
+myxstream-render = { path = "../myxstream-render", version = "=0.9.9" }
 # Semantics snapshots (`src/om/**/snapshots`), the brief's insta rule.
 insta.workspace = true
 pretty_assertions.workspace = true

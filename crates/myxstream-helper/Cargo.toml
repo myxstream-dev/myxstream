@@ -9,7 +9,7 @@ publish = false
 [dev-dependencies]
 # Integration tests share deckd's pure launch-proof reader. This does
 # not enter the shipped helper binary's dependency graph.
-myxstream-core = { path = "../myxstream-core", version = "=0.9.8" }
+myxstream-core = { path = "../myxstream-core", version = "=0.9.9" }
 # Launch-shim argument properties and a non-dumpable panic-hook test child.
 proptest = { workspace = true, features = ["std"] }
 rustix = { workspace = true, features = ["process"] }

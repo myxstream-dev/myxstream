@@ -36,13 +36,13 @@ iced = { workspace = true, features = ["wgpu", "tiny-skia", "crisp", "wayland", 
 # The themed logo: aspect-preserving Lanczos resize and PNG encode of our own
 # raster. Decoding stays in `myxstream-artwork`.
 image.workspace = true
-myxstream-actions = { path = "../myxstream-actions", version = "=0.9.8" }
-myxstream-artwork = { path = "../myxstream-artwork", version = "=0.9.8" }
-myxstream-core = { path = "../myxstream-core", version = "=0.9.8" }
-myxstream-ipc = { path = "../myxstream-ipc", version = "=0.9.8" }
-myxstream-mixer = { path = "../myxstream-mixer", version = "=0.9.8" }
-myxstream-store = { path = "../myxstream-store", version = "=0.9.8" }
-myxstream-widgets = { path = "../myxstream-widgets", version = "=0.9.8" }
+myxstream-actions = { path = "../myxstream-actions", version = "=0.9.9" }
+myxstream-artwork = { path = "../myxstream-artwork", version = "=0.9.9" }
+myxstream-core = { path = "../myxstream-core", version = "=0.9.9" }
+myxstream-ipc = { path = "../myxstream-ipc", version = "=0.9.9" }
+myxstream-mixer = { path = "../myxstream-mixer", version = "=0.9.9" }
+myxstream-store = { path = "../myxstream-store", version = "=0.9.9" }
+myxstream-widgets = { path = "../myxstream-widgets", version = "=0.9.9" }
 # `event`: the clipboard read deadline; `fs`: the logo's O_NOFOLLOW temporary
 # and the pipe's O_NONBLOCK; `net`: the inspector helper's close-on-exec
 # socketpair; `process`: getpid; `time`: CLOCK_BOOTTIME.
@@ -83,7 +83,7 @@ wl-clipboard-rs.workspace = true
 
 [dev-dependencies]
 iced_test.workspace = true
-myxstream-widgets = { path = "../myxstream-widgets", version = "=0.9.8", features = ["test-support"] }
+myxstream-widgets = { path = "../myxstream-widgets", version = "=0.9.9", features = ["test-support"] }
 pretty_assertions.workspace = true
 proptest = { workspace = true, features = ["std"] }
 serde.workspace = true

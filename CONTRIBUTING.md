@@ -7,9 +7,9 @@ myXstream is published as it is developed elsewhere: this repository receives on
 - **Problem reports.** Open an issue with the myXstream version, the Omarchy version, the deck model if one is involved, the steps taken, what happened and what was expected. The output of `myxstream doctor` helps.
 - **Feature requests.** Open an issue that describes the need.
 
-## What is not accepted yet
+## What is not accepted
 
-Pull requests are not merged for this release. A change proposed in a pull request is read as a report and may be made in the development tree.
+Pull requests are turned off in this repository. To propose a change, open an issue that describes it.
 
 ## Security
 

@@ -11,7 +11,7 @@ publish = false
 futures-core.workspace = true
 image = { workspace = true }
 lru = { workspace = true }
-myxstream-core = { path = "../myxstream-core", version = "=0.9.8" }
+myxstream-core = { path = "../myxstream-core", version = "=0.9.9" }
 rustix = { workspace = true, features = ["fs", "std"] }
 thiserror = { workspace = true }
 

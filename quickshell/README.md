@@ -1,5 +1,7 @@
 # myXstream for the Omarchy bar
 
+[![myXstream: the Audio Desk mixer with a Stream Deck+ in front of it](https://myxstream.app/brand/og-image.png)](https://myxstream.app)
+
 The myXstream bar plugin (`app.myxstream`) puts day-to-day audio mixing
 in the Omarchy bar. The segment shows the selected Output Channel and its
 live level. The popup gives access to output selection, levels and mute.
@@ -84,8 +86,10 @@ myxstream bar stop
 omarchy plugin remove app.myxstream --yes
 ```
 
-The [myXstream install guide](https://myxstream.app/docs/getting-started/install/)
-also covers package removal.
+To remove myXstream itself, follow
+[Uninstall](https://myxstream.app/docs/getting-started/install/#uninstall) in
+the install guide. It removes the packages, the package repository and its
+signing key, and keeps your settings.
 
 ## Privilege boundary
 
@@ -104,18 +108,20 @@ state directory (`$XDG_STATE_HOME`, default `~/.local/state`).
 With the bundled skin, the plugin starts a process only when the user activates
 Open or Start.
 
-- **Open** reads `$XDG_RUNTIME_DIR/myxstream-dev-bar-open.json` afresh on each
-  activation. This optional file lives in the user's own runtime directory.
-  If it contains a JSON object with an `argv` array of 1 to 16 non-empty,
-  single-line strings of at most 4,096 UTF-16 code units each, with no NUL
-  characters and an absolute path first, Open runs that command instead of
-  `myxstream gui`. A missing file or content outside those rules falls back
-  to `myxstream gui`. This is a development aid. No myXstream package writes
-  the file.
+- **Open** runs `myxstream gui`.
 - **Start myxstream-audiod** runs `systemctl --user start myxstream-audiod`
   when the user presses the Start button.
 
 The Omarchy marketplace classifies the Start action as `service-management`.
+
+## Reporting a problem
+
+Open an issue in the
+[myXstream repository](https://github.com/myxstream-dev/myxstream/issues).
+Include the myXstream version, the Omarchy version, the steps taken, what
+happened and what was expected. Do not report a vulnerability in a public
+issue: follow the
+[security note](https://github.com/myxstream-dev/myxstream/blob/main/SECURITY.md).
 
 ## Licence
 

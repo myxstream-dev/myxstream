@@ -13,6 +13,7 @@ usr/share/myxstream/quickshell/BarMeter.qml
 usr/share/myxstream/quickshell/BarSegment.qml
 usr/share/myxstream/quickshell/BarWidget.qml
 usr/share/myxstream/quickshell/Model.js
+usr/share/myxstream/quickshell/OpenLauncher.qml
 usr/share/myxstream/quickshell/README.md
 usr/share/myxstream/quickshell/Service.qml
 usr/share/myxstream/quickshell/manifest.json

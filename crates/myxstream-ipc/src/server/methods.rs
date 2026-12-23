@@ -73,6 +73,8 @@ pub(crate) struct Handler<S: Service> {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(crate) enum Builtin {
     Hello,
+    /// Writes every later frame of the connection in ASCII.
+    AsciiFrames,
     Subscribe,
     Unsubscribe,
 }
@@ -246,6 +248,7 @@ impl<S: Service> Methods<S> {
 fn builtin(method: &str) -> Option<Builtin> {
     match method {
         "system.hello" => Some(Builtin::Hello),
+        "system.asciiFrames" => Some(Builtin::AsciiFrames),
         "system.subscribe" => Some(Builtin::Subscribe),
         "system.unsubscribe" => Some(Builtin::Unsubscribe),
         _ => None,

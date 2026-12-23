@@ -9,7 +9,7 @@ publish = false
 [dependencies]
 async-trait.workspace = true
 indexmap = { workspace = true, features = ["std"] }
-myxstream-core = { path = "../myxstream-core", version = "=0.9.8" }
+myxstream-core = { path = "../myxstream-core", version = "=0.9.9" }
 thiserror.workspace = true
 
 [dev-dependencies]

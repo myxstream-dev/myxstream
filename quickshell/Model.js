@@ -7,6 +7,15 @@ var LEVEL_STEP = 0.05
 var MAX_BUFFER_FRAMES = 4096
 var MAX_BUFFER_BYTES = 4194304
 
+// The most rows the audio service has of each kind, and the most level
+// readings in one frame. A model never holds more.
+var MAX_ROWS = { channels: 16, mixes: 16, outputs: 256 }
+var MAX_LEVELS = 48
+// The most revisions kept since the last snapshot, removed rows included: one
+// for the settings, one for each row a snapshot can bring, and one for each
+// notification that can be buffered behind it.
+var MAX_REVISIONS = 1 + 16 + 16 + 256 + MAX_BUFFER_FRAMES
+
 function _array(value) { return Array.isArray(value) ? value : [] }
 function _object(value) { return value && typeof value === "object" && !Array.isArray(value) ? value : {} }
 function _isObject(value) { return value && typeof value === "object" && !Array.isArray(value) }
@@ -201,6 +210,8 @@ function emptyState() {
     outputs: [],
     settings: _defaultSettings(),
     entityRevisions: {},
+    // The number of entries in entityRevisions, which is slow to count.
+    revisionCount: 0,
     snapshotApplied: false,
     buffer: [],
     bufferBytes: 0
@@ -214,6 +225,8 @@ function _state(value) {
   if (!Array.isArray(value.outputs)) value.outputs = []
   if (!_isObject(value.settings)) value.settings = _defaultSettings()
   if (!_isObject(value.entityRevisions)) value.entityRevisions = {}
+  if (_revision(value.revisionCount) === null)
+    value.revisionCount = Object.keys(value.entityRevisions).length
   if (!Array.isArray(value.buffer)) value.buffer = []
   if (typeof value.bufferBytes !== "number" || !isFinite(value.bufferBytes) || value.bufferBytes < 0)
     value.bufferBytes = 0
@@ -241,6 +254,7 @@ function _recordSnapshotRevisions(state, revision) {
   state.mixes.forEach(function (row) { revisions["mix:" + row.id] = revision })
   state.outputs.forEach(function (row) { revisions["device:" + row.name] = revision })
   state.entityRevisions = revisions
+  state.revisionCount = Object.keys(revisions).length
 }
 
 function applySnapshot(value, result) {
@@ -251,7 +265,8 @@ function applySnapshot(value, result) {
   var channels = _validRows(snapshot.channels, "id")
   var mixes = _validRows(snapshot.mixes, "id")
   var outputs = _validRows(snapshot.outputs, "name")
-  if (revision === null) {
+  if (revision === null || channels.length > MAX_ROWS.channels ||
+      mixes.length > MAX_ROWS.mixes || outputs.length > MAX_ROWS.outputs) {
     return { state: state, resnapshot: true, applied: false }
   }
 
@@ -270,6 +285,7 @@ function applySnapshot(value, result) {
   for (var i = 0; i < buffered.length; i++) {
     var replay = applyNotification(state, buffered[i])
     state = replay.state
+    if (replay.overflow) return { state: state, resnapshot: true, applied: false }
     if (replay.resnapshot) resnapshot = true
   }
   return { state: state, resnapshot: resnapshot, applied: true }
@@ -303,13 +319,20 @@ function _removeBy(rows, key, id) {
   return rows.filter(function (candidate) { return _object(candidate)[key] !== id })
 }
 
+// _applyEntity and _applyRemoval return 1 for a change, 0 for an invalid
+// member, -1 for one that is out of date and -2 for one that would take the
+// model past a maximum, which leaves the model as it was.
 function _applyEntity(state, revision, entityKey, collection, member, key) {
   var entity = _object(member), id = entity[key]
   if (typeof id !== "string" || !id.length) return 0
   var previous = _revision(state.entityRevisions[entityKey + id])
   if (previous !== null && revision < previous) return -1
-  state[collection] = _replaceBy(state[collection], key, entity)
+  if (previous === null && state.revisionCount >= MAX_REVISIONS) return -2
+  var rows = _replaceBy(state[collection], key, entity)
+  if (rows.length > MAX_ROWS[collection]) return -2
+  state[collection] = rows
   state.entityRevisions[entityKey + id] = revision
+  if (previous === null) state.revisionCount += 1
   return 1
 }
 
@@ -317,11 +340,15 @@ function _applyRemoval(state, revision, entityKey, collection, id, key) {
   if (typeof id !== "string" || !id.length) return 0
   var previous = _revision(state.entityRevisions[entityKey + id])
   if (previous !== null && revision < previous) return -1
+  if (previous === null && state.revisionCount >= MAX_REVISIONS) return -2
   state[collection] = _removeBy(state[collection], key, id)
   state.entityRevisions[entityKey + id] = revision
+  if (previous === null) state.revisionCount += 1
   return 1
 }
 
+// `overflow` is set when the message would take the model past a maximum. The
+// connection must then be dropped.
 function applyNotification(value, message, receivedBytes) {
   var state = _state(value), msg = _object(message), method = msg.method
   if (typeof method !== "string" || !_structuralMethod(method))
@@ -375,11 +402,13 @@ function applyNotification(value, message, receivedBytes) {
       }
     }
   }
+  if (outcome === -2) return { state: state, resnapshot: false, changed: false, overflow: true }
   if (outcome === 0) return { state: state, resnapshot: true, changed: false }
   return { state: state, resnapshot: false, changed: outcome === 1 }
 }
 
 function _utf8Bytes(text) {
+  if (!/[^\x00-\x7f]/.test(text)) return text.length
   var bytes = 0
   for (var i = 0; i < text.length; i++) {
     var code = text.charCodeAt(i)
@@ -394,7 +423,42 @@ function _utf8Bytes(text) {
   return bytes
 }
 
-function classifyLine(text, maxBytes) {
+// What a connection holds between two reads: the text of the frame that has
+// no newline yet, and its size in UTF-8 bytes.
+function emptyFrame() { return { text: "", bytes: 0 } }
+
+// Splits one read into frames. `held` is the last call's `held`, or
+// emptyFrame() on a new connection. Returns the `lines` that `read` completes,
+// without their newline, the frame to hold next, and whether a frame counted
+// with its newline passed `maxBytes`. After that nothing is held, the rest of
+// `read` is dropped, and the connection must be too.
+//
+// Only `read` is searched and counted. The text is appended, not joined from
+// parts: the engine keeps a concatenation as a reference to its two halves.
+function assembleFrames(held, read, maxBytes) {
+  var lines = []
+  var text = held.text
+  var bytes = held.bytes
+  var start = 0
+  while (start < read.length) {
+    var newline = read.indexOf("\n", start)
+    var end = newline < 0 ? read.length : newline
+    var part = read.slice(start, end)
+    bytes += _utf8Bytes(part)
+    if (bytes + 1 > maxBytes) return { lines: lines, held: emptyFrame(), overflow: true }
+    text += part
+    if (newline < 0) break
+    lines.push(text)
+    text = ""
+    bytes = 0
+    start = newline + 1
+  }
+  return { lines: lines, held: { text: text, bytes: bytes }, overflow: false }
+}
+
+// `maxNotificationBytes` is the smaller limit of a message with a method and no
+// id. It is `maxBytes` when left out.
+function classifyLine(text, maxBytes, maxNotificationBytes) {
   if (typeof text !== "string") return { kind: "protocol-failure", msg: null }
   var limit = typeof maxBytes === "number" && isFinite(maxBytes) && maxBytes >= 0
     ? maxBytes : 0
@@ -408,6 +472,8 @@ function classifyLine(text, maxBytes) {
   if (Object.prototype.hasOwnProperty.call(msg, "error") && msg.id === null)
     return { kind: "protocol-failure", msg: msg, bytes: bytes }
   if (Object.prototype.hasOwnProperty.call(msg, "id")) return { kind: "reply", msg: msg, bytes: bytes }
+  if (typeof msg.method === "string" && bytes > maxNotificationBytes)
+    return { kind: "protocol-failure", msg: null, bytes: bytes }
   if (typeof msg.method === "string" && _isObject(msg.params))
     return { kind: "notification", msg: msg, bytes: bytes }
   return { kind: "ignore", msg: msg, bytes: bytes }
@@ -418,28 +484,9 @@ function socketPath(runtimeDir) {
     ? runtimeDir + "/myxstream-audio.sock" : ""
 }
 
-// Location of the optional Open command override in the session runtime directory.
-function devOpenPath(runtimeDir) {
-  return typeof runtimeDir === "string" && runtimeDir.length
-    ? runtimeDir + "/myxstream-dev-bar-open.json" : ""
-}
-
-// The Open argv: the override's `argv` when it is 1-16 non-empty,
-// single-line strings whose first is an absolute path, else `myxstream gui`.
-function openArgv(overrideText) {
-  var parsed = null
-  try { parsed = JSON.parse(String(overrideText || "")) } catch (e) { parsed = null }
-  var argv = _object(parsed).argv
-  var valid = Array.isArray(argv) && argv.length >= 1 && argv.length <= 16 &&
-    argv.every(function (arg) {
-      return typeof arg === "string" && arg.length > 0 && arg.length <= 4096 &&
-        !/[\n\r\0]/.test(arg)
-    }) && argv[0].charAt(0) === "/"
-  return valid ? argv.slice() : ["myxstream", "gui"]
-}
-
 if (typeof module !== "undefined") module.exports = {
   LEVEL_STEP: LEVEL_STEP,
+  MAX_LEVELS: MAX_LEVELS,
   wheelSteps: wheelSteps,
   channelRows: channelRows,
   outputChannels: outputChannels,
@@ -450,8 +497,8 @@ if (typeof module !== "undefined") module.exports = {
   emptyState: emptyState,
   applySnapshot: applySnapshot,
   applyNotification: applyNotification,
+  emptyFrame: emptyFrame,
+  assembleFrames: assembleFrames,
   classifyLine: classifyLine,
-  socketPath: socketPath,
-  devOpenPath: devOpenPath,
-  openArgv: openArgv
+  socketPath: socketPath
 }

@@ -9,8 +9,8 @@ publish = false
 [dependencies]
 icu_normalizer = { workspace = true, features = ["compiled_data"] }
 icu_properties = { workspace = true, features = ["compiled_data"] }
-myxstream-actions = { path = "../myxstream-actions", version = "=0.9.8" }
-myxstream-core = { path = "../myxstream-core", version = "=0.9.8" }
+myxstream-actions = { path = "../myxstream-actions", version = "=0.9.9" }
+myxstream-core = { path = "../myxstream-core", version = "=0.9.9" }
 rustix = { workspace = true, features = ["fs", "net", "process", "std"] }
 serde = { workspace = true, features = ["derive", "std"] }
 serde_json = { workspace = true, features = ["std"] }

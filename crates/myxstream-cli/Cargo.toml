@@ -13,18 +13,18 @@ publish = false
 [dependencies]
 # The CLI depends only on ipc, core, deck-model and the
 # actions-builtin validators.
-myxstream-core = { path = "../myxstream-core", version = "=0.9.8" }
-myxstream-ipc = { path = "../myxstream-ipc", version = "=0.9.8" }
+myxstream-core = { path = "../myxstream-core", version = "=0.9.9" }
+myxstream-ipc = { path = "../myxstream-ipc", version = "=0.9.9" }
 # Only `private_file`, the diagnostics writer the CLI shares with
 # the GUI. The CLI reads and writes no
 # store.
-myxstream-store = { path = "../myxstream-store", version = "=0.9.8" }
+myxstream-store = { path = "../myxstream-store", version = "=0.9.9" }
 # The built-in validators, action identities and container policy
 # (default features only: never `host`).
-myxstream-actions-builtin = { path = "../myxstream-actions-builtin", version = "=0.9.8" }
+myxstream-actions-builtin = { path = "../myxstream-actions-builtin", version = "=0.9.9" }
 # The container-policy trait the built-in policy implements
 # (the dependency rule admits `cli -> deck-model`).
-myxstream-deck-model = { path = "../myxstream-deck-model", version = "=0.9.8" }
+myxstream-deck-model = { path = "../myxstream-deck-model", version = "=0.9.9" }
 # Help and usage text only: the builder renders
 # `--help` and the usage block of grammar errors; user input is never parsed by
 # clap. No `color` (help is plain text), no `wrap_help` (no terminal probing,

@@ -36,8 +36,8 @@ Use an unprivileged account with Arch's `base-devel` tools and the recipe's
 `rust-toolchain.toml`. Arch's `rust` package uses the compiler version it
 ships, which must be at least Rust 1.98.
 
-Use a source archive named `myxstream-0.9.8.tar.gz` with the single top-level
-directory `myxstream-0.9.8`. In a separate build directory, place the archive
+Use a source archive named `myxstream-0.9.9.tar.gz` with the single top-level
+directory `myxstream-0.9.9`. In a separate build directory, place the archive
 beside a copy of `PKGBUILD` from this directory. Set `_archive_location` to the
 archive filename, or to its public URL for a release recipe. Verify its SHA-256
 digest and put the digest in `sha256sums` in the build copy. Run

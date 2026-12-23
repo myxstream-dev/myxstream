@@ -13,7 +13,7 @@ pkgname=(
   myxstream-bar
   myxstream
 )
-pkgver=0.9.8
+pkgver=0.9.9
 pkgrel=1
 pkgdesc='PipeWire mixer and Stream Deck control for Omarchy'
 arch=(x86_64)

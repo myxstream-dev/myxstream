@@ -16,10 +16,12 @@
 //!
 //! Invariants: no guard is held across `.await` (clippy
 //! `await_holding_lock` is denied); each hold is O(1), or at most 512 slot
-//! keys; the registry is always locked before a connection, never after; a
+//! keys, except that a registry hold may convert one notification to its ASCII
+//! form, once for each subscriber that asked for it; the registry is always locked before a connection, never after; a
 //! poisoned connection lock closes that connection.
 
 use std::any::{Any, TypeId};
+use std::borrow::Cow;
 use std::collections::{BTreeMap, HashMap};
 use std::fmt;
 use std::marker::PhantomData;
@@ -34,7 +36,7 @@ use super::counters::{Counters, bump};
 use super::outbound::{
     CloseMode, CloseReason, Next, Outbound, Realtime, Refused, SlotCaps, SlotId,
 };
-use crate::codec::{MethodName, encode_notification};
+use crate::codec::{MethodName, ascii_frame, encode_notification};
 use crate::dto::system::{IpcCounters, SubscriptionSet, Topic, TopicClass};
 use crate::limits::FrameLimit;
 use crate::types::{TopicName, ValueError};
@@ -166,6 +168,10 @@ pub(crate) struct ConnShared {
     /// Stops admission without closing the outbound FIFO. The reader turns
     /// this into an after-flush close after its current handler returns.
     draining: AtomicBool,
+    /// Whether every frame is written in its ASCII form. Set once, by
+    /// [`DaemonShared::write_ascii`], under the registry and outbound locks,
+    /// so a producer that holds either one sees a settled value.
+    ascii: AtomicBool,
     outbound: Mutex<Outbound>,
     /// Mirror of the outbound notification bytes, read lock-free when the
     /// daemon-wide cap looks for the largest backlog.
@@ -206,6 +212,7 @@ impl ConnShared {
             topics: AtomicU64::new(0),
             dropped: AtomicU64::new(0),
             draining: AtomicBool::new(false),
+            ascii: AtomicBool::new(false),
             outbound: Mutex::new(Outbound::default()),
             backlog: AtomicUsize::new(0),
             send_buffer: AtomicUsize::new(0),
@@ -276,6 +283,11 @@ impl ConnShared {
 
     pub(crate) fn take_dropped(&self, bit: u64) -> bool {
         self.dropped.fetch_and(!bit, Ordering::SeqCst) & bit != 0
+    }
+
+    /// Whether frames are written in their ASCII form.
+    pub(crate) fn is_ascii(&self) -> bool {
+        self.ascii.load(Ordering::SeqCst)
     }
 
     pub(crate) fn gate(&self, max_unwritten: usize) -> Gate {
@@ -459,6 +471,24 @@ impl DaemonShared {
         }
     }
 
+    /// Writes every frame queued on `conn` from now on in its ASCII form.
+    ///
+    /// Structural and owned-connection notifications are queued under the
+    /// registry lock, so none is converted for the state before the switch
+    /// and queued after it. Unsent realtime frames would be written after the
+    /// switch, so they are dropped and counted as any lost frame is.
+    pub(crate) fn write_ascii(&self, conn: &ConnShared) {
+        let _registry = lock(&self.registry);
+        let mut outbound = conn.outbound();
+        if conn.ascii.swap(true, Ordering::SeqCst) {
+            return;
+        }
+        for topic in outbound.discard_slots() {
+            conn.set_dropped(1_u64.checked_shl(topic).unwrap_or(0));
+            bump(&self.counters.realtime_dropped);
+        }
+    }
+
     /// Queues a reply. Returns `false` if the connection is closed.
     pub(crate) fn push_reply(
         &self,
@@ -489,6 +519,7 @@ impl DaemonShared {
         conn: &ConnShared,
         bytes: &Arc<[u8]>,
     ) -> bool {
+        let bytes = written_form(bytes, conn.is_ascii());
         let length = bytes.len();
         let budget = self.bounds.notification_budget;
         loop {
@@ -525,9 +556,7 @@ impl DaemonShared {
         }
         let outcome = {
             let mut outbound = conn.outbound();
-            // clone: the frame is shared by every recipient's queue.
-            let frame = Arc::clone(bytes);
-            let outcome = outbound.push_notification(frame, self.bounds.notification_backlog);
+            let outcome = outbound.push_notification(bytes, self.bounds.notification_backlog);
             if outcome.is_ok() {
                 conn.backlog
                     .store(outbound.notification_bytes(), Ordering::SeqCst);
@@ -556,13 +585,23 @@ impl DaemonShared {
         conn: &ConnShared,
         slot: SlotId,
         bit: u64,
-        bytes: Arc<[u8]>,
+        bytes: &Arc<[u8]>,
     ) -> Delivery {
         let caps = SlotCaps {
             keys: self.bounds.realtime_slots,
             bytes: self.bounds.realtime_slot_bytes,
         };
-        let outcome = conn.outbound().push_realtime(slot, bytes, caps);
+        let ascii = conn.is_ascii();
+        let bytes = written_form(bytes, ascii);
+        let outcome = {
+            let mut outbound = conn.outbound();
+            if conn.is_ascii() == ascii {
+                outbound.push_realtime(slot, bytes, caps)
+            } else {
+                // The connection asked for ASCII since: this form is lost.
+                Realtime::Capped { dropped: 1 }
+            }
+        };
         match outcome {
             Realtime::Queued => {
                 conn.writer_wake.notify_one();
@@ -709,7 +748,7 @@ impl<T: Topic> ConnectionHandle<T> {
             return Delivery::Dropped;
         };
         self.daemon
-            .push_realtime(&self.conn, slot_id(bit, key), bit, bytes)
+            .push_realtime(&self.conn, slot_id(bit, key), bit, &bytes)
     }
 
     /// Sends an owned-connection notification: FIFO with
@@ -851,10 +890,8 @@ impl<T: Topic> Hub<T> {
             return;
         };
         for conn in &subscribers {
-            // clone: the frame is shared by every subscriber's slot.
-            let frame = Arc::clone(&bytes);
             self.daemon
-                .push_realtime(conn, slot_id(bit, key), bit, frame);
+                .push_realtime(conn, slot_id(bit, key), bit, &bytes);
         }
     }
 
@@ -923,6 +960,15 @@ fn slot_id(topic_bit: u64, key: &str) -> SlotId {
         topic: topic_bit.trailing_zeros(),
         key: key.into(),
     }
+}
+
+/// The bytes of `frame` as a connection is sent them: shared with the other
+/// recipients unless `ascii` asks for a form that differs.
+fn written_form(frame: &Arc<[u8]>, ascii: bool) -> Arc<[u8]> {
+    if ascii && let Cow::Owned(converted) = ascii_frame(frame) {
+        return Arc::from(converted);
+    }
+    Arc::clone(frame) // clone: the frame is shared by every recipient's queue.
 }
 
 /// Encodes a notification frame within `limit`, logging why it could not.

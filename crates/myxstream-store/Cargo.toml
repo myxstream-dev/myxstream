@@ -11,7 +11,7 @@ test-support = []
 
 [dependencies]
 hex.workspace = true
-myxstream-core = { path = "../myxstream-core", version = "=0.9.8" }
+myxstream-core = { path = "../myxstream-core", version = "=0.9.9" }
 rustix = { workspace = true, features = ["fs", "process", "rand", "std"] }
 sha2.workspace = true
 thiserror.workspace = true

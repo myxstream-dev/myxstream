@@ -12,7 +12,7 @@ workspace = true
 [dependencies]
 async-trait.workspace = true
 futures-core.workspace = true
-myxstream-core = { path = "../myxstream-core", version = "=0.9.8" }
+myxstream-core = { path = "../myxstream-core", version = "=0.9.9" }
 serde = { workspace = true, features = ["derive", "std"] }
 serde_json = { workspace = true, features = ["arbitrary_precision", "preserve_order", "std"] }
 thiserror.workspace = true

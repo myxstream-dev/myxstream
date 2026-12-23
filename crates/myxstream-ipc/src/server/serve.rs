@@ -17,7 +17,9 @@ use super::hub::{DaemonShared, Hub, topic_bit};
 use super::methods::{Methods, Service};
 use super::outbound::CloseReason;
 use super::transport::{Listener, effective_uid, peer_admitted};
-use crate::dto::system::{AppId, Hello, Limits, MAX_TOPICS, PROTOCOL, Topic, TopicClass};
+use crate::dto::system::{
+    ASCII_FRAMES, AppId, Hello, Limits, MAX_TOPICS, PROTOCOL, Topic, TopicClass,
+};
 use crate::limits::Channel;
 use crate::types::{Count, FeatureToken, Text, TopicName, UniqueVec, ValueError};
 
@@ -47,8 +49,8 @@ pub struct ServerConfig {
 
 impl ServerConfig {
     /// A server for `channel` answering as `app_id` at product `version`,
-    /// with no feature tokens (protocol 1 defines none) and the channel's
-    /// frame limits.
+    /// with the feature tokens every daemon has and the channel's frame
+    /// limits.
     ///
     /// # Errors
     ///
@@ -62,7 +64,7 @@ impl ServerConfig {
             channel,
             app_id,
             version,
-            features: Vec::new(),
+            features: vec![FeatureToken::new(ASCII_FRAMES).map_err(ServerError::Features)?],
             limits: Limits::for_channel(channel),
             shutdown: ShutdownMode::CloseNow,
         })

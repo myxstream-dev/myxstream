@@ -28,6 +28,7 @@
 
 #![deny(clippy::arithmetic_side_effects, clippy::indexing_slicing)]
 
+mod ascii;
 mod de;
 mod encode;
 mod envelope;
@@ -35,6 +36,7 @@ mod frame;
 mod json;
 mod pointer;
 
+pub(crate) use ascii::{ASCII_GROWTH, ascii_frame, ascii_reply};
 pub use de::{DecodeError, decode};
 pub(crate) use de::{reject, reject_item};
 pub use encode::{

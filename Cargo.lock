@@ -2895,7 +2895,7 @@ checksum = "13d2233c9842d08cfe13f9eac96e207ca6a2ea10b80259ebe8ad0268be27d2af"
 
 [[package]]
 name = "myxstream-actions"
-version = "0.9.8"
+version = "0.9.9"
 dependencies = [
  "async-trait",
  "futures-core",
@@ -2908,7 +2908,7 @@ dependencies = [
 
 [[package]]
 name = "myxstream-actions-builtin"
-version = "0.9.8"
+version = "0.9.9"
 dependencies = [
  "async-trait",
  "futures-core",
@@ -2927,7 +2927,7 @@ dependencies = [
 
 [[package]]
 name = "myxstream-artwork"
-version = "0.9.8"
+version = "0.9.9"
 dependencies = [
  "futures-core",
  "image",
@@ -2944,7 +2944,7 @@ dependencies = [
 
 [[package]]
 name = "myxstream-audiod"
-version = "0.9.8"
+version = "0.9.9"
 dependencies = [
  "async-trait",
  "clap",
@@ -2968,7 +2968,7 @@ dependencies = [
 
 [[package]]
 name = "myxstream-cli"
-version = "0.9.8"
+version = "0.9.9"
 dependencies = [
  "clap",
  "myxstream-actions-builtin",
@@ -2989,7 +2989,7 @@ dependencies = [
 
 [[package]]
 name = "myxstream-core"
-version = "0.9.8"
+version = "0.9.9"
 dependencies = [
  "futures-core",
  "hex",
@@ -3007,7 +3007,7 @@ dependencies = [
 
 [[package]]
 name = "myxstream-deck-hid"
-version = "0.9.8"
+version = "0.9.9"
 dependencies = [
  "hex",
  "hidapi",
@@ -3021,7 +3021,7 @@ dependencies = [
 
 [[package]]
 name = "myxstream-deck-model"
-version = "0.9.8"
+version = "0.9.9"
 dependencies = [
  "hex",
  "myxstream-core",
@@ -3036,7 +3036,7 @@ dependencies = [
 
 [[package]]
 name = "myxstream-deckd"
-version = "0.9.8"
+version = "0.9.9"
 dependencies = [
  "async-trait",
  "clap",
@@ -3080,7 +3080,7 @@ dependencies = [
 
 [[package]]
 name = "myxstream-gui"
-version = "0.9.8"
+version = "0.9.9"
 dependencies = [
  "accesskit",
  "accesskit_unix",
@@ -3118,7 +3118,7 @@ dependencies = [
 
 [[package]]
 name = "myxstream-helper"
-version = "0.9.8"
+version = "0.9.9"
 dependencies = [
  "myxstream-core",
  "proptest",
@@ -3127,7 +3127,7 @@ dependencies = [
 
 [[package]]
 name = "myxstream-inspector"
-version = "0.9.8"
+version = "0.9.9"
 dependencies = [
  "anyhow",
  "gtk",
@@ -3148,7 +3148,7 @@ dependencies = [
 
 [[package]]
 name = "myxstream-ipc"
-version = "0.9.8"
+version = "0.9.9"
 dependencies = [
  "icu_normalizer",
  "icu_properties",
@@ -3166,7 +3166,7 @@ dependencies = [
 
 [[package]]
 name = "myxstream-mixer"
-version = "0.9.8"
+version = "0.9.9"
 dependencies = [
  "async-trait",
  "indexmap",
@@ -3178,7 +3178,7 @@ dependencies = [
 
 [[package]]
 name = "myxstream-plugins"
-version = "0.9.8"
+version = "0.9.9"
 dependencies = [
  "async-trait",
  "base64 0.23.1",
@@ -3204,7 +3204,7 @@ dependencies = [
 
 [[package]]
 name = "myxstream-pw"
-version = "0.9.8"
+version = "0.9.9"
 dependencies = [
  "async-trait",
  "ebur128",
@@ -3222,7 +3222,7 @@ dependencies = [
 
 [[package]]
 name = "myxstream-render"
-version = "0.9.8"
+version = "0.9.9"
 dependencies = [
  "image",
  "lru 0.18.5",
@@ -3242,7 +3242,7 @@ dependencies = [
 
 [[package]]
 name = "myxstream-sounds"
-version = "0.9.8"
+version = "0.9.9"
 dependencies = [
  "hound",
  "thiserror 2.0.21",
@@ -3250,7 +3250,7 @@ dependencies = [
 
 [[package]]
 name = "myxstream-store"
-version = "0.9.8"
+version = "0.9.9"
 dependencies = [
  "hex",
  "myxstream-core",
@@ -3264,7 +3264,7 @@ dependencies = [
 
 [[package]]
 name = "myxstream-widgets"
-version = "0.9.8"
+version = "0.9.9"
 dependencies = [
  "iced",
  "iced_test",

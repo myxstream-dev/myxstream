@@ -20,14 +20,14 @@ bench = ["dev-harness"]
 # usage text, no `color` and no `suggestions`. clap's own error exit status
 # is 2 for a usage error.
 clap = { workspace = true, features = ["derive", "error-context", "help", "std", "usage"] }
-myxstream-core = { path = "../myxstream-core", version = "=0.9.8" }
+myxstream-core = { path = "../myxstream-core", version = "=0.9.9" }
 # The tool reports (`config_tool`) and audiod's fixed error table.
-myxstream-ipc = { path = "../myxstream-ipc", version = "=0.9.8" }
+myxstream-ipc = { path = "../myxstream-ipc", version = "=0.9.9" }
 # The `mixer.toml` and `mixer-profiles.toml` codecs.
-myxstream-mixer = { path = "../myxstream-mixer", version = "=0.9.8" }
-myxstream-pw = { path = "../myxstream-pw", version = "=0.9.8" }
+myxstream-mixer = { path = "../myxstream-mixer", version = "=0.9.9" }
+myxstream-pw = { path = "../myxstream-pw", version = "=0.9.9" }
 # Locks, `AtomicConfig`, the restore and the `app.toml` codec.
-myxstream-store = { path = "../myxstream-store", version = "=0.9.8" }
+myxstream-store = { path = "../myxstream-store", version = "=0.9.9" }
 # `process`: the effective uid of the runtime-directory check
 # before the restore's instance lock.
 rustix = { workspace = true, features = ["fs", "process", "std"] }

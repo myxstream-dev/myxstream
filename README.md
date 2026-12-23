@@ -1,5 +1,7 @@
 # myXstream
 
+[![myXstream: the Audio Desk mixer with a Stream Deck+ in front of it](https://myxstream.app/brand/og-image.png)](https://myxstream.app)
+
 An Audio Mixer and Deck control application for the Omarchy desktop. Proudly developed using AI tooling including Claude Code, Codex and ElevenLabs.
 
 - The **Audio Desk** is a PipeWire mixer. Multiple input channels allowing pinning of application and system audio to be then routed through physical and virtual output channels. Input, Mix and Output channels support a variety of effects, ducking and routing which can be saved as mixer profiles.
@@ -18,6 +20,14 @@ curl -fsSL https://myxstream.app/install.sh | sh
 ```
 
 The installer adds the signed myXstream package repository to pacman, installs the packages, and asks before it installs RTKit, enables the user services or registers the top bar panel. The [install guide](https://myxstream.app/docs/getting-started/install/) describes every step, the options and how to remove everything again.
+
+## Uninstall
+
+```sh
+curl -fsSL https://myxstream.app/install.sh | sh -s -- --uninstall
+```
+
+This reverses what the installer did: it removes the packages, the package repository and its signing key. Your settings stay in `~/.config/myxstream`, `~/.local/share/myxstream` and `~/.local/state/myxstream`; delete those folders yourself to leave nothing behind. The [install guide](https://myxstream.app/docs/getting-started/install/#uninstall) has the details.
 
 ## What is in this repository
 

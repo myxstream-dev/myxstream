@@ -269,10 +269,20 @@ impl Outbound {
             return false;
         }
         self.close = Some((CloseMode::AfterFlush, reason));
-        let cleared: usize = self.slots.drain().map(|(_, frame)| frame.len()).sum();
-        self.slot_bytes = self.slot_bytes.saturating_sub(cleared);
-        self.slot_order.clear();
+        self.discard_slots();
         true
+    }
+
+    /// Drops every unsent realtime frame. Returns their topic index each.
+    pub(crate) fn discard_slots(&mut self) -> Vec<u32> {
+        self.slot_order.clear();
+        let mut topics = Vec::with_capacity(self.slots.len());
+        for (slot, frame) in self.slots.drain() {
+            // A frame that is being written stays counted until it is.
+            self.slot_bytes = self.slot_bytes.saturating_sub(frame.len());
+            topics.push(slot.topic);
+        }
+        topics
     }
 
     /// Closes now and discards every queued frame (their reservations are

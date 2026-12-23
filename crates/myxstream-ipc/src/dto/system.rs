@@ -20,6 +20,9 @@ use crate::types::{BoundedVec, Count, FeatureToken, Text, TopicName, UniqueVec, 
 /// `DaemonUnavailable(Incompatible)`.
 pub const PROTOCOL: u64 = 1;
 
+/// The feature token of a daemon that serves `system.asciiFrames`.
+pub const ASCII_FRAMES: &str = "asciiFrames";
+
 /// Topics per `system.subscribe` or `system.unsubscribe` request, and the
 /// largest allow-list a daemon may declare, so that a `SubscriptionSet`
 /// never exceeds it either.
@@ -352,7 +355,7 @@ pub struct Hello {
     pub version: Text<64>,
     /// The wire protocol generation; [`PROTOCOL`] for this build.
     pub protocol: Count,
-    /// Optional behaviours the daemon supports; `[]` in protocol 1.
+    /// Optional behaviours the daemon supports.
     pub features: UniqueVec<FeatureToken, 0, MAX_FEATURES>,
     /// The daemon's frame limits and daemon-doc limits.
     pub limits: Limits,

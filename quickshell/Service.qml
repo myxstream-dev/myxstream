@@ -38,6 +38,13 @@ Item {
   property int _nextId: 1
   property var _pending: ({})
   property var _activeSock: null
+  property var _held: Model.emptyFrame()
+  readonly property int _maxFrameBytes: 4194304
+  // The audio daemon sends no notification above 64 KiB. Its ASCII form is at
+  // most three times as long.
+  readonly property int _maxRawNotificationBytes: 65536
+  readonly property int _maxAsciiNotificationBytes: 196608
+  property int _maxNotificationBytes: _maxAsciiNotificationBytes
   property bool _protocolWarningLogged: false
   property bool _runtimeWarningLogged: false
   property bool _snapshotInFlight: false
@@ -193,6 +200,17 @@ Item {
     if (root.connected) root._protocolFailure(errorObject)
   }
 
+  // A service from before this request answers that it has no such method. Its
+  // frames may hold a character that is cut between two reads.
+  function _failAsciiFrames(errorObject) {
+    // A connection-wide failure fails this pending callback too.
+    if (!root.connected) return
+    if (root._isObject(errorObject) && errorObject.code === -32601) {
+      root._maxNotificationBytes = root._maxRawNotificationBytes
+      console.warn("myXstream bar: the audio daemon cannot send ASCII frames; a name may show a damaged character")
+    } else root._protocolFailure(errorObject)
+  }
+
   function _runQueuedSnapshot() {
     if (!root._snapshotQueued || root._snapshotInFlight || !root.connected) return
     root._snapshotQueued = false
@@ -213,6 +231,8 @@ Item {
 
   function _onConnected(sock) {
     root._activeSock = sock
+    root._held = Model.emptyFrame()
+    root._maxNotificationBytes = root._maxAsciiNotificationBytes
     root._retryInterval = root._retryIntervalMin
     root._nextId = 1
     root._pending = ({})
@@ -222,11 +242,15 @@ Item {
     root._prepareForSnapshot()
 
     // These calls are intentionally adjacent in the same signal handler. The
-    // event loop cannot deliver a reply between them, so both frames are on
-    // the wire before any reply is read, with ids 1 and 2 on every connection.
+    // event loop cannot deliver a reply between them, so all three frames are
+    // on the wire before any reply is read, with ids 1 to 3 on every
+    // connection. The first makes every frame sent back plain ASCII, which a
+    // read boundary cannot damage.
     var topics = ["mixer", "devices"]
     if (root.levelsWanted) topics.push("levels")
-    var subscribed = root._callOnSocket(sock, false, "system.subscribe", { topics: topics })
+    var asked = root._callOnSocket(
+      sock, false, "system.asciiFrames", {}, null, root._failAsciiFrames)
+    var subscribed = asked && root._callOnSocket(sock, false, "system.subscribe", { topics: topics })
     root._snapshotInFlight = true
     var requested = subscribed && root._callOnSocket(
       sock, false, "mixer.snapshot", {}, root._finishSnapshot, root._failSnapshot)
@@ -241,6 +265,7 @@ Item {
   function _onDisconnected(sock) {
     if (root._activeSock && sock && root._activeSock !== sock) return
     root._activeSock = null
+    root._held = Model.emptyFrame()
     root.connected = false
     root.levels = ({})
     root._pending = ({})
@@ -308,6 +333,10 @@ Item {
       const held = Model.clamp01(reading.heldPeak, peak)
       next[key] = { peak: peak, rms: rms, heldPeak: held }
     }
+    if (Object.keys(next).length > Model.MAX_LEVELS) {
+      root._protocolFailure()
+      return
+    }
     root.levels = next
   }
 
@@ -329,6 +358,10 @@ Item {
     }
     if (!applied || !root._isObject(applied.state)) return
     root._state = applied.state
+    if (applied.overflow === true) {
+      root._protocolFailure()
+      return
+    }
     const changed = beforeChannels !== root._state.channels || beforeMixes !== root._state.mixes ||
       beforeOutputs !== root._state.outputs || beforeSettings !== root._state.settings
     if (changed) {
@@ -345,11 +378,23 @@ Item {
     if (applied.resnapshot === true) root._requestSnapshot()
   }
 
+  // One read of the socket: any number of frames, the first and the last of
+  // which may be partial. A failed connection's socket stays open until the
+  // retry timer replaces it, and what it still delivers is dropped here.
+  function _receiveRead(sock, read) {
+    if (!root.connected || sock !== root._activeSock) return
+    const assembled = Model.assembleFrames(root._held, read, root._maxFrameBytes)
+    // Stored before the frames are handled: a failure among them resets it.
+    root._held = assembled.held
+    for (const line of assembled.lines) root._receive(line)
+    if (assembled.overflow && root.connected) root._protocolFailure(null)
+  }
+
   function _receive(line) {
     if (line === "") return
     if (!root.connected) return
     var classified
-    try { classified = Model.classifyLine(line, 4194304) }
+    try { classified = Model.classifyLine(line, root._maxFrameBytes, root._maxNotificationBytes) }
     catch (error) { classified = { kind: "protocol-failure", msg: null } }
     if (!classified || classified.kind === "ignore") return
     if (classified.kind === "protocol-failure") {
@@ -381,10 +426,12 @@ Item {
         path: root.socketPath
         connected: true
 
+        // The empty marker hands over each read as it arrives. With a marker
+        // the parser itself would hold an unterminated frame, without a limit.
         parser: SplitParser {
-          splitMarker: "\n"
+          splitMarker: ""
           onRead: function(data) {
-            try { root._receive(data) } catch (error) { root._protocolFailure() }
+            try { root._receiveRead(sock, data) } catch (error) { root._protocolFailure() }
           }
         }
 

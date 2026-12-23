@@ -16,7 +16,7 @@ bench = []
 async-trait.workspace = true
 ebur128.workspace = true
 libspa.workspace = true
-myxstream-mixer = { path = "../myxstream-mixer", version = "=0.9.8" }
+myxstream-mixer = { path = "../myxstream-mixer", version = "=0.9.9" }
 pipewire.workspace = true
 # Signals only this crate's own children and, through the system pair that
 # audiod's `main` injects, verified orphans.

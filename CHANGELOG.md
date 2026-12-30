@@ -4,6 +4,10 @@ Notable changes to myXstream, newest first. Versions follow [Semantic Versioning
 
 ## Unreleased
 
+## 0.9.10 - 2026-12-30
+
+- The bar plugin's picture on the Omarchy plugin marketplace shows the panel beside a Stream Deck and says what myXstream is for.
+
 ## 0.9.9 - 2026-12-23
 
 - The bar plugin's Open button always starts the myXstream app. The plugin no longer reads a launch override file.
